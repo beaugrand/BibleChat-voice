@@ -151,6 +151,15 @@ body.talking #player{display:none}
 .vpgrid button{min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:17px}
 .vpgrid button:active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 #rtext .v.say{background:var(--hl)}
+/* 📷 Bible Lens (web/lens.js) */
+#rtext .v.lens{box-shadow:inset 3px 0 0 #c9a227;background:rgba(232,176,40,.14)}
+.lensRow{margin:6px 0 4px}
+.lensRow small{display:block;color:var(--muted);font-size:13.5px;margin:6px 8px 0}
+.lens-pick{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:15px}
+.lens-pick small{color:var(--muted)}
+.lens-pick span{display:block;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;margin-top:4px}
+.lens-wait{font-size:18px;padding:18px 4px}
+#lensBody .btn{margin:6px 6px 0 0}
 .pager{display:flex;justify-content:space-between;gap:10px;padding:8px 0 26px}
 /* study sheet */
 #studyBody h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 2px 6px;font-weight:650;font-family:system-ui,sans-serif}
@@ -407,6 +416,13 @@ body.has-church #top .brand{display:none}
     <p class="homeHint">Tap the cover to open</p>
     <p id="homeWhere"></p>
     <p id="homePathsRow"><button class="btn pathsBtn" id="homePaths">📜 Study Paths</button></p>
+    <!-- 📷 Bible Lens (web/lens.js): photograph a printed Bible page; the words are read on this phone, the verse opens and is read aloud -->
+    <div class="lensRow" id="lensRow">
+      <button class="btn lensBtn" id="lensBtn">📷 Bible Lens</button>
+      <small>Photograph a printed Bible page: BibleChat finds the verse and reads it aloud. The photo stays on this phone. <a href="#" id="lensPick">Pick a photo instead</a></small>
+      <input type="file" accept="image/*" capture="environment" id="lensCam" hidden>
+      <input type="file" accept="image/*" id="lensLib" hidden>
+    </div>
   </div></section>
 
   <!-- READ -->
@@ -503,6 +519,11 @@ body.has-church #top .brand{display:none}
     <p class="small" id="shareHint">Type a phone number to send it as a text, or an email address to send it as an email. Your Messages or Mail app opens with everything filled in; just press Send.</p>
     <div class="alt"><button class="btn" id="shareOther">↗ Other apps</button><button class="btn" id="shareCopy">⧉ Copy link</button></div>
   </div>
+</div></div>
+
+<div class="sheet" id="lensSheet" hidden><div class="card">
+  <header><h2>📷 Bible Lens</h2><button class="iconbtn" id="lensClose" aria-label="Close">✕</button></header>
+  <div class="body" id="lensBody" aria-live="polite"></div>
 </div></div>
 
 <div class="sheet" id="bmSheet" hidden><div class="card">
@@ -654,6 +675,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="prayers.js"></script>
 <script src="news.js"></script>
 <script src="voice.js"></script>
+<script src="lens.js"></script>
 <script>
 "use strict";
 /* a shared link that came back from Facebook, Messenger, Instagram, email or a text message: cut off what those apps add
@@ -956,6 +978,7 @@ function intro(lang){ const w = CHAPTER[lang.split("-")[0]]; if(!w) return ""; r
    remembered: Pause and Stop keep the place, Resume and Listen go on from there, "↺ 1" starts the chapter again.
    Tapping a verse offers "Listen from here". */
 let sayTok = 0, sayAt = store.get("sayAt", null);   // {bible, book, ch, i}
+let sayUntil = null;   // 📷 Bible Lens: stop after this verse (its index in the chapter); null reads on
 function sayResumeIdx(){ return sayAt && sayAt.bible === place.bible && sayAt.book === place.book && sayAt.ch === place.ch ? sayAt.i : null; }
 function sayBar(state){   // "playing", "paused" or "off"
   $("#player").hidden = state === "off"; document.body.classList.toggle("playing", state !== "off");
@@ -972,6 +995,9 @@ function sayStop(){ sayHalt(); document.querySelectorAll("#rtext .v.say").forEac
 function sayFrom(i, tok){
   if(!saying || tok !== sayTok) return;   // a stopped or older reading: ignore its late "finished" signal
   const vs = bible.byName[place.book].map.get(place.ch);
+  if(sayUntil != null && i > sayUntil){   // the photographed passage has been read: pause there; Resume goes on with the next verse
+    sayUntil = null; if(i < vs.length){ sayAt = {bible: place.bible, book: place.book, ch: place.ch, i}; store.set("sayAt", sayAt); } sayPause(); return;
+  }
   if(i >= vs.length){
     const n = neighbours().next; sayAt = null; store.set("sayAt", null);
     if(n){ place.book = n[0]; place.ch = n[1]; render(); saying = true; sayFrom(0, tok); } else sayStop();
@@ -986,7 +1012,8 @@ function sayFrom(i, tok){
   u.onend = () => sayFrom(i + 1, tok); u.onerror = () => { if(tok === sayTok) sayPause(); };
   speechSynthesis.speak(u);
 }
-function sayStart(i){
+function sayStart(i, until){
+  sayUntil = until == null ? null : until;
   loadVoices();
   const lang = bibleLang();
   if(voices.length && !lang.startsWith("en") && !pickVoice(lang)){ voiceHelp(); return; }   // don't read German with an English voice
@@ -1253,6 +1280,41 @@ BCVoice.mount({
   store
 }, {box: $("#talkBox"), btn: $("#talkBtn"), type: $("#talkType"), setting: $("#talkStart"), privacy: $("#talkPriv"),
     top: $("#homeInstall"), low: $("#homePathsRow"), bar: $("#talkBar"), state: $("#talkState"), heard: $("#talkHeard"), stopBtn: $("#talkStop")});
+
+/* ---------- 📷 Bible Lens (web/lens.js) ----------
+   The photo is read on this phone (ocr/, Tesseract.js); the verse is matched in the English Bibles on this phone.
+   What is shown and read aloud is always the Bible's own text. */
+const isEnglish = id => { const m = catalog.find(c => c.id === id); return !!m && /^English/.test(m.language || ""); };
+const englishIds = () => catalog.filter(c => /^English/.test(c.language || "")).map(c => c.id);
+async function lensSources(all){
+  const first = [place.bible, "eng-kjv", "eng-bsb"].filter(isEnglish), out = [...new Set(first)];
+  for(const id of englishIds()){
+    if(out.includes(id)) continue;
+    let kept = all || !!loaded[id];
+    if(!kept) try{ kept = !!(await caches.match("data/" + id + ".json")); }catch(e){}
+    if(kept) out.push(id);
+  }
+  return out;
+}
+async function lensOpen(c){
+  sayStop();
+  if(c.bible !== place.bible){ try{ await useBible(c.bible, true); }catch(e){ return toast(tr("That Bible didn't load. Try again.")); } }
+  rRet = null; go(c.book, c.ch, c.v1);
+  const vs = bible.byName[c.book].map.get(c.ch), i1 = vs.findIndex(x => x[0] === c.v1), i2 = vs.findIndex(x => x[0] === c.v2);
+  for(let v = c.v1; v <= c.v2; v++){ const n = document.getElementById("v" + v); if(n) n.classList.add("lens"); }
+  if("speechSynthesis" in window && i1 >= 0) sayStart(i1, i2 >= i1 ? i2 : i1);
+}
+BCLens.mount({
+  base: "ocr/",
+  loadBible, sources: lensSources, openBible: () => place.bible, open: lensOpen, esc,
+  moreCount: async () => { const have = await lensSources(false); return englishIds().filter(id => !have.includes(id)).length; },
+  bookName: b => (bible && bible.byName[b] && bible.byName[b].l) || b,
+  bibleAbbr: id => bAbbr(id),
+  verseText: async c => { const b = await loadBible(c.bible), vs = b.byName[c.book].map.get(c.ch).filter(x => x[0] >= c.v1 && x[0] <= c.v2);
+    const t = vs.map(x => x[1]).join(" "); return t.length > 320 ? t.slice(0, 300).replace(/\s+\S*$/, "") + " …" : t; },
+  stopOthers: () => sayStop()
+}, {row: $("#lensRow"), btn: $("#lensBtn"), alt: $("#lensPick"), camera: $("#lensCam"), library: $("#lensLib"),
+    sheet: $("#lensSheet"), body: $("#lensBody"), close: $("#lensClose")});
 
 /* ---------- Bibles list ---------- */
 const busy = {};

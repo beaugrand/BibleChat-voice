@@ -44,6 +44,7 @@ jobs:
           python web/build_data.py site > step.log 2>&1 || report "Bibles"
           echo "::notice title=Bibles::$(grep -E -A1 '\.zip|ethiopian' step.log | tr '\n' ' ')"
           python web/build_study.py site > step.log 2>&1 || report "Study data"
+          python web/build_ocr.py site || echo "::warning title=Bible Lens::the page reader (Tesseract.js) could not be added this time; Bible Lens says so on the phone"   # 📷 pinned and checked; never from a CDN; never stops the site
           python packaging/build_news.py site/news.json || echo "::warning title=News::the news picks could not be made this time"   # 📰 never stops the site
           touch site/.nojekyll
           du -sh site

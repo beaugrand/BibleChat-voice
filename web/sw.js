@@ -1,7 +1,8 @@
 // BibleChat web: keeps the app and every Bible you opened on this phone, so it also works offline.
 // index.html (offline()) also fetches the KJV, the Ethiopian Canon and the study data in the background; they are kept here.
-const SHELL = "bc-shell-v24", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "cashapp-qr.jpg", "i18n.js", "smart.js", "guide.js", "guide.json", "paths.js", "quoted.json", "paths/index.json", "prayers.js", "prayers.json", "prayers.es.json", "prayers.de.json", "news.js", "voice.js", "prophecy.json", "data/catalog.json"];
+const SHELL = "bc-shell-v25", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
+const OCR = "bc-ocr-v1";   // 📷 Bible Lens: the page reader (ocr/, about 7 MB on the phone); a new Tesseract.js version: change this
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "cashapp-qr.jpg", "i18n.js", "smart.js", "guide.js", "guide.json", "paths.js", "quoted.json", "paths/index.json", "prayers.js", "prayers.json", "prayers.es.json", "prayers.de.json", "news.js", "voice.js", "lens.js", "prophecy.json", "data/catalog.json"];
 // the study paths and their pictures are kept too, so a path works offline after the first visit;
 // one file at a time, so one failed download can't stop the others (index.html fetches any missing one again later)
 self.addEventListener("install", e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES).then(() =>
@@ -11,18 +12,19 @@ self.addEventListener("install", e => { e.waitUntil(caches.open(SHELL).then(c =>
 // a Bible whose publisher sent a new edition: when this app version starts, its saved copy is thrown away so the phone loads the new text
 const RENEWED = ["data/spa-ntbt.json"];   // NTBT: delivery NTBT-2026-11-06 ("el SEÑOR"), 7 November 2026
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.open(DATA).then(c => Promise.all(RENEWED.map(u => c.delete(u)))).catch(() => {}).then(() => caches.keys()).then(ks => Promise.all(ks.filter(k => ![SHELL, DATA, MEANING, STUDY].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.open(DATA).then(c => Promise.all(RENEWED.map(u => c.delete(u)))).catch(() => {}).then(() => caches.keys()).then(ks => Promise.all(ks.filter(k => ![SHELL, DATA, MEANING, STUDY, OCR].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   const meaning = /\/data\/meaning\//.test(url.pathname);   // the meaning model and verse fingerprints: also never change
-  if (meaning || (/\/data\/[^/]+\.json$/.test(url.pathname) && !url.pathname.endsWith("catalog.json"))) {
+  const ocr = /\/ocr\//.test(url.pathname);   // 📷 Bible Lens: kept the first time it is used, so it then works offline
+  if (meaning || ocr || (/\/data\/[^/]+\.json$/.test(url.pathname) && !url.pathname.endsWith("catalog.json"))) {
     // a Bible: the text never changes, so keep the first copy and use it from then on
     // if the phone's storage is full or blocked, still load the Bible straight from the internet
     e.respondWith((async () => {
       let c = null;
-      try { c = await caches.open(meaning ? MEANING : DATA); const hit = await c.match(e.request); if (hit) return hit; } catch (err) { c = null; }
+      try { c = await caches.open(ocr ? OCR : meaning ? MEANING : DATA); const hit = await c.match(e.request); if (hit) return hit; } catch (err) { c = null; }
       const r = await fetch(e.request);
       if (r.ok && c) c.put(e.request, r.clone()).catch(() => {});
       return r;
