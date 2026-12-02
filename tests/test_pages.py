@@ -269,7 +269,7 @@ class LanguagesTest(unittest.TestCase):
         self.assertLess(body.index("OFFLINE_BIBLES"), body.index('SD + "files.json"'))
         self.assertIn('"📥 KJV and Ethiopian Bible saved on this phone: they work without internet":', read(os.path.join(ROOT, "web", "i18n.js")))
         self.assertIn('STUDY = "bc-study-v1"', sw)                     # the study data survives an app update
-        self.assertIn("[SHELL, DATA, MEANING, STUDY]", sw)
+        self.assertIn("[SHELL, DATA, MEANING, STUDY, OCR]", sw)        # and the 📷 Bible Lens reader (bc-ocr-v1)
         self.assertIn('"data/catalog.json"]', sw)                       # the list of Bibles: the app starts offline
         self.assertIn("Promise.allSettled(", sw)                        # one failed Study Path file can't stop the others
         self.assertIn("const copy = r.clone();", sw)                    # copied before the page reads the answer
