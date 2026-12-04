@@ -378,6 +378,10 @@ body.has-church #top .brand{display:none}
 #viSizes .btn.on{border-color:var(--accent);color:var(--accent);font-weight:650}
 .vinote{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 0}
 #langBtn{font-size:21px}
+.vcRow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(128,128,128,.2)}
+.vcRow label{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.vcRow .vcPlay{flex:none;padding:6px 10px}
+.vcQ{font-size:12px;color:#a87b1c}.vcH{margin:14px 0 2px}.vcRaw{margin-top:14px}
+.vcRaw pre{white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto;user-select:text;-webkit-user-select:text}
 #langList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 6px}
 #langList .btn{justify-content:flex-start;padding:11px 12px;font-size:16px}
 #langList .btn.on{border-color:var(--accent);color:var(--accent);font-weight:650}
@@ -437,6 +441,7 @@ body.has-church #top .brand{display:none}
       <div id="rtools">
         <button class="btn" id="closeBook" title="Close the book: back to the cover">🏠 Home</button>
         <button class="btn" id="say" hidden>🔊 Listen</button>
+        <button class="btn" id="voiceChoose" title="Choose a voice" hidden>🗣 Voice</button>
         <button class="btn" id="share">↗ Share</button>
         <button class="btn" id="lines" title="One verse per line or flowing text">¶</button>
         <button class="btn" id="small" aria-label="Smaller text">A−</button>
@@ -577,7 +582,22 @@ body.has-church #top .brand{display:none}
 
 <div class="sheet" id="voiceSheet" hidden><div class="card">
   <header><h2>🔊 A voice for this language</h2><button class="iconbtn" id="voiceClose" aria-label="Close">✕</button></header>
-  <div class="body"><p id="voiceMsg" style="margin:6px 4px 14px"></p><button class="btn primary" id="voiceOk" style="width:100%">OK</button></div>
+  <div class="body"><p id="voiceMsg" style="margin:6px 4px 14px"></p><button class="btn primary" id="voiceOk" style="width:100%">OK</button>
+    <button class="btn" id="voiceMore" style="width:100%;margin-top:8px">🗣 Choose a voice</button></div>
+</div></div>
+
+<!-- 🗣 Choose a voice (web/voices.js): every voice the device offers, with ▶ Preview; the choice is saved on this phone -->
+<div class="sheet" id="vcSheet" hidden><div class="card">
+  <header><h2>🗣 Choose a voice</h2><button class="iconbtn" id="vcClose" aria-label="Close">✕</button></header>
+  <div class="body">
+    <p class="small">This voice reads aloud everywhere in BibleChat: Listen, Prayers, Study Paths, Tap and talk, guided study and Bible Lens. Your choice is saved on this phone, one voice for each language.</p>
+    <p class="small"><b>Better voices:</b> <span id="vcWhere"></span> Voices marked Premium or Enhanced sound the most natural. Then close BibleChat and open it again.</p>
+    <select class="find" id="vcLang" aria-label="Language"></select>
+    <div id="vcList"></div>
+    <details class="vcRaw"><summary>All voices this browser gives BibleChat: <span id="vcCount">0</span></summary>
+      <p class="small">A voice you downloaded in Settings but cannot find here is not offered to web pages by this browser.</p>
+      <pre id="vcRawList"></pre><button class="btn" id="vcCopy">Copy the list</button></details>
+  </div>
 </div></div>
 
 <div class="sheet" id="pick" hidden><div class="card">
@@ -675,6 +695,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="prayers.js"></script>
 <script src="news.js"></script>
 <script src="voice.js"></script>
+<script src="voices.js"></script>
 <script src="lens.js"></script>
 <script>
 "use strict";
@@ -965,14 +986,9 @@ let saying = false, voices = [];
 function loadVoices(){ try{ voices = speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
 function bibleMeta(){ return catalog.find(c => c.id === place.bible) || {language: "English"}; }
 function bibleLang(){ const l = bibleMeta().language; return LANG[l] || LANG[l.split(" ")[0]] || "en-US"; }
-function pickVoice(lang){
-  const norm = x => (x || "").toLowerCase().replace("_", "-"), want = norm(lang), base = want.split("-")[0];
-  let same = voices.filter(v => norm(v.lang).split("-")[0] === base);
-  if(base === "nb") same = same.concat(voices.filter(v => /^no\b|^nn\b/.test(norm(v.lang))));   // Norwegian is filed under several codes
-  if(base === "fil") same = same.concat(voices.filter(v => norm(v.lang).startsWith("tl")));
-  if(base === "zh" && want === "zh-tw") same.sort((a, b) => (/tw|hk|hant/.test(norm(b.lang)) ? 1 : 0) - (/tw|hk|hant/.test(norm(a.lang)) ? 1 : 0));
-  return same.find(v => norm(v.lang) === want) || same.find(v => v.default) || same[0] || null;
-}
+/* 🗣 the voice the person chose for this language in "Choose a voice", else the best one: Premium, Enhanced, the
+   matching region, the default (web/voices.js). Every reader uses this: Listen, Prayers, Paths, Tap and talk, Lens. */
+function pickVoice(lang){ return BCVoices.pick(voices, lang, store.get(BCVoices.KEY, {})); }
 function intro(lang){ const w = CHAPTER[lang.split("-")[0]]; if(!w) return ""; return (lang.startsWith("en") ? place.book + ", " : "") + w + " " + place.ch + ". "; }
 /* Listen. The bar above the tabs (Pause / Resume / Stop) stays in reach while the text scrolls. The verse being read is
    remembered: Pause and Stop keep the place, Resume and Listen go on from there, "↺ 1" starts the chapter again.
@@ -1023,18 +1039,32 @@ function sayStart(i, until){
   sayHalt(); saying = true; const tok = sayTok;
   sayFrom(i, tok);
 }
-function voiceHelp(){
-  const lang = bibleMeta().language.replace(/ \(.*\)$/, ""), ua = navigator.userAgent;
-  const where = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document)
+function voiceWhere(lang){
+  const ua = navigator.userAgent;
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document)
       ? "On iPhone: Settings → Accessibility → Spoken Content → Voices → " + lang + " → tap a voice to download it."
     : /Android/.test(ua) ? "On Android: Settings → search for \u201CText-to-speech\u201D → tap the gear next to the speech engine → Install voice data → " + lang + "."
     : /Windows/.test(ua) ? "On Windows: Settings → Time & language → Speech → Add voices → " + lang + "."
     : /Mac/.test(ua) ? "On a Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → " + lang + "."
     : "Add a " + lang + " voice in your device's text-to-speech settings.";
+}
+function voiceHelp(){
+  const lang = bibleMeta().language.replace(/ \(.*\)$/, ""), where = voiceWhere(lang);
   $("#voiceMsg").innerHTML = `This device has no ${esc(lang)} voice yet, so Listen can't read this Bible aloud.<br><br>${esc(where)}<br><br>Then come back and press Listen again.`;
   $("#voiceSheet").hidden = false;
 }
-if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }
+BCVoices.mount({
+  voices: () => { loadVoices(); return voices; }, bibleLang: () => bibleLang(), store, toast: m => toast(m),
+  where: lang => voiceWhere(lang), stopOthers: () => { sayStop(); BCVoice.stop(true); },
+  sample: lang => {   // ▶ Preview reads the first verse of the open chapter when the voice speaks this Bible's language
+    const vs = bible && bible.byName[place.book] && bible.byName[place.book].map.get(place.ch);
+    return vs && vs[0] && BCVoices.base(lang) === BCVoices.base(bibleLang()) ? vs[0][1] : "";
+  }
+}, {sheet: $("#vcSheet"), close: $("#vcClose"), lang: $("#vcLang"), list: $("#vcList"), where: $("#vcWhere"),
+    count: $("#vcCount"), raw: $("#vcRawList"), copy: $("#vcCopy")});
+$("#voiceChoose").onclick = () => BCVoices.open();
+$("#voiceMore").onclick = () => { $("#voiceSheet").hidden = true; BCVoices.open(); };
+if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; $("#voiceChoose").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }
 $("#say").onclick = () => saying ? sayPause() : sayStart();
 $("#plPause").onclick = () => saying ? sayPause() : sayStart();
 $("#plStop").onclick = () => sayStop();
