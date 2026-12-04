@@ -85,6 +85,11 @@ body.playing{padding-bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom
 .talk.compact{margin:10px auto}
 .talk.compact .talkbtn{flex-direction:row;width:auto;aspect-ratio:auto;border-radius:999px;padding:10px 20px;font-size:16px}
 .talk.compact .talkbtn .talk-ic{font-size:20px}
+/* 📷 the big round Bible Lens button, under "Type instead" (web/lens.js); with voice mode off, the small Bible Lens entry below Study Paths is the way in, as before */
+.lensbig{margin-top:16px;width:min(200px,56vw);padding:16px;font-size:16px;line-height:1.25;text-align:center}
+.lensbig .talk-ic{font-size:44px}
+.lensbig[hidden]{display:none}
+.talk.compact .lensbig{display:none}
 #talkBar{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));z-index:30;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
 #talkBar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px}
 #talkBar .tb-text{display:flex;flex-direction:column;min-width:0}
@@ -407,6 +412,8 @@ body.has-church #top .brand{display:none}
     <div class="talk" id="talkBox">
       <button class="talkbtn" id="talkBtn" aria-describedby="talkPriv"><span class="talk-ic" aria-hidden="true">🎙</span><span class="talk-lb">Tap and talk</span></button>
       <p class="talk-sub"><a href="#" id="talkType">Type instead</a></p>
+      <!-- 📷 Bible Lens, big and round like Tap and talk: opens the camera, finds the verse, reads it aloud (web/lens.js) -->
+      <button class="talkbtn lensbig" id="lensBig" type="button"><span class="talk-ic" aria-hidden="true">📷</span><span class="talk-lb">Take a picture of Scripture and let me read it to you</span></button>
       <p class="talk-priv" id="talkPriv">When you talk, your browser sends your spoken words to Google, Apple or Microsoft to turn them into text. BibleChat keeps no recording.</p>
       <label class="talk-set"><input type="checkbox" id="talkStart" checked> Start in voice mode</label>
     </div>
@@ -1342,8 +1349,8 @@ BCLens.mount({
   bibleAbbr: id => bAbbr(id),
   verseText: async c => { const b = await loadBible(c.bible), vs = b.byName[c.book].map.get(c.ch).filter(x => x[0] >= c.v1 && x[0] <= c.v2);
     const t = vs.map(x => x[1]).join(" "); return t.length > 320 ? t.slice(0, 300).replace(/\s+\S*$/, "") + " …" : t; },
-  stopOthers: () => sayStop()
-}, {row: $("#lensRow"), btn: $("#lensBtn"), alt: $("#lensPick"), camera: $("#lensCam"), library: $("#lensLib"),
+  stopOthers: () => { sayStop(); BCVoice.stop(true); }   // the camera opens: reading aloud and listening both stop first
+}, {row: $("#lensRow"), btn: $("#lensBtn"), big: $("#lensBig"), alt: $("#lensPick"), camera: $("#lensCam"), library: $("#lensLib"),
     sheet: $("#lensSheet"), body: $("#lensBody"), close: $("#lensClose")});
 
 /* ---------- Bibles list ---------- */

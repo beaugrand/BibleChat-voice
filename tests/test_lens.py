@@ -42,6 +42,24 @@ class LensPageTest(unittest.TestCase):
         self.assertIn('<script src="lens.js"></script>', s)
         self.assertLess(s.index('<script src="smart.js"></script>'), s.index('<script src="lens.js"></script>'))
 
+    def test_big_round_lens_button_sits_under_tap_and_talk(self):
+        s = read("web", "index.html")
+        home = s[s.index('<section id="v-home"'):s.index("<!-- READ -->")]
+        box = home[home.index('id="talkBox"'):home.index('id="votd"')]
+        # inside the Tap and talk box, after "Type instead" and before the privacy line, so it is near the top of Home
+        self.assertLess(box.index('id="talkType"'), box.index('id="lensBig"'))
+        self.assertLess(box.index('id="lensBig"'), box.index('id="talkPriv"'))
+        self.assertIn("Take a picture of Scripture and let me read it to you", box)
+        self.assertIn('class="talkbtn lensbig"', box)           # the same round style as Tap and talk
+        # voice mode off: the box is small ("compact"), the big Lens button steps aside and the small entry below Study Paths stays
+        self.assertIn(".talk.compact .lensbig{display:none}", s)
+        self.assertIn('id="lensBtn"', home)
+        self.assertIn('big: $("#lensBig")', s)                  # handed to lens.js, which opens the camera on tap
+        js = read("web", "lens.js")
+        self.assertIn("if(el.big) el.big.onclick = () => pick(true);", js)
+        self.assertIn("if(el.big) el.big.hidden = true;", js)   # a phone that cannot read pages shows neither button
+        self.assertIn("sayStop(); BCVoice.stop(true);", s)     # the camera opening also stops listening
+
     def test_listen_stops_after_the_photographed_passage(self):
         s = read("web", "index.html")
         self.assertIn("function sayStart(i, until){", s)
