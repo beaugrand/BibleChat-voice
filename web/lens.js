@@ -206,8 +206,9 @@ const BCLens = (() => {
   function mount(adapter, els){
     A = adapter; el = els;
     if(!el.btn) return;
-    if(!("createImageBitmap" in W) || typeof WebAssembly !== "object"){ el.row.hidden = true; return; }
+    if(!("createImageBitmap" in W) || typeof WebAssembly !== "object"){ el.row.hidden = true; if(el.big) el.big.hidden = true; return; }
     el.btn.onclick = () => pick(true);
+    if(el.big) el.big.onclick = () => pick(true);   // the big round button on Home does the same as the small one
     el.alt.onclick = e => { e.preventDefault(); pick(false); };
     el.camera.onchange = el.library.onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if(f){ el.last = ""; run(f, false); } };   // emptied, so the same photo can be chosen again
     el.close.onclick = close;
