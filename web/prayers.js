@@ -18,6 +18,17 @@ const BCPrayers = (() => {
   const T = x => (typeof tr === "function" ? tr(x) : x);
   const WRITTEN_NOTE = "A prayer written for BibleChat from these verses. The prayer is the words of a man, not Scripture; the verses are Scripture.";
   const BIBLE_NOTE = "A prayer the Bible itself records. These are the verses, in the Bible you are reading.";
+  const MINE_NOTE = "Added from a file on this device. The prayer is the words of whoever made the file, not Scripture, and BibleChat has not checked them; the verses are Scripture.";
+  const noteFor = p => p.mine ? MINE_NOTE : written(p) ? WRITTEN_NOTE : BIBLE_NOTE;
+  const MINE_CAT = {id: "mine", icon: "✍", name: "Your prayers"};
+  /* ✍ the reader's own prayers (added from a BibleChat file, web/paths.js) stand first in the library on this device */
+  function withMine(d){
+    if(!d._base) d._base = {prayers: d.prayers, categories: d.categories};
+    const a = A || (typeof BCPaths !== "undefined" && BCPaths.adapter && BCPaths.adapter()), M = a && a.get ? a.get("prayers.mine", []) : [];
+    d.categories = (M.length ? [MINE_CAT] : []).concat(d._base.categories); d.prayers = M.concat(d._base.prayers);
+    d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); }
+    return d;
+  }
   const AI_NOTE = "Written by an AI from the verses below. It is not Scripture: read it against them.";
 
   /* ---------- the data ---------- */
@@ -42,7 +53,7 @@ const BCPrayers = (() => {
   function loadEnglish(){
     if(data) return Promise.resolve(data);
     return loading || (loading = fetch(P.url).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { data = d; d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); } return d; })
+      .then(d => (data = withMine(d)))
       .catch(e => { loading = null; throw e; }));
   }
   const parse = r => BCPaths.parseRef(r);
@@ -71,7 +82,7 @@ const BCPrayers = (() => {
   /* ☀ today's prayer: the one drawn from the verse of the day if there is one, else from its chapter, else the next
      prayer in the library (the same for everyone on that date) */
   function today(votd, date){
-    const lib = data.prayers.filter(p => written(p) && p.category !== "paths");
+    const lib = data.prayers.filter(p => written(p) && p.category !== "paths" && !p.mine);   // the same for everyone
     if(votd){
       const v = lib.find(p => p._refs.some(r => r.book === votd.book && hasVerse(r, votd.ch, votd.v)));
       if(v) return v;
@@ -171,7 +182,7 @@ const BCPrayers = (() => {
     const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<h3 class="pr-grp">${c.icon} ${esc(T(c.name))}</h3><div class="pr-grid">${ps.map(cardHtml).join("")}</div>` : ""; }).join("");
     const arrived = S.arrived; S.arrived = false;
     frame("🙏 " + T("Prayers"), `${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared the BibleChat Prayers with you."))}</b> ${esc(T("Tap a prayer to pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}<p class="pv-lead">${esc(T("Prayers drawn from the Bible, and the prayers the Bible itself records. Tap one to pray it, listen to it or share it."))}</p>
-      <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button></div>
+      <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button> <button class="pv-btn pr-fromfile">📂 ${esc(T("Add from a file"))}</button></div>
       ${!S.q && S.cat === "all" ? `<div class="pr-today"><div class="pr-lab">☀ ${esc(T("Today's prayer"))}</div>${cardHtml(t)}</div>` : ""}
       <input type="search" class="pr-find" placeholder="${esc(T("Find a prayer: fear, sleep, children, Psalm 91…"))}" value="${esc(S.q)}" aria-label="${esc(T("Find a prayer"))}">
       <div class="pv-chips">${chips}</div>
@@ -189,10 +200,10 @@ const BCPrayers = (() => {
       ${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared this prayer with you."))}</b> ${esc(T("Pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}
       ${opts && opts.intro ? `<p class="pv-lead">${esc(opts.intro)}</p>` : ""}
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-      <div class="pr-acts"><button class="pv-btn pr-listen">🔊 ${esc(T("Listen"))}</button><button class="pv-btn pr-share">↗ ${esc(T("Share"))}</button><button class="pv-btn pr-copy">⧉ ${esc(T("Copy"))}</button></div>
+      <div class="pr-acts"><button class="pv-btn pr-listen">🔊 ${esc(T("Listen"))}</button>${p.mine ? "" : `<button class="pv-btn pr-share">↗ ${esc(T("Share"))}</button>`}<button class="pv-btn pr-copy">⧉ ${esc(T("Copy"))}</button>${p.mine ? `<button class="pv-btn pr-del">🗑 ${esc(T("Delete"))}</button>` : ""}</div>
       <h3 class="pr-h">${esc(T(written(p) ? "Drawn from these verses" : "The prayer"))}</h3>
       <div class="pr-verses${written(p) ? "" : " pr-big"}" id="prVerses"><p class="pv-small">${esc(T("Loading the verses…"))}</p></div>
-      <p class="pr-note">${esc(T(written(p) ? WRITTEN_NOTE : BIBLE_NOTE))}</p>
+      <p class="pr-note">${esc(T(noteFor(p)))}</p>
       ${opts && opts.list && opts.list.length ? `<h3 class="pr-h">${esc(opts.listTitle || T("More prayers"))}</h3><div class="pr-grid">${opts.list.map(cardHtml).join("")}</div>` : ""}
       ${more.length ? `<h3 class="pr-h">${esc(T("More prayers:"))} ${c.icon} ${esc(T(c.name))}</h3><div class="pr-grid">${more.map(cardHtml).join("")}</div>` : ""}
       <p><button class="pv-btn pr-all">🙏 ${esc(T("All prayers"))}</button></p>`, true);
@@ -265,6 +276,7 @@ const BCPrayers = (() => {
   }
   function share(p, back){
     stopListen();
+    if(p && p.mine){ copyPrayer(p); return; }   // a link would not open on another device: copy the words instead
     const url = linkFor(p && p.id), text = inviteText(p), both = text + "\n" + url, wide = matchMedia("(min-width: 760px)").matches, e = encodeURIComponent;
     S.view = "share"; S.id = p ? p.id : null; S.shareP = p || null; S.shareUrl = url;
     if(p && !written(p) && !versesCached(p)) versesFor(p).then(vs => { S.verses = vs; S.versesId = p.id; });   // ready for 📋 Copy the whole prayer
@@ -389,6 +401,8 @@ const BCPrayers = (() => {
     const p = S.id && data.byId[S.id];
     if(t.closest(".pr-listen") && p){ const b = t.closest(".pr-listen"); partsOf(p, versesCached(p)).then(parts => listen(parts, b)); return; }
     if(t.closest(".pr-share") && p){ const id = p.id, prev = S.back; share(p, () => showPrayer(id, {back: prev})); return; }
+    if(t.closest(".pr-fromfile")){ stopListen(); close(); BCPaths.openImport(); return; }
+    if(t.closest(".pr-del") && p && p.mine){ if(confirm(T("Delete this prayer from this device?"))){ stopListen(); A.set("prayers.mine", A.get("prayers.mine", []).filter(x => x.id !== p.id)); refresh(); S.back = null; S.cat = "all"; showList(); } return; }
     if(t.closest(".pr-shareall")){ share(null, () => showList()); return; }
     if(t.closest(".pr-sys")){ sysShare(); return; }
     const xb = t.closest(".pv-so-x"); if(xb && BCPaths.xPhone && BCPaths.xPhone(e, xb, root, toast)) return;   // X on a phone: copy, then open X and paste
@@ -438,7 +452,7 @@ const BCPrayers = (() => {
     el.innerHTML = `<div class="pr-close-box"><h3>🙏 ${esc(T("A closing prayer"))}</h3><b class="pvx">${esc(p.title)}</b>
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : `<p class="pv-small pvx">${esc(p.by || "")}</p>`}
       <p class="pv-small">${p.refs.map(r => { const q = parse(r); return `<a href="#" class="pv-go" data-b="${esc(q.book)}" data-c="${q.c1}" data-v="${q.v1 || ""}">${esc(A.bookName(q.book) + " " + label(r.slice(q.book.length + 1)))}</a>`; }).join(" · ")}</p>
-      <p class="pr-note">${esc(T(written(p) ? WRITTEN_NOTE : BIBLE_NOTE))}</p>
+      <p class="pr-note">${esc(T(noteFor(p)))}</p>
       <p class="pr-note pr-love">♥ ${esc(T("BibleChat is free. If this study blessed you, you can help keep it free:"))} <a href="https://cash.app/$HansBeaugrand" target="_blank" rel="noopener">Cash App</a> · <a href="https://venmo.com/u/Hans-Beaugrand" target="_blank" rel="noopener">Venmo</a></p>
       <div class="pr-acts"><button class="pv-btn pr-cl-listen">🔊 ${esc(T("Listen to the prayer"))}</button><button class="pv-btn pr-cl-open">🙏 ${esc(T("Open in Prayers"))}</button><button class="pv-btn pr-cl-share">↗ ${esc(T("Share the prayer"))}</button></div></div>`;
     el.querySelector(".pr-cl-listen").onclick = ev => { ev.stopPropagation(); partsOf(p).then(parts => listen(parts, ev.target.closest("button"))); };
@@ -447,6 +461,8 @@ const BCPrayers = (() => {
   }
 
   /* ---------- open / close ---------- */
+  function refresh(){ if(data){ withMine(data); inLanguage(data); } }
+  async function openMine(){ S.cat = "mine"; S.q = ""; await open(); }
   async function open(id, opts){
     P.ensure && P.ensure();
     if(BCPaths.isOpen && BCPaths.isOpen()) BCPaths.close();
@@ -494,7 +510,7 @@ const BCPrayers = (() => {
 .pr-note{color:var(--muted);font-size:12.5px;font-style:italic;margin:6px 0 10px}
 .pr-ai{border:1px dashed var(--line);border-radius:14px;padding:8px 12px;margin:6px 0 10px}
 .pr-close-box{margin:22px 0 8px;border-top:1px solid var(--line);padding-top:12px}.pr-close-box h3{margin:0 0 4px;color:var(--accent)}.pr-close-box>b{display:block;margin:0 0 8px}`;
-  return {mount, open, close, openChapter, prayAbout, todayCard, closing, openHash, share: shareFrom, isOpen: () => !!root && !root.hidden,
+  return {mount, refresh, openMine, open, close, openChapter, prayAbout, todayCard, closing, openHash, share: shareFrom, isOpen: () => !!root && !root.hidden,
     load, forChapter: (b, c) => data ? forChapter(b, c) : [], forAnswer: (q, r, n) => data ? forAnswer(q, r, n) : [], today: (v, d) => data ? today(v, d) : null,
     forPath: p => forPath(p), _shareText: (p, vs) => shareText(p, vs), _data: () => data, _setData: d => { data = d; d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); } }};
 })();

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BibleChat file format (study paths and prayers)</title>
+<meta name="description" content="How a person or an AI agent writes study paths and prayers that anyone can add to BibleChat.">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:18px;background:#16191d;color:#eef0f2}a,h1,h2{color:#d9b44a}h1{font-size:24px}h2{font-size:19px;margin-top:28px}code,pre{background:#22272e;border-radius:6px;padding:1px 5px;font-size:14px}pre{padding:12px;overflow:auto}.t{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #39414b;padding:6px 8px;text-align:left;vertical-align:top}</style></head><body>
+<p><a href="./">‹ BibleChat</a></p>
+<h1>The BibleChat file format, version 1</h1>
+<p>A BibleChat file holds study paths, prayers, or both. Anyone can write one: a person, or an AI agent such as Claude. Anyone can add it to <a href="./">BibleChat</a>.</p>
+<h2>How to add a file</h2>
+<ol><li>Open <a href="./#/import">📂 Add from a file</a> (also under Study Paths → 👥 Community, and in 🙏 Prayers).</li><li>Choose the file, or paste its text.</li><li>Press <b>Check the file</b>, then <b>＋ Add to BibleChat</b>.</li></ol>
+<p>What you add stays on your own device. It is not published for others. To share it, send the file.</p>
+<h2>Rules for whoever writes the file</h2>
+<ol><li><b>References only in <code>refs</code>.</b> Never verse text. BibleChat shows the verses from its own Bibles. Do not type Scripture from memory anywhere in the file.</li>
+<li>Questions, notes and prayers are your words. BibleChat labels them as not Scripture.</li>
+<li>BibleChat's own style: ask, and let the verses answer. On debated questions show each reading with its verses and give no verdict. Be gentle. BibleChat says "Yeshua".</li>
+<li>Say who made it in <code>author</code>. If an AI wrote it, say so there, for example "Claude, for Maria".</li></ol>
+<h2>The file</h2>
+<p>Plain JSON in UTF-8. Suggested name: <code>my-study.biblechat.json</code>. At most 300,000 characters, 10 paths and 30 prayers. Fields not listed here are ignored.</p>
+<div class=t><table><tr><th>Field</th><th>Needed</th><th>What it is</th></tr><tr><td><code>format</code></td><td>yes</td><td>Always <code>"biblechat"</code></td></tr><tr><td><code>version</code></td><td>yes</td><td>Always the number <code>1</code></td></tr><tr><td><code>paths</code></td><td>one of the two</td><td>List of study paths</td></tr><tr><td><code>prayers</code></td><td>one of the two</td><td>List of prayers</td></tr></table></div>
+<h2>A study path</h2>
+<div class=t><table><tr><th>Field</th><th>Needed</th><th>What it is</th></tr><tr><td><code>title</code></td><td>yes</td><td>Up to 90 characters</td></tr><tr><td><code>question</code></td><td>yes</td><td>The starting question, up to 400</td></tr><tr><td><code>steps</code></td><td>yes</td><td>1 to 30 steps</td></tr><tr><td><code>author</code></td><td>no</td><td>Up to 60</td></tr><tr><td><code>group</code></td><td>no</td><td>A Bible study group's name, up to 80</td></tr><tr><td><code>date</code></td><td>no</td><td>Study date, like <code>2026-12-31</code></td></tr><tr><td><code>category</code></td><td>no</td><td>Topic, up to 40</td></tr><tr><td><code>closing_prayer</code></td><td>no</td><td>One prayer, shown after the path's questions</td></tr></table></div>
+<h2>A step</h2>
+<div class=t><table><tr><th>Field</th><th>Needed</th><th>What it is</th></tr><tr><td><code>question</code></td><td>yes</td><td>Up to 240 characters</td></tr><tr><td><code>refs</code></td><td>yes</td><td>1 to 12 references</td></tr><tr><td><code>note</code></td><td>no</td><td>Your note, up to 1,500</td></tr><tr><td><code>words</code></td><td>no</td><td>Up to 8 Strong's numbers, like <code>"G26"</code> or <code>"H1285"</code>. Only use numbers you have checked.</td></tr></table></div>
+<p>BibleChat adds the Bible comparison, commentaries, cross-references and the "Which verse says…?" questions itself.</p>
+<h2>A prayer</h2>
+<div class=t><table><tr><th>Field</th><th>Needed</th><th>What it is</th></tr><tr><td><code>title</code></td><td>yes</td><td>Up to 90 characters</td></tr><tr><td><code>text</code></td><td>yes</td><td>List of 1 to 20 paragraphs, each up to 1,500</td></tr><tr><td><code>refs</code></td><td>yes</td><td>1 to 12 references the prayer is drawn from</td></tr><tr><td><code>author</code></td><td>no</td><td>Up to 60</td></tr><tr><td><code>tags</code></td><td>no</td><td>Up to 20 search words</td></tr></table></div>
+<h2>References</h2>
+<p>English book names: <code>"John 3:16"</code>, <code>"Genesis 3:1-6"</code>, <code>"Genesis 1:26-2:3"</code>, <code>"Psalms 23"</code> (a whole chapter). One passage per entry. BibleChat looks up every one. If one is not found, nothing is added and it says which.</p>
+<h2>Example</h2>
+<p><a href="example.biblechat.json" download>Download the example file</a></p>
+<pre>{
+  "format": "biblechat",
+  "version": 1,
+  "paths": [
+    {
+      "title": "Do not be anxious",
+      "question": "What does the Bible say to do with worry?",
+      "author": "Example",
+      "category": "Other",
+      "steps": [
+        {
+          "question": "What does Yeshua tell His listeners to look at, and what does He say to seek first?",
+          "refs": ["Matthew 6:25-34"],
+          "note": "Read it twice. Notice what is repeated."
+        },
+        {
+          "question": "What does Paul say to do instead of worrying, and what follows?",
+          "refs": ["Philippians 4:6-7"],
+          "words": ["G3309", "G1515"]
+        },
+        {
+          "question": "What is cast on God, and why?",
+          "refs": ["1 Peter 5:6-7", "Psalms 55:22"]
+        }
+      ],
+      "closing_prayer": {
+        "title": "I bring You my cares",
+        "text": [
+          "Father, You know what I need. I bring You what worries me today.",
+          "Teach me to seek Your kingdom first, and keep my heart and mind in Your peace. In Yeshua's name, Amen."
+        ],
+        "refs": ["Matthew 6:31-33", "Philippians 4:6-7"]
+      }
+    }
+  ],
+  "prayers": [
+    {
+      "title": "Before sleep",
+      "text": ["Lord, I lie down in peace. You keep me safe through the night. Amen."],
+      "refs": ["Psalms 4:8"],
+      "tags": ["sleep", "night", "peace"]
+    }
+  ]
+}
+</pre>
+</body></html>
