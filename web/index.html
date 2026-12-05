@@ -2445,7 +2445,7 @@ function parseHash(){
   const langs = [...new Set(catalog.map(c => c.language.replace(/ \(.*\)$/, "")))];
   $("#blang").innerHTML = `<option value="">All languages</option>` + langs.map(l => `<option>${esc(l)}</option>`).join("");
   $("#blang").value = store.get("lang", "English");
-  const PATH_HASH = /^#\/paths?(\/|$)/.test(location.hash) ? location.hash : null, PRAY_HASH = /^#\/prayers?(\/|$)/.test(location.hash) ? location.hash : null;
+  const PATH_HASH = /^#\/(paths?|import)(\/|$)/.test(location.hash) ? location.hash : null, PRAY_HASH = /^#\/prayers?(\/|$)/.test(location.hash) ? location.hash : null;
   const h = parseHash();
   if(h && catalog.some(c => c.id === h.bible)) place = {bible: h.bible, book: h.book, ch: h.ch};
   if(!catalog.some(c => c.id === place.bible)) place.bible = catalog[0].id;
@@ -2467,7 +2467,7 @@ function parseHash(){
   }
   setTimeout(offline, 4000);   // 📥 then keep the KJV, the Ethiopian Canon and the rest on this phone, in the background
   addEventListener("hashchange", () => { const ch = BCPaths.cleanHash(location.hash); if(ch !== location.hash) history.replaceState(null, "", location.pathname + ch);
-    if(/^#\/paths?(\/|$)/.test(location.hash)){ BCPaths.openHash(location.hash); return; } if(/^#\/prayers?(\/|$)/.test(location.hash)){ BCPrayers.openHash(location.hash); return; } const x = parseHash(); if(x && x.bible === place.bible && bible.byName[x.book]){ go(x.book, x.ch, x.v); if(x.shared && x.v) markShared(x.v); } });
+    if(/^#\/(paths?|import)(\/|$)/.test(location.hash)){ BCPaths.openHash(location.hash); return; } if(/^#\/prayers?(\/|$)/.test(location.hash)){ BCPrayers.openHash(location.hash); return; } const x = parseHash(); if(x && x.bible === place.bible && bible.byName[x.book]){ go(x.book, x.ch, x.v); if(x.shared && x.v) markShared(x.v); } });
 })();
 /* ---------- 📲 Add BibleChat to your home screen ----------
    Android, Chrome and Edge: the button opens the browser's own "Add to Home screen / Install" box (beforeinstallprompt).

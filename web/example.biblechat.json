@@ -1,0 +1,44 @@
+{
+  "format": "biblechat",
+  "version": 1,
+  "paths": [
+    {
+      "title": "Do not be anxious",
+      "question": "What does the Bible say to do with worry?",
+      "author": "Example",
+      "category": "Other",
+      "steps": [
+        {
+          "question": "What does Yeshua tell His listeners to look at, and what does He say to seek first?",
+          "refs": ["Matthew 6:25-34"],
+          "note": "Read it twice. Notice what is repeated."
+        },
+        {
+          "question": "What does Paul say to do instead of worrying, and what follows?",
+          "refs": ["Philippians 4:6-7"],
+          "words": ["G3309", "G1515"]
+        },
+        {
+          "question": "What is cast on God, and why?",
+          "refs": ["1 Peter 5:6-7", "Psalms 55:22"]
+        }
+      ],
+      "closing_prayer": {
+        "title": "I bring You my cares",
+        "text": [
+          "Father, You know what I need. I bring You what worries me today.",
+          "Teach me to seek Your kingdom first, and keep my heart and mind in Your peace. In Yeshua's name, Amen."
+        ],
+        "refs": ["Matthew 6:31-33", "Philippians 4:6-7"]
+      }
+    }
+  ],
+  "prayers": [
+    {
+      "title": "Before sleep",
+      "text": ["Lord, I lie down in peace. You keep me safe through the night. Amen."],
+      "refs": ["Psalms 4:8"],
+      "tags": ["sleep", "night", "peace"]
+    }
+  ]
+}

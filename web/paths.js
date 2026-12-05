@@ -423,6 +423,7 @@ const BCPaths = (() => {
     return `<p class="pv-lead">Study paths made by BibleChat readers. Pick the verses, the questions, the commentaries and the Hebrew/Greek words yourself.</p>
       <div class="pv-who"><b>Who can see a path you make?</b><span>🔒 <b>Only you</b>: it stays on this device.</span><span>🔗 <b>Anyone with the link</b>: send the link or QR code; the whole path travels inside the link, nothing is stored on a server.</span><span>👥 <b>Community</b>: send it to Hans; once he has checked that every verse and word is right, it appears here for everyone.</span></div>
       <button class="pv-btn pv-primary pv-new">＋ Make your own study path</button>
+      <button class="pv-btn pv-fromfile">📂 Add from a file (paths and prayers)</button>
       <h3 class="pv-grp">✍ Your study paths</h3>`
       + (M.length ? gridWithSeries(M, P) : `<p class="pv-small">None yet. Press ＋ Make your own study path, or 📜 Make a study path under a search or chat answer.</p>`)
       + `<h3 class="pv-grp">👥 Community study paths</h3>`
@@ -1260,6 +1261,7 @@ const BCPaths = (() => {
   /* a link "#/path/<id>/<step>" or "#/path/mine/<data>" */
   async function openHash(h){
     h = cleanHash(h);
+    if(/^#\/import\/?$/.test(h)){ await openImport(); return true; }
     const all = /^#\/paths(?:\/(series|group)\/([a-z0-9-]+))?\/?$/.exec(h || "");
     if(all){
       S.arrivedList = true; S.filter = ALL; S.section = all[1] === "group" ? "community" : "paths";
@@ -1285,11 +1287,149 @@ const BCPaths = (() => {
     await open(id, n > 0 ? n - 1 : null); return true;
   }
 
+  /* ---------- 📂 BibleChat files: study paths and prayers made by a person or an AI agent (web/format.html describes the
+     format). The file holds references, never verse text. Every field is read one by one (nothing else in the file is
+     kept), every reference is looked up in the Bibles here, and nothing is saved unless the whole file passes and the
+     reader presses Add. It stays on this device. ---------- */
+  const MAX_FILE = 300000, MAX_PATHS = 50, MAX_PRAYERS = 100;
+  const FILE_PROMPT = () => `Make a BibleChat file for me. Read the format first: ${A.shareUrl("format.html")}
+
+In short: answer with one JSON object and nothing else.
+{"format": "biblechat", "version": 1,
+ "paths": [{"title": "", "question": "", "author": "", "steps": [{"question": "", "refs": ["John 3:16-17"], "note": ""}], "closing_prayer": {"title": "", "text": ["paragraph"], "refs": ["Psalms 23:1-3"]}}],
+ "prayers": [{"title": "", "text": ["paragraph"], "refs": ["Philippians 4:6-7"]}]}
+Rules: put only references in "refs", with English book names; never put verse text in the file. Use "paths", "prayers" or both. Ask questions and let the verses answer.
+
+What I want: `;
+  async function readFile(text){
+    const errors = [], out = {paths: [], prayers: [], errors};
+    const fail = m => { errors.push(m); return out; };
+    let raw = String(text || "").trim();
+    if(!raw) return fail("The file is empty.");
+    if(raw.length > MAX_FILE) return fail("The file is too big (the limit is 300,000 characters).");
+    const fence = /```(?:json)?\s*([\s\S]*?)```/.exec(raw); if(raw[0] !== "{" && fence) raw = fence[1].trim();   // an AI's answer, copied whole
+    let d; try{ d = JSON.parse(raw); }catch(e){ return fail("This isn't a BibleChat file: the JSON can't be read (" + e.message + ")."); }
+    if(!d || d.format !== "biblechat") return fail('This isn\'t a BibleChat file: it needs "format": "biblechat".');
+    if(d.version !== 1) return fail('This BibleChat reads "version": 1 only.');
+    const arr = x => (Array.isArray(x) ? x : []);
+    const str = (x, max, where, need) => { const s = typeof x === "string" ? x.trim() : "";
+      if(need && !s) errors.push(where + " is missing."); else if(s.length > max) errors.push(where + " is too long (at most " + max + " characters)."); return s.slice(0, max); };
+    async function refsOf(list, where){
+      const refs = [];
+      if(!arr(list).length){ errors.push(where + ' needs "refs": at least one verse.'); return refs; }
+      if(list.length > 12){ errors.push(where + " has more than 12 references."); return refs; }
+      for(const x of list){
+        const r = typeof x === "string" ? await normRef(x) : null, p = r && parseRef(r);
+        const vs = p ? (await readVerses(r).catch(() => ({vs: []}))).vs : [];
+        if(!vs.length || (p.v2 != null && !vs.some(v => v[1] === p.c2 && v[2] >= p.v2))) errors.push(where + ': "' + String(x).slice(0, 60) + '" is not a passage in the Bibles here.');
+        else if(!refs.includes(r)) refs.push(r);
+      }
+      return refs;
+    }
+    async function prayerOf(x, where){
+      x = x || {};
+      const text = (typeof x.text === "string" ? [x.text] : arr(x.text));
+      if(!text.length || text.length > 20) errors.push(where + ' needs "text": 1 to 20 paragraphs.');
+      return {title: str(x.title, 90, where + ": title", true), author: str(x.author, 60, where + ": author"),
+        text: text.slice(0, 20).map((t, i) => str(t, 1500, where + ": paragraph " + (i + 1), true)),
+        tags: arr(x.tags).filter(t => typeof t === "string").slice(0, 20).map(t => t.slice(0, 30)), refs: await refsOf(x.refs, where)};
+    }
+    const paths = arr(d.paths), prayers = arr(d.prayers);
+    if(!paths.length && !prayers.length) return fail('The file has no "paths" and no "prayers".');
+    if(paths.length > 10 || prayers.length > 30) return fail("One file can hold at most 10 study paths and 30 prayers.");
+    for(let i = 0; i < paths.length; i++){
+      const x = paths[i] || {}, where = "Path " + (i + 1), steps = [];
+      if(!arr(x.steps).length || x.steps.length > 30) errors.push(where + ' needs "steps": 1 to 30 steps.');
+      for(const [j, s0] of arr(x.steps).slice(0, 30).entries()){
+        const s = s0 || {}, w = where + ", step " + (j + 1), words = arr(s.words).filter(n => /^[HG]\d{1,4}$/.test(n)).slice(0, 8);
+        if(arr(s.words).length !== words.length) errors.push(w + ': "words" takes up to 8 Strong\'s numbers such as "G26" or "H1285".');
+        const look = {strongs: words, xref_top: 5}, he = words.find(n => n[0] === "H"); if(he) look.letters = he;
+        steps.push({question: str(s.question, 240, w + ": question", true), refs: await refsOf(s.refs, w), my_note: str(s.note, 1500, w + ": note"),
+          compare: ["KJV", "ETH", "BSB"], notes: ["scofield", "henry"], look_closer: look});
+      }
+      const date = str(x.date, 10, where + ": date");
+      if(date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.push(where + ': "date" is written like 2026-12-31.');
+      out.paths.push({title: str(x.title, 90, where + ": title", true), opening_question: str(x.question, 400, where + ": question", true),
+        author: str(x.author, 60, where + ": author"), group: str(x.group, 80, where + ": group") || undefined, study_date: date || undefined,
+        category: str(x.category, 40, where + ": category"), steps,
+        prayer: x.closing_prayer ? await prayerOf(x.closing_prayer, where + ", closing prayer") : null});
+    }
+    for(let i = 0; i < prayers.length; i++) out.prayers.push(await prayerOf(prayers[i], "Prayer " + (i + 1)));
+    return out;
+  }
+  /* saves a file that passed. The same path or prayer added again replaces the earlier one (progress and notes stay). */
+  async function addFile(f){
+    if(f.errors.length) throw new Error(f.errors[0]);
+    const M = mine(), Y = A.get("prayers.mine", []), stamp = Date.now().toString(36);
+    let first = null;
+    const addPrayer = (pr, id, pathId) => {
+      const sig = JSON.stringify([pr.title, pr.refs]), i = Y.findIndex(y => y.sig === sig && (y.paths || [])[0] === pathId);
+      const p = {id: i >= 0 ? Y[i].id : id, sig, category: "mine", title: pr.title, by: pr.author || undefined, text: pr.text, refs: pr.refs, tags: pr.tags, mine: true, paths: pathId ? [pathId] : undefined};
+      if(i >= 0) Y[i] = p; else Y.unshift(p);
+    };
+    for(const [n, x] of f.paths.entries()){
+      const sig = JSON.stringify([x.title, x.opening_question, x.steps.map(s => s.refs)]), i = M.findIndex(y => y.sig === sig);
+      const quiz = await autoQuiz(x.steps);
+      const p = {id: i >= 0 ? M[i].id : "mine-" + stamp + "-" + n, sig, title: x.title, opening_question: x.opening_question, author: x.author, group: x.group, study_date: x.study_date,
+        category: x.category, steps: x.steps, quiz, show: Math.min(10, Math.max(quiz.length, 1)), mine: true, visibility: "private", updated: new Date().toISOString().slice(0, 10),
+        sources: ["Added from a file" + (x.author ? ", made by " + x.author : ""), "KJV", "ETH", "BSB", "Strong's", "OpenBible cross-references"]};
+      if(i >= 0) M[i] = p; else M.unshift(p);
+      if(x.prayer) addPrayer(x.prayer, "my-" + stamp + "-c" + n, p.id);
+      first = first || p.id;
+    }
+    f.prayers.forEach((pr, n) => addPrayer(pr, "my-" + stamp + "-" + n));
+    if(M.length > MAX_PATHS || Y.length > MAX_PRAYERS) throw new Error("There is no room: this device keeps " + MAX_PATHS + " of your own paths and " + MAX_PRAYERS + " of your own prayers. Delete some first.");
+    set("mine", M); A.set("prayers.mine", Y);
+    return {path: first, paths: f.paths.length, prayers: f.prayers.length + f.paths.filter(x => x.prayer).length};
+  }
+  function showImport(){
+    S.view = "import"; S.path = null; S.file = null; S.section = "community";
+    frame("📂 Add from a file", `<p class="pv-lead">Add study paths and prayers from a BibleChat file. A friend can make one, or an AI such as Claude. BibleChat checks every verse reference first. What you add stays on this device.</p>
+      <div class="pv-reqf">
+        <label>Choose a file<input type="file" id="pvFile" accept=".json,.txt,application/json,text/plain"></label>
+        <label>…or paste it here<textarea id="pvPaste" rows="6" placeholder='{"format": "biblechat", "version": 1, …}'></textarea></label>
+        <div class="pv-nav"><button type="button" class="pv-btn pv-primary pv-filecheck">Check the file</button></div>
+        <div id="pvFileOut" aria-live="polite"></div>
+      </div>
+      <h3 class="pv-grp">🤖 Ask an AI to make one</h3>
+      <p class="pv-small">Copy the instructions, paste them to your AI, say what you want, then paste its answer above.</p>
+      <div class="pv-nav"><button type="button" class="pv-btn pv-fileprompt">⧉ Copy the instructions for an AI</button><a class="pv-btn" href="${esc(A.shareUrl("format.html"))}" target="_blank" rel="noopener">📄 The file format</a></div>`, true);
+    root.querySelector("#pvFile").onchange = e => { const f = e.target.files[0]; if(!f) return;
+      if(f.size > MAX_FILE * 4){ fileResult({paths: [], prayers: [], errors: ["The file is too big."]}); return; }
+      f.text().then(t => { root.querySelector("#pvPaste").value = t; checkFile(); }); };
+    root.querySelector("#pvPaste").oninput = () => { S.file = null; root.querySelector("#pvFileOut").innerHTML = ""; };
+  }
+  async function openImport(){ if(A.onOpen) A.onOpen(); await loadList(); showImport(); }
+  async function checkFile(){
+    const box = root.querySelector("#pvFileOut"), text = root.querySelector("#pvPaste").value;
+    box.innerHTML = `<p class="pv-small">Checking every verse…</p>`;
+    let f; try{ f = await readFile(text); }catch(e){ f = {paths: [], prayers: [], errors: ["The file couldn't be checked. Check the internet connection and try again."]}; }
+    if(S.view === "import" && root.querySelector("#pvPaste").value === text) fileResult(f);
+  }
+  function fileResult(f){
+    const box = root.querySelector("#pvFileOut"); S.file = f.errors.length ? null : f;
+    if(f.errors.length){ box.innerHTML = `<p class="pv-err">Nothing was added. Please fix this (you can paste these lines back to your AI):</p><ul>${f.errors.slice(0, 20).map(m => `<li class="pvx">${esc(m)}</li>`).join("")}</ul>`; return; }
+    const prayer = (p, w) => `<li class="pvx"><b>🙏 ${esc(p.title)}</b>${w}<br><small>${esc(p.refs.map(label).join(" · "))}</small></li>`;
+    box.innerHTML = `<p>✓ Every reference was found. This file holds:</p><ul>${f.paths.map(p => `<li class="pvx"><b>📜 ${esc(p.title)}</b> · ${p.steps.length} steps${p.author ? " · " + esc(p.author) : ""}</li>${p.prayer ? prayer(p.prayer, " (closing prayer)") : ""}`).join("")}${f.prayers.map(p => prayer(p, "")).join("")}</ul>
+      <p class="pv-small">The questions, notes and prayers are the words of whoever made the file, not Scripture. BibleChat has checked the references, not the words. Read them against the verses.</p>
+      <div class="pv-nav"><button type="button" class="pv-btn pv-primary pv-fileadd">＋ Add to BibleChat</button></div>`;
+  }
+  async function fileAdd(){
+    const f = S.file; if(!f) return; S.file = null;
+    let r; try{ r = await addFile(f); }catch(e){ fileResult({paths: [], prayers: [], errors: [e.message]}); return; }
+    if(typeof BCPrayers !== "undefined") BCPrayers.refresh();
+    A.toast(T("Added on this device."));
+    if(r.path) await showPath(r.path, 0); else { close(); await BCPrayers.openMine(); }
+  }
+  function copyPrompt(){ const t = FILE_PROMPT();
+    const old = () => { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); }catch(e){} a.remove(); A.toast(T("Copied")); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => A.toast(T("Copied")), old); else old(); }
+
   /* ---------- events ---------- */
   function onClick(e){
     const t = e.target;
     if(t.closest(".pv-close")){ close(); return; }
-    if(t.closest(".pv-back")){ if(S.view === "edit"){ S.draft = null; showList(); return; } if(S.view === "share" && S.shareFrom === "series" && S.series) showFolder(S.folderKind || "series", S.series); else if(S.view === "request" || (S.view === "share" && S.shareFrom === "list")) showList(); else if(S.view === "word" || S.view === "share") showPath(S.path.id, S.step); else if((S.view === "step" || S.view === "quiz" || S.view === "reflect") && S.path && S.path.series) showSeries(S.path.series.id); else if((S.view === "step" || S.view === "quiz" || S.view === "reflect") && S.path && S.path.group) showFolder("group", slug(S.path.group)); else if(S.view === "step" || S.view === "quiz" || S.view === "reflect" || S.view === "quoted" || S.view === "series") showList(); else close(); return; }
+    if(t.closest(".pv-back")){ if(S.view === "import"){ showList(); return; } if(S.view === "edit"){ S.draft = null; showList(); return; } if(S.view === "share" && S.shareFrom === "series" && S.series) showFolder(S.folderKind || "series", S.series); else if(S.view === "request" || (S.view === "share" && S.shareFrom === "list")) showList(); else if(S.view === "word" || S.view === "share") showPath(S.path.id, S.step); else if((S.view === "step" || S.view === "quiz" || S.view === "reflect") && S.path && S.path.series) showSeries(S.path.series.id); else if((S.view === "step" || S.view === "quiz" || S.view === "reflect") && S.path && S.path.group) showFolder("group", slug(S.path.group)); else if(S.view === "step" || S.view === "quiz" || S.view === "reflect" || S.view === "quoted" || S.view === "series") showList(); else close(); return; }
     const sc = t.closest(".pv-pc-share"); if(sc){ shareFromCard(sc.dataset.id); return; }
     if(t.closest(".pv-add")){ showRequest(); return; }
     if(t.closest(".pv-guide")){ gdButton(); return; }
@@ -1303,6 +1443,10 @@ const BCPaths = (() => {
     if(t.closest(".pv-lsstop")){ lsStop(); return; }
     const sg = t.closest(".pv-segb"); if(sg){ S.section = sg.dataset.sec; showList(); return; }
     if(t.closest(".pv-new")){ editPath(null); return; }
+    if(t.closest(".pv-fromfile")){ showImport(); return; }
+    if(t.closest(".pv-filecheck")){ checkFile(); return; }
+    if(t.closest(".pv-fileadd")){ fileAdd(); return; }
+    if(t.closest(".pv-fileprompt")){ copyPrompt(); return; }
     const ed = t.closest(".pv-edit"); if(ed){ const p = mine().find(x => x.id === ed.dataset.id); if(p){ const c = JSON.parse(JSON.stringify(p)); if(c.received){ c.id = "mine-" + Date.now().toString(36); delete c.received; delete c.sig; c.isNew = true; } editPath(c); } return; }
     if(t.closest(".pv-eddel")){ if(confirm(T("Delete this study path from this device?"))){ set("mine", mine().filter(x => x.id !== S.draft.id)); S.draft = null; showList(); } return; }
     const eb = t.closest("[data-ed]"); if(eb && S.view === "edit"){ e.preventDefault(); edAction(eb); return; }
@@ -1659,7 +1803,8 @@ mark.pv-diff{background:var(--hl,rgba(255,205,60,.35));color:inherit;border-radi
   /* remember where the reader is before another screen covers the path (🙏 sharing the closing prayer), so reopen() returns there */
   function remember(){ if(root && !root.hidden) lastView = {view: S.view === "quiz" || S.view === "reflect" ? S.view : S.view === "word" || S.view === "share" ? "step" : S.view, id: S.path && S.path.id, step: S.step, top: root.scrollTop}; }
   return {mount, open, close, reopen, remember, openHash, cleanHash, shortPath, linkOf, xPhone, isPhone, fromAnswer, choose, parseRef, label: LABEL, isOpen: () => root && !root.hidden,
-    findPaths, openCommunity, preload: () => loadList(), normRef, _setList: l => { list = l; }, _inLang: inLang,
+    findPaths, openCommunity, openImport, _file: {read: (adapter, text) => { A = adapter; return readFile(text); }, add: f => addFile(f)},
+    preload: () => loadList(), normRef, _setList: l => { list = l; }, _inLang: inLang,
     // tests/test_guided.py: what guided study would say for one step (a pretend page and adapter), and its spoken commands
     _guided: {paths: GUIDED, command: gdCommand, parts: (adapter, page, path, step, intro) => { const o = [A, root, S.path, S.step];
       A = adapter; root = page; S.path = path; S.step = step; try{ return gdParts(intro); }finally{ [A, root, S.path, S.step] = o; } }},   // _setList: tests hand in paths/index.json

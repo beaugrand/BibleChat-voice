@@ -20,6 +20,14 @@ Notes for AI agents:
 - A study path: `https://beaugrand.github.io/BibleChat-voice/p/<path-id>/`, for example `/p/forgiveness/`. `/p/` lists all paths.
 - A prayer: `https://beaugrand.github.io/BibleChat-voice/pray/<prayer-id>/`, for example `/pray/ring-of-fire/`. `/pray/` lists all prayers.
 
+## Make study paths and prayers (BibleChat file)
+
+You can write a file that a person adds to their BibleChat (📂 Add from a file). It is JSON and holds verse references, never verse text.
+
+- [File format and rules](https://beaugrand.github.io/BibleChat-voice/format.html)
+- [Example file](https://beaugrand.github.io/BibleChat-voice/example.biblechat.json)
+- The upload screen: `https://beaugrand.github.io/BibleChat-voice/#/import`
+
 ## Connect an agent (MCP connector)
 
 - [Connector guide](https://github.com/beaugrand/BibleChat-voice/blob/main/connector/README.md): the MCP server, its eight read-only tools and how to run it
