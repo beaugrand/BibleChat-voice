@@ -116,6 +116,7 @@ const BCVoices = (() => {
     try{
       W.speechSynthesis.cancel();
       const u = new W.SpeechSynthesisUtterance(sample(v)); u.lang = v.lang; u.voice = v; u.rate = .95;
+      try{ if(W.navigator.audioSession) W.navigator.audioSession.type = "playback"; }catch(e){}
       W.speechSynthesis.speak(u);
     }catch(e){}
   }
