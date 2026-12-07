@@ -4,6 +4,8 @@
 FROM python:3.12-slim
 WORKDIR /app
 COPY bibleask /app/bibleask
+COPY packaging/paths /app/packaging/paths
+COPY web/prayers.json web/format.html web/example.biblechat.json /app/web/
 COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /app/
 ENV HOST=0.0.0.0 PORT=8000 PYTHONUNBUFFERED=1
 EXPOSE 8000

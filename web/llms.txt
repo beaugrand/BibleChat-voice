@@ -30,10 +30,10 @@ You can write a file that a person adds to their BibleChat (📂 Add from a file
 
 ## Connect an agent (MCP connector)
 
-- [Connector guide](https://github.com/beaugrand/BibleChat-voice/blob/main/connector/README.md): the MCP server, its eight read-only tools and how to run it
+- [Connector guide](https://github.com/beaugrand/BibleChat-voice/blob/main/connector/README.md): the MCP server, its twelve read-only tools and how to run it
 - [MCP server code](https://github.com/beaugrand/BibleChat-voice/blob/main/bibleask/mcp_server.py): Python, standard library only
 
-Tools: `get_passage` (exact text of a verse, range or chapter), `search_bible`, `study_verse` (word by word with Strong's numbers, topics, cross-references), `strongs_word`, `find_topic`, `cross_references`, `bible_dictionary`, `list_bibles`. The connector runs on the local computer today. A public hosted address is not available yet.
+Tools: `get_passage` (exact text of a verse, range or chapter), `search_bible`, `study_verse` (word by word with Strong's numbers, topics, cross-references), `strongs_word`, `find_topic`, `cross_references`, `bible_dictionary`, `list_bibles`, `list_content` (every study path and prayer with its id), `get_study_path` (a path's questions, "For me" lines and verses), `get_prayer` (a prayer's text, "prayed by" and verses), `get_file_format` (the BibleChat file format and the example, to write a file a person adds at `#/import`). The connector runs on the local computer today. A public hosted address is not available yet.
 
 ## Documentation
 
