@@ -51,6 +51,7 @@ const BCVoice = (() => {
       const u = new W.SpeechSynthesisUtterance(text), v = A && A.voice ? A.voice(lang) : null;
       u.lang = v ? v.lang : lang; try{ if(v) u.voice = v; }catch(e){} u.rate = .95;
       u.onend = () => res(); u.onerror = () => res();   // a voice that fails is skipped, never an error box
+      try{ if(W.navigator.audioSession) W.navigator.audioSession.type = "playback"; }catch(e){}   // speak through Bluetooth/headphones, not the phone speaker
       W.speechSynthesis.speak(u);
     });
   }

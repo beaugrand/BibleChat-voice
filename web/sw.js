@@ -1,6 +1,6 @@
 // BibleChat web: keeps the app and every Bible you opened on this phone, so it also works offline.
 // index.html (offline()) also fetches the KJV, the Ethiopian Canon and the study data in the background; they are kept here.
-const SHELL = "bc-shell-v27", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
+const SHELL = "bc-shell-v28", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
 const OCR = "bc-ocr-v1";   // 📷 Bible Lens: the page reader (ocr/, about 7 MB on the phone); a new Tesseract.js version: change this
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "cashapp-qr.jpg", "i18n.js", "smart.js", "guide.js", "guide.json", "paths.js", "quoted.json", "paths/index.json", "prayers.js", "prayers.json", "prayers.es.json", "prayers.de.json", "news.js", "voice.js", "voices.js", "lens.js", "format.html", "example.biblechat.json", "prophecy.json", "data/catalog.json"];
 // the study paths and their pictures are kept too, so a path works offline after the first visit;

@@ -1033,6 +1033,7 @@ function sayFrom(i, tok){
   const u = new SpeechSynthesisUtterance((i === 0 ? intro(lang) : "") + vs[i][1]);
   u.lang = voice ? voice.lang : lang; try{ if(voice) u.voice = voice; }catch(e){} u.rate = .95;
   u.onend = () => sayFrom(i + 1, tok); u.onerror = () => { if(tok === sayTok) sayPause(); };
+  try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}   // route the sound like music: to Bluetooth/headphones, not the phone's own speaker
   speechSynthesis.speak(u);
 }
 function sayStart(i, until){
