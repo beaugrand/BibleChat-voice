@@ -1,7 +1,8 @@
 # BibleChat connector (MCP server)
 
 Lets Claude and other AI apps use BibleChat: real Bible text plus Strong's Hebrew and Greek, cross-references,
-Nave's topics, Matthew Henry and Easton's dictionary. Every answer quotes real verses with their references.
+Nave's topics, Matthew Henry and Easton's dictionary. Agents can also read the study paths and prayers, and the
+BibleChat file format so they can write a file a person adds in the app. Every answer quotes real verses with their references.
 Code: [`bibleask/mcp_server.py`](../bibleask/mcp_server.py). Python standard library only.
 
 ## Tools (all read-only)
@@ -16,6 +17,14 @@ Code: [`bibleask/mcp_server.py`](../bibleask/mcp_server.py). Python standard lib
 | `cross_references` | Links from one verse, or between two books (`Daniel and Revelation`) |
 | `bible_dictionary` | Easton's Bible Dictionary entry (`Patmos`) |
 | `list_bibles` | The Bibles available |
+| `list_content` | Every study path and every prayer, with id, title and category |
+| `get_study_path` | One study path (`forgiveness`): title, opening question, every step with its question, "For me" line, references and verse text |
+| `get_prayer` | One prayer (`ring-of-fire`): title, prayer text, "prayed by" and its verses |
+| `get_file_format` | How to write a BibleChat file (the text of `web/format.html`) plus the example file. The person adds the file in the app at `#/import`; the connector does not upload or check files |
+
+Study paths come from `packaging/paths/` (English), prayers from `web/prayers.json`. Verse text always comes from the
+Bible files through the same code as `get_passage` (King James Version); the questions, notes and written prayers are
+BibleChat's words and are labelled as not Scripture.
 
 ## On your own computer (Claude Desktop, Claude Code)
 

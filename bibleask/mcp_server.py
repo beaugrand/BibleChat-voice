@@ -1,7 +1,8 @@
 """BibleChat as a connector (MCP server) for Claude and other AI apps.
 
 It lets an AI look up verses, search the Bible, open Strong's Hebrew and Greek words, cross-references,
-Nave's topics, Matthew Henry and Easton's dictionary, always quoting real Bible text.
+Nave's topics, Matthew Henry and Easton's dictionary, always quoting real Bible text. Agents can also read BibleChat's
+study paths and prayers and the BibleChat file format, so they can write a file a person adds in the app (#/import).
 
 Two ways to run it (Python standard library only, nothing to install):
 
@@ -14,11 +15,13 @@ Two ways to run it (Python standard library only, nothing to install):
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
 import re
 import sys
 import threading
+from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Optional
 
@@ -40,7 +43,9 @@ INSTRUCTIONS = (
     "return them and give the reference with each one; never write Scripture from memory. Use get_passage for a "
     "reference, search_bible for words or ideas, study_verse for the original Hebrew/Greek words, cross-references, "
     "topics and Matthew Henry, strongs_word for a Strong's number, find_topic for a subject, cross_references for "
-    "links between verses or whole books, and bible_dictionary for names and places."
+    "links between verses or whole books, and bible_dictionary for names and places. To see BibleChat's study paths "
+    "and prayers use list_content, get_study_path and get_prayer; to write a BibleChat file a person can add in the app, "
+    "read get_file_format first."
 )
 
 # ---------------------------------------------------------------------------------------------- data
@@ -243,6 +248,181 @@ def t_bible_dictionary(a: dict) -> str:
     return f"Easton's Bible Dictionary (1897): {e['term']}\n\n{e['text'][:6000]}"
 
 
+# ---------------------------------------------------------------------------------------------- study paths, prayers, file format
+# Read from the project's own files (English): packaging/paths/<id>.json (the hand-written paths; web/paths/ when only
+# the built copies are there, as in the computer app), web/prayers.json, web/format.html, web/example.biblechat.json.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
+
+
+def _paths_dir() -> str:
+    for d in (os.path.join(ROOT, "packaging", "paths"), os.path.join(ROOT, "web", "paths")):
+        if glob.glob(os.path.join(d, "*.json")):
+            return d
+    return os.path.join(ROOT, "packaging", "paths")
+
+
+def _read_json(path: str):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def all_paths() -> list[dict]:
+    out = []
+    for f in sorted(glob.glob(os.path.join(_paths_dir(), "*.json"))):
+        try:
+            d = _read_json(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get("id") and d.get("steps"):
+            out.append(d)
+    return out
+
+
+def one_path(pid: str) -> Optional[dict]:
+    pid = (pid or "").strip().lower()
+    if not _ID.match(pid):
+        return None
+    f = os.path.join(_paths_dir(), pid + ".json")
+    try:
+        d = _read_json(f)
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) and d.get("steps") else None
+
+
+def prayer_data() -> dict:
+    return _read_json(os.path.join(ROOT, "web", "prayers.json"))
+
+
+def _category_names(data: dict) -> dict:
+    return {c["id"]: c.get("name", c["id"]) for c in data.get("categories", [])}
+
+
+def _verses(ref: str) -> str:
+    """Verse text for one reference, from the Bible files through get_passage (KJV), without the Bible's name line."""
+    text = t_get_passage({"reference": ref})
+    if text.startswith(kjv()[0].name + "\n\n"):
+        return text.split("\n\n", 1)[1]
+    return ("(This book is not in the built-in King James Version, for example 1 Enoch or Jubilees from the Ethiopian "
+            "Canon. Its text is in the app, on the path's page.)")
+
+
+def t_list_content(_a: dict) -> str:
+    paths = all_paths()
+    pd = prayer_data()
+    cats = _category_names(pd)
+    out = [f"Study paths ({len(paths)}). Open one with get_study_path and its id:"]
+    out += [f"- {p['id']}: {p.get('title', p['id'])} [{p.get('category', '')}]" for p in paths]
+    out += ["", f"Prayers ({len(pd.get('prayers', []))}). Open one with get_prayer and its id:"]
+    out += [f"- {p['id']}: {p.get('title', p['id'])} [{cats.get(p.get('category'), p.get('category', ''))}]"
+            for p in pd.get("prayers", [])]
+    out += ["", f"Links: a study path is {APP_URL}p/<id>/ and a prayer is {APP_URL}pray/<id>/."]
+    return "\n".join(out)
+
+
+def t_get_study_path(a: dict) -> str:
+    pid = str(a.get("id", "")).strip()
+    p = one_path(pid)
+    if not p:
+        return f"No study path with the id “{pid}”. list_content lists every path and its id."
+    out = [f"Study path: {p.get('title', p['id'])}", f"Id: {p['id']} · Category: {p.get('category', '')} · Link: {APP_URL}p/{p['id']}/",
+           "", f"Opening question: {p.get('opening_question', '')}",
+           "", "The questions and “For me” lines are BibleChat's words, not Scripture. The verses are the King James "
+           "Version, from the Bible files."]
+    for i, s in enumerate(p.get("steps", []), 1):
+        out += ["", f"Step {i}: {s.get('question', '')}"]
+        if s.get("apply"):
+            out.append(f"For me: {s['apply']}")
+        refs = [r for r in s.get("refs", []) if isinstance(r, str)]
+        out.append("Verses: " + "; ".join(refs))
+        for r in refs:
+            out += [f"[{r}]", _verses(r)]
+    return "\n".join(out)
+
+
+def t_get_prayer(a: dict) -> str:
+    pid = str(a.get("id", "")).strip().lower()
+    pd = prayer_data()
+    p = next((x for x in pd.get("prayers", []) if x.get("id") == pid), None)
+    if not p:
+        return f"No prayer with the id “{pid}”. list_content lists every prayer and its id."
+    cat = _category_names(pd).get(p.get("category"), p.get("category", ""))
+    out = [f"Prayer: {p.get('title', pid)}", f"Id: {pid} · Category: {cat} · Link: {APP_URL}pray/{pid}/"]
+    if p.get("by"):
+        out.append(f"Prayed by: {p['by']}")
+    if p.get("text"):
+        out += ["", "The prayer (written for BibleChat from the verses below; the words of a man, not Scripture):", ""]
+        out += p["text"]
+    else:
+        out += ["", "This prayer is recorded in the Bible itself: its words are the verses below."]
+    refs = [r for r in p.get("refs", []) if isinstance(r, str)]
+    out += ["", "Verses: " + "; ".join(refs)]
+    for r in refs:
+        out += [f"[{r}]", _verses(r)]
+    return "\n".join(out)
+
+
+class _Text(HTMLParser):
+    """web/format.html as plain text: headings, paragraphs, list items and table rows on their own lines."""
+    BLOCK = {"p", "h1", "h2", "h3", "li", "tr", "pre", "div", "table", "ol", "ul"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts, self.skip, self.cell = [], 0, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("style", "script", "head"):
+            self.skip += 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+            if tag in ("h1", "h2", "h3"):
+                self.parts.append("## " if tag != "h1" else "# ")
+            elif tag == "li":
+                self.parts.append("- ")
+            elif tag == "tr":
+                self.cell = 0
+        elif tag in ("td", "th"):
+            if self.cell:
+                self.parts.append(" | ")
+            self.cell += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("style", "script", "head"):
+            self.skip = max(0, self.skip - 1)
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def format_text() -> str:
+    with open(os.path.join(ROOT, "web", "format.html"), encoding="utf-8") as f:
+        raw = f.read()
+    raw = re.split(r"<h2>\s*Example\s*</h2>", raw)[0]   # the example follows, from the example file itself
+    p = _Text()
+    p.feed(raw)
+    out = []
+    for ln in "".join(p.parts).splitlines():
+        ln = re.sub(r"[ \t]+", " ", ln).strip()
+        if not ln or ln == "‹ BibleChat":
+            continue
+        if ln.startswith("#") and out:
+            out.append("")
+        out.append(ln)
+    return "\n".join(out)
+
+
+def t_get_file_format(_a: dict) -> str:
+    with open(os.path.join(ROOT, "web", "example.biblechat.json"), encoding="utf-8") as f:
+        example = f.read().strip()
+    return (format_text() + "\n\n## Example (web/example.biblechat.json)\n\n" + example +
+            f"\n\nPublished at {APP_URL}format.html. This connector does not upload or check files: the person adds "
+            f"the file in the app at {APP_URL}#/import, which checks every reference.")
+
+
 def _tool(name, title, desc, props, required, fn):
     return {"name": name, "title": title, "description": desc,
             "inputSchema": {"type": "object", "properties": props, "required": required},
@@ -280,6 +460,18 @@ TOOLS = [
           "Easton's Bible Dictionary (1897) entry for a person, place or word, e.g. 'Patmos', 'Melchizedek'.",
           {"term": {"type": "string"}}, ["term"], t_bible_dictionary),
     _tool("list_bibles", "List Bibles", "The Bibles this connector can quote from.", {}, [], t_list_bibles),
+    _tool("list_content", "List study paths and prayers",
+          "Every BibleChat study path and prayer with its id, title and category.", {}, [], t_list_content),
+    _tool("get_study_path", "Get a study path",
+          "One study path: title, opening question and every step with its question, its “For me” line, its verse "
+          "references and the verse text (KJV, from the Bible files).",
+          {"id": {"type": "string", "description": "A path id from list_content, e.g. 'forgiveness'"}}, ["id"], t_get_study_path),
+    _tool("get_prayer", "Get a prayer",
+          "One BibleChat prayer: title, prayer text, who prayed it (for prayers recorded in the Bible) and its verses (KJV).",
+          {"id": {"type": "string", "description": "A prayer id from list_content, e.g. 'ring-of-fire'"}}, ["id"], t_get_prayer),
+    _tool("get_file_format", "BibleChat file format",
+          "How to write a BibleChat file (study paths and prayers, JSON, references only) with a full example. "
+          "The person adds the file in the app at #/import.", {}, [], t_get_file_format),
 ]
 _BY_NAME = {t["name"]: t for t in TOOLS}
 
