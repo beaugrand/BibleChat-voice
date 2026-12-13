@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cross-Reference Rainbow</title>
+<meta property="og:title" content="The Bible's Cross-Reference Rainbow">
+<meta property="og:description" content="See which verses point at each other. Tap the rainbow to zoom in.">
+<meta property="og:image" content="https://beaugrand.github.io/BibleChat-voice/rainbow.jpg">
+<meta property="og:url" content="https://beaugrand.github.io/BibleChat-voice/crossrefs.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive arc diagram of Bible cross-references, like a rainbow from Genesis to Revelation. Tap a line to read the linked verses and open them in BibleChat.">
 <style>
 body{margin:0;background:#05070c;color:#eef2f8;font:16px/1.5 system-ui,sans-serif}
@@ -22,7 +27,8 @@ small{color:#9aa6ba}
 <a id="home" href="./">‹ BibleChat</a>
 <h1>Cross-Reference Rainbow</h1>
 <small>Each line joins two chapters that cross-reference each other. Zoom in with big taps: a book, then a chapter, then the passage it points to.</small>
-<div class="row"><select id="book" aria-label="Book"><option value="">Whole Bible</option></select><span id="trail"><button id="back" hidden>‹ Zoom out</button></span></div>
+<div class="row"><select id="book" aria-label="Book"><option value="">Whole Bible</option></select><span id="trail"><button id="back" hidden>‹ Zoom out</button></span><button id="share">↗ Share</button></div>
+<div id="shared" aria-live="polite"></div>
 <canvas id="c" role="img" aria-label="Arcs joining cross-referenced chapters, Genesis on the left to Revelation on the right"></canvas>
 <div class="row"><span id="title" aria-live="polite">Loading…</span></div>
 <div id="picks"></div>
@@ -70,8 +76,12 @@ async function load(){
       p.w += votes; p.links.push([i, v, j, tv, tc2, tv2, votes]); } } });
   pairs = [...map.values()].sort((x, y) => y.w - x.w);
   const start = location.hash.slice(1).split(".");
+  const at = (n, c) => chIdx[books.indexOf(decodeURIComponent(n || "")) + "." + c];
   if(start[0] && books.includes(decodeURIComponent(start[0]))) book = books.indexOf(decodeURIComponent(start[0]));
+  if(at(start[0], start[1]) !== undefined) chapter = at(start[0], start[1]);
   view();
+  const to = at(start[2], start[3]), line = to === undefined ? null : shown.find(p => p.a === to || p.z === to);
+  if(chapter !== null && line) show(line);
 }
 
 const hue = p => 266 - 266 * (p.z - p.a) / chapters.length;
@@ -168,6 +178,21 @@ cv.addEventListener("pointermove", e => { if(down) hover(e); });
 cv.addEventListener("pointerup", e => { if(!down) return; down = false; book = bookAt(e); chapter = null; view(); });
 cv.addEventListener("pointercancel", () => { down = false; view(); });
 $("back").onclick = () => { if(chapter !== null) chapter = null; else book = null; view(); };
+// the link to what is on screen now; the phone's own share sheet sends it, or it is copied
+function link(){
+  const parts = [], add = i => parts.push(encodeURIComponent(books[chapters[i].b]), chapters[i].c);
+  if(chapter !== null){ add(chapter); if(other) add(other.a === chapter ? other.z : other.a); }
+  else if(book !== null) parts.push(encodeURIComponent(books[book]));
+  return (EMBED ? APP + "crossrefs.html" : location.href.split("#")[0]) + (parts.length ? "#" + parts.join(".") : "");
+}
+$("share").onclick = async () => {
+  if(!books) return;
+  const url = link(), note = $("shared"); note.textContent = "";
+  if(navigator.share){ try{ await navigator.share({title: "Cross-Reference Rainbow", text: $("title").textContent.startsWith("Tap") ? "See which Bible verses point at each other" : $("title").textContent, url}); return; }
+    catch(e){ if(e.name === "AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); note.textContent = "Link copied."; }
+  catch(e){ note.textContent = url; }
+};
 $("book").onchange = () => { book = $("book").value === "" ? null : +$("book").value; chapter = null; view(); };
 let width = 0; addEventListener("resize", () => { if(pairs && cv.clientWidth !== width){ width = cv.clientWidth; draw(); paint(); } });
 $("home").href = APP;
