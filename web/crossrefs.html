@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-Reference Rainbow</title>
+<meta name="claude:search" content="An interactive arc diagram of Bible cross-references, like a rainbow from Genesis to Revelation. Tap a line to read the linked verses and open them in BibleChat.">
+<style>
+body{margin:0;background:#05070c;color:#eef2f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:12px}
+a{color:#8fc7ff}h1{font-size:20px;margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+select,button{font:inherit;background:#161c29;color:inherit;border:1px solid #33405a;border-radius:8px;padding:8px 10px;min-height:44px}
+canvas{width:100%;display:block;touch-action:none;cursor:crosshair}
+#title{font-weight:600;font-size:18px}
+.pair{border-top:1px solid #222b3d;padding:10px 0}.pair b{display:block}
+.pair p{margin:2px 0 8px}
+small{color:#9aa6ba}
+</style></head><body><main>
+<a id="home" href="./">‹ BibleChat</a>
+<h1>Cross-Reference Rainbow</h1>
+<small>Each line joins two chapters that cross-reference each other. Tap a line, or slide your finger until the one you want lights up.</small>
+<div class="row"><select id="book" aria-label="Book"><option value="">Whole Bible</option></select></div>
+<canvas id="c" role="img" aria-label="Arcs joining cross-referenced chapters, Genesis on the left to Revelation on the right"></canvas>
+<div class="row"><span id="title">Loading…</span></div>
+<div class="row" id="nav" hidden><button id="prev">‹ Line</button><button id="next">Line ›</button><small id="count"></small></div>
+<div id="list"></div>
+<p><small>Cross-references: <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY). Picture idea: the arc diagram by Chris Harrison and Christoph Römhild.</small></p>
+</main>
+<script>
+"use strict";
+const EMBED = window.BC_EMBED || null;            // a single-file preview carries its own data
+const APP = EMBED ? EMBED.app : "./";
+const $ = id => document.getElementById(id);
+const get = async u => { const r = await fetch(u); if(!r.ok) throw new Error(u); return r.json(); };
+const saved = k => { try{ return JSON.parse(localStorage.getItem("bcw." + k)); }catch(e){ return null; } };
+let books, text = [], bibleId = "eng-kjv", chapters = [], chIdx = {}, verses = [], pairs, shown = [], near = [], at = 0, geo;
+const cv = $("c"), ctx = cv.getContext("2d"), base = document.createElement("canvas");
+
+async function load(){
+  let xref, bible;
+  if(EMBED){ books = EMBED.books; bible = EMBED.bible; xref = EMBED.xref; }
+  else {
+    books = await get("data/study/books.json");
+    const want = (saved("place") || {}).bible || "eng-kjv";
+    bible = await get("data/" + want + ".json").catch(() => null);
+    // a New Testament or partial Bible can't show both ends of every line: use the King James then
+    if(bible && books.every(n => bible.books.some(b => b.n === n))) bibleId = want;
+    else bible = await get("data/eng-kjv.json");
+    xref = await Promise.all(books.map((_, i) => get("data/study/xref/" + i + ".json").catch(() => ({}))));
+  }
+  books.forEach((name, b) => {
+    const book = bible.books.find(x => x.n === name);
+    for(const [c, vs] of book.c){
+      chIdx[b + "." + c] = chapters.length;
+      chapters.push({b, c, n: vs.length});
+      text.push(Object.fromEntries(vs));
+    }
+    const o = document.createElement("option"); o.value = b; o.textContent = name; $("book").appendChild(o);
+  });
+  // one line for each pair of chapters; it keeps every verse link between them
+  const map = new Map();
+  xref.forEach((refs, b) => { for(const key in refs){ const [c, v] = key.split(":").map(Number), i = chIdx[b + "." + c];
+    for(const [tb, tc, tv, tc2, tv2, votes] of refs[key]){ const j = chIdx[tb + "." + tc];
+      if(i === undefined || j === undefined || i === j) continue;
+      const k = Math.min(i, j) * 10000 + Math.max(i, j);
+      let p = map.get(k); if(!p) map.set(k, p = {a: Math.min(i, j), z: Math.max(i, j), w: 0, links: []});
+      p.w += votes; p.links.push([i, v, j, tv, tc2, tv2, votes]); } } });
+  pairs = [...map.values()].sort((x, y) => y.w - x.w);
+  const start = location.hash.slice(1).split(".");
+  if(start[0] && books.includes(decodeURIComponent(start[0]))) $("book").value = books.indexOf(decodeURIComponent(start[0]));
+  draw();
+}
+
+const hue = p => 266 - 266 * (p.z - p.a) / chapters.length;
+function arc(g, p){ const x1 = geo.x(p.a), x2 = geo.x(p.z); g.beginPath(); g.arc((x1 + x2) / 2, geo.y, (x2 - x1) / 2, Math.PI, 2 * Math.PI); g.stroke(); }
+
+function draw(){
+  const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, arcH = w / 2, h = arcH + 46;
+  for(const e of [cv, base]){ e.width = w * dpr; e.height = h * dpr; }
+  cv.style.height = h + "px";
+  geo = {w, h, dpr, y: arcH + 2, x: i => 3 + (i + .5) * (w - 6) / chapters.length};
+  const b = $("book").value === "" ? null : +$("book").value;
+  // the whole Bible shows the strongest lines; one book shows all of its lines
+  shown = b === null ? pairs.slice(0, 12000) : pairs.filter(p => chapters[p.a].b === b || chapters[p.z].b === b);
+  const g = base.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  g.globalCompositeOperation = "lighter"; g.lineWidth = .6;
+  const alpha = Math.max(.05, Math.min(.6, 500 / shown.length));
+  for(const p of shown){ g.strokeStyle = `hsla(${hue(p)},100%,60%,${alpha})`; arc(g, p); }
+  g.globalCompositeOperation = "source-over";
+  chapters.forEach((c, i) => { g.fillStyle = b === c.b ? "#ffd76a" : c.b % 2 ? "#dcecff" : "#7fa3d4";
+    g.fillRect(geo.x(i) - (w - 6) / chapters.length / 2, geo.y + 2, (w - 6) / chapters.length, c.n / 176 * 42); });
+  near = []; paint(); $("list").textContent = ""; $("nav").hidden = true;
+  $("title").textContent = "Tap a line";
+}
+
+function paint(){
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0);
+  const p = near[at]; if(!p) return;
+  ctx.setTransform(geo.dpr, 0, 0, geo.dpr, 0, 0); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; arc(ctx, p);
+}
+
+const name = i => books[chapters[i].b] + " " + chapters[i].c;
+function pick(e){
+  if(!geo) return;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = Math.min(e.clientY - r.top, geo.y);
+  const found = [];
+  for(const p of shown){ const x1 = geo.x(p.a), x2 = geo.x(p.z), d = Math.abs(Math.hypot(x - (x1 + x2) / 2, y - geo.y) - (x2 - x1) / 2);
+    if(d < 8) found.push([d, p]); }
+  found.sort((m, n) => Math.round(m[0]) - Math.round(n[0]) || n[1].w - m[1].w);
+  near = found.slice(0, 30).map(f => f[1]); at = 0; paint();
+  $("title").textContent = near.length ? name(near[0].a) + " ↔ " + name(near[0].z) : "No line there";
+}
+
+function verse(i, v, c2, v2){
+  const c = chapters[i], out = [];
+  const last = c2 === c.c ? Math.min(v2, v + 5) : v;
+  for(let n = v; n <= last; n++) if(text[i][n]) out.push(text[i][n]);
+  const box = document.createElement("div"), a = document.createElement("a"), p = document.createElement("p");
+  a.href = APP + "#/" + [bibleId, books[c.b], c.c, v].map(encodeURIComponent).join("/");
+  if(EMBED){ a.target = "_blank"; a.rel = "noopener"; }
+  a.textContent = name(i) + ":" + v + (c2 !== c.c ? "–" + c2 + ":" + v2 : v2 > v ? "–" + v2 : "") + " ›";
+  p.textContent = out.join(" ") + (c2 !== c.c || v2 > last ? " …" : "");
+  box.append(a, p); return box;
+}
+
+function show(){
+  const p = near[at], list = $("list"); list.textContent = ""; $("nav").hidden = !p; if(!p) return;
+  $("title").textContent = name(p.a) + " ↔ " + name(p.z);
+  $("count").textContent = `Line ${at + 1} of ${near.length} here · ${p.links.length} verse link${p.links.length > 1 ? "s" : ""}`;
+  for(const [i, v, j, tv, tc2, tv2] of [...p.links].sort((x, y) => y[6] - x[6]).slice(0, 40)){
+    const d = document.createElement("div"); d.className = "pair";
+    d.append(verse(i, v, chapters[i].c, v), verse(j, tv, tc2, tv2)); list.appendChild(d);
+  }
+}
+
+let down = false;
+cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); pick(e); });
+cv.addEventListener("pointermove", e => { if(down) pick(e); });
+cv.addEventListener("pointerup", () => { down = false; show(); });
+cv.addEventListener("pointercancel", () => { down = false; });
+$("prev").onclick = () => { at = (at + near.length - 1) % near.length; paint(); show(); };
+$("next").onclick = () => { at = (at + 1) % near.length; paint(); show(); };
+$("book").onchange = draw;
+let width = 0; addEventListener("resize", () => { if(pairs && cv.clientWidth !== width){ width = cv.clientWidth; draw(); } });
+$("home").href = APP;
+load().catch(() => { $("title").textContent = "Couldn't load the verses. Check the internet connection and try again."; });
+</script></body></html>
