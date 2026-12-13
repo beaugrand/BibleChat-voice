@@ -74,6 +74,10 @@ async function load(){
       const k = Math.min(i, j) * 10000 + Math.max(i, j);
       let p = map.get(k); if(!p) map.set(k, p = {a: Math.min(i, j), z: Math.max(i, j), w: 0, links: []});
       p.w += votes; p.links.push([i, v, j, tv, tc2, tv2, votes]); } } });
+  // the data often lists a link from both ends (A to B and B to A): show it once, the one with most votes
+  for(const p of map.values()){ const seen = new Set();
+    p.links = p.links.sort((x, y) => y[6] - x[6]).filter(([i, v, j, tv]) => {
+      const k = [i + ":" + v, j + ":" + tv].sort().join(" "); return !seen.has(k) && seen.add(k); }); }
   pairs = [...map.values()].sort((x, y) => y.w - x.w);
   const start = location.hash.slice(1).split(".");
   const at = (n, c) => chIdx[books.indexOf(decodeURIComponent(n || "")) + "." + c];
