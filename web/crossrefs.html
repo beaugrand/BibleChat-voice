@@ -79,12 +79,14 @@ function draw(){
   cv.style.height = h + "px";
   geo = {w, h, dpr, y: arcH + 2, x: i => 3 + (i + .5) * (w - 6) / chapters.length};
   const b = $("book").value === "" ? null : +$("book").value;
-  // the whole Bible shows the strongest lines; one book shows all of its lines
-  shown = b === null ? pairs.slice(0, 12000) : pairs.filter(p => chapters[p.a].b === b || chapters[p.z].b === b);
+  // every line: the whole Bible, or every line that touches the chosen book
+  shown = b === null ? pairs : pairs.filter(p => chapters[p.a].b === b || chapters[p.z].b === b);
   const g = base.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  // the whole Bible paints only the strongest lines (painting all of them hides the arcs); every line can still be tapped
+  const drawn = b === null ? shown.slice(0, 12000) : shown;
   g.globalCompositeOperation = "lighter"; g.lineWidth = .6;
-  const alpha = Math.max(.05, Math.min(.6, 500 / shown.length));
-  for(const p of shown){ g.strokeStyle = `hsla(${hue(p)},100%,60%,${alpha})`; arc(g, p); }
+  const alpha = Math.max(.05, Math.min(.6, 500 / drawn.length));
+  for(const p of drawn){ g.strokeStyle = `hsla(${hue(p)},100%,60%,${alpha})`; arc(g, p); }
   g.globalCompositeOperation = "source-over";
   chapters.forEach((c, i) => { g.fillStyle = b === c.b ? "#ffd76a" : c.b % 2 ? "#dcecff" : "#7fa3d4";
     g.fillRect(geo.x(i) - (w - 6) / chapters.length / 2, geo.y + 2, (w - 6) / chapters.length, c.n / 176 * 42); });
@@ -106,7 +108,7 @@ function pick(e){
   for(const p of shown){ const x1 = geo.x(p.a), x2 = geo.x(p.z), d = Math.abs(Math.hypot(x - (x1 + x2) / 2, y - geo.y) - (x2 - x1) / 2);
     if(d < 8) found.push([d, p]); }
   found.sort((m, n) => Math.round(m[0]) - Math.round(n[0]) || n[1].w - m[1].w);
-  near = found.slice(0, 30).map(f => f[1]); at = 0; paint();
+  near = found.map(f => f[1]); at = 0; paint();
   $("title").textContent = near.length ? name(near[0].a) + " ↔ " + name(near[0].z) : "No line there";
 }
 
@@ -126,7 +128,7 @@ function show(){
   const p = near[at], list = $("list"); list.textContent = ""; $("nav").hidden = !p; if(!p) return;
   $("title").textContent = name(p.a) + " ↔ " + name(p.z);
   $("count").textContent = `Line ${at + 1} of ${near.length} here · ${p.links.length} verse link${p.links.length > 1 ? "s" : ""}`;
-  for(const [i, v, j, tv, tc2, tv2] of [...p.links].sort((x, y) => y[6] - x[6]).slice(0, 40)){
+  for(const [i, v, j, tv, tc2, tv2] of [...p.links].sort((x, y) => y[6] - x[6])){
     const d = document.createElement("div"); d.className = "pair";
     d.append(verse(i, v, chapters[i].c, v), verse(j, tv, tc2, tv2)); list.appendChild(d);
   }
