@@ -114,6 +114,18 @@ body.talking #player{display:none}
 #pathsView .pv-qrfull{bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
 #tabs button small{font-size:8.5px;line-height:1;margin-top:-1px;opacity:.85;white-space:nowrap;letter-spacing:-.1px}
 .pathhits{margin:0 0 10px}.pathhits .btn{margin:0 6px 6px 0;text-align:left}
+/* home: the fundraiser notice and the feed of study paths */
+#fundBanner{display:flex;align-items:flex-start;gap:4px;width:min(560px,100%);margin:0 auto 16px;border:2px solid var(--accent);background:var(--card);border-radius:14px;padding:6px}
+#fundBanner[hidden]{display:none}
+#fundOpen{flex:1;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:6px 8px;cursor:pointer}
+#fundOpen b,#fundOpen span{display:block}#fundOpen span{font-size:14px;color:var(--muted)}
+#homeFeed{width:min(560px,100%);margin:18px auto 0;text-align:left}
+#homeFeed .post{display:block;width:100%;padding:0;margin:0 0 18px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:left;border-radius:14px;overflow:hidden;cursor:pointer}
+#homeFeed .post img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+#homeFeed .post span{display:block;padding:10px 14px 12px}
+#homeFeed .post small{display:block;color:var(--muted);font-size:12.5px}
+#homeFeed .post b{display:block;font-size:17px;margin:2px 0 4px}
+#homeFeed .post i{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:14.5px}
 /* home: the Bible cover */
 #v-home .wrap{display:flex;flex-direction:column;align-items:center;padding-top:22px;padding-bottom:18px;text-align:center}
 .cover{border:0;background:none;padding:0;width:min(300px,72vw,calc((100vh - 230px) * .68));perspective:1400px;border-radius:12px}
@@ -288,7 +300,7 @@ body.pen{padding-bottom:calc(var(--tabh) + 92px + env(safe-area-inset-bottom))}
 @media (max-width:420px){.lovetabs{gap:4px}.lovetabs button{font-size:12.5px;padding:6px 3px}}
 @media (max-width:340px){.lovetabs{gap:3px}.lovetabs button{font-size:11.5px;padding:6px 2px}}
 .lovetabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
-#lvDonate,#lvAbout,#lvChurch,#lvIdeas{scroll-margin-top:calc(116px + env(safe-area-inset-top))}
+#giveHead,#lvDonate,#lvAbout,#lvChurch,#lvIdeas{scroll-margin-top:calc(116px + env(safe-area-inset-top))}
 .lovecard h2{font-family:Georgia,serif;font-weight:500;font-size:24px;margin:0 0 6px}
 .lovecard img{width:min(270px,78vw);border-radius:14px;background:#fff;padding:6px;box-shadow:var(--shadow)}
 .lovecard .tag{font-weight:650;font-size:17px;margin:10px 0 14px}
@@ -406,6 +418,11 @@ body.has-church #top .brand{display:none}
 <main>
   <!-- HOME: the Bible cover; tap it to open the Bible -->
   <section id="v-home" hidden><div class="wrap">
+    <!-- 🤝 the fundraiser notice: shown on one visit only; it stays in the Love tab -->
+    <div id="fundBanner" hidden>
+      <button type="button" id="fundOpen"><b>🤝 Be a part of BibleChat</b><span>Fundraiser: tap here for more information. You can find it any time in the ♥ Love tab.</span></button>
+      <button type="button" class="iconbtn" id="fundClose" aria-label="Close">✕</button>
+    </div>
     <button class="btn primary" id="homeInstall" hidden><span class="hi-ic" aria-hidden="true">📲</span><span><span>Add BibleChat to your home screen</span><small>Opens like an app, full screen, also offline</small></span></button>
     <!-- 🎙 Tap and talk: voice as the front door (web/voice.js). "Start in voice mode" puts it here, at the top;
          turned off, voice.js moves it below 📜 Study Paths, small -->
@@ -436,6 +453,8 @@ body.has-church #top .brand{display:none}
       <input type="file" accept="image/*" capture="environment" id="lensCam" hidden>
       <input type="file" accept="image/*" id="lensLib" hidden>
     </div>
+    <!-- the feed: every study path as a post, scrolling on from Home -->
+    <div id="homeFeed"></div>
   </div></section>
 
   <!-- READ -->
@@ -488,7 +507,18 @@ body.has-church #top .brand{display:none}
     </nav>
     <div class="lovecard" id="lvDonate">
     <div id="loveChurch" hidden></div>
-    <h2>♥ Love Donations</h2>
+    <div id="fundraiser" style="border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin:0 0 20px">
+      <h2>🤝 Build BibleChat with us</h2>
+      <p>You are welcome to be part of building this app. Two things are needed right now:</p>
+      <p><b>📖 A printed Bible.</b> We are preparing an English Bible book with BibleChat's study paths and prayers. It is not printed yet.</p>
+      <p><b>📱 A new phone screen: about $100.</b> Hans needs his phone screen replaced so he can keep working on BibleChat.</p>
+      <p class="muted">You can give, send an idea, or simply pass the app on. Every part counts.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn primary" data-fund="give">♥ Give</button><button class="btn" data-fund="idea">💡 Send an idea</button><button class="btn" data-fund="share">↗ Invite a friend</button>
+      </div>
+      <p class="muted" id="fundNote" aria-live="polite" style="font-size:13px">Gifts go directly to Hans W. Beaugrand and are not tax-deductible.</p>
+    </div>
+    <h2 id="giveHead">♥ Love Donations</h2>
     <p class="muted">BibleChat is free for everyone. If it blesses you, a gift helps keep it growing. Thank you!</p>
     <img alt="Cash App QR code for $HansBeaugrand" src="cashapp-qr.jpg">
     <div class="tag">Cash App: $HansBeaugrand</div>
@@ -753,6 +783,14 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { if(b.
   if(b.dataset.tab === "pray"){ document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); BCPrayers.open(); return; }   // 🙏 Prayers (web/prayers.js)
   show(b.dataset.tab); });
 $("#bibleChip").onclick = () => show("bibles");
+/* Love tab: the fundraiser card (printed Bible, phone screen) */
+document.querySelectorAll("#fundraiser [data-fund]").forEach(b => b.onclick = async () => {
+  const what = b.dataset.fund;
+  if(what !== "share"){ document.getElementById(what === "give" ? "giveHead" : "lvIdeas").scrollIntoView({block: "start"}); return; }
+  const url = "https://beaugrand.github.io/BibleChat-voice/", note = $("#fundNote");
+  if(navigator.share){ try{ await navigator.share({title: "BibleChat", text: "Help build BibleChat, a free Bible app", url}); return; } catch(e){ if(e.name === "AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); note.textContent = "Link copied."; } catch(e){ note.textContent = url; }
+});
 /* Love tab: the section tabs at the top jump to Donate, About, Churches or Ideas; the tab of the section on screen lights up */
 document.querySelectorAll("#loveTabs button").forEach(b => b.onclick = () => {
   loveTabsHold = Date.now();
@@ -776,6 +814,23 @@ function homeWhere(){
   BCPrayers.todayCard($("#prayToday"));   // 🙏 today's prayer, drawn from the verse of the day when the library has one
   BCNews.card($("#newsCard"), {openVerse: (book, ch, v) => openAnywhere(book, ch, v, false), askAI: t => askAI(t)});   // 📰 In the news
 }
+/* 🤝 the fundraiser notice appears on one visit only */
+(() => {
+  try{ if(localStorage.getItem("bcw.fundSeen")) return; localStorage.setItem("bcw.fundSeen", "1"); }catch(e){ return; }
+  const box = document.getElementById("fundBanner"); box.hidden = false;
+  document.getElementById("fundClose").onclick = () => { box.hidden = true; };
+  document.getElementById("fundOpen").onclick = () => { box.hidden = true; show("love"); scrollTo(0, 0); };
+})();
+/* the Home feed: the study paths as posts to scroll through (community paths stay in Study Paths) */
+fetch("paths/index.json").then(r => r.ok ? r.json() : []).then(list => {
+  const box = document.getElementById("homeFeed");
+  for(const p of list.filter(p => !p.group)){
+    const b = document.createElement("button"); b.type = "button"; b.className = "post";
+    b.innerHTML = `<img src="paths/${esc(p.image)}" width="624" height="416" alt="" loading="lazy"><span><small>📜 Study Path · ${+p.steps} steps</small><b>${esc(p.title)}</b><i>${esc(p.share || p.opening_question || "")}</i></span>`;
+    b.onclick = () => { sayStop(); BCPaths.open(p.id); };
+    box.appendChild(b);
+  }
+}).catch(() => {});
 /* 🏠 in Read closes the book: the cover swings shut and Home shows */
 function closeBook(){
   sayStop();
