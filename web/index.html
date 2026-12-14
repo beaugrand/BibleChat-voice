@@ -816,8 +816,12 @@ function homeWhere(){
 }
 /* 🤝 the fundraiser notice appears on one visit only */
 (() => {
-  try{ if(localStorage.getItem("bcw.fundSeen")) return; localStorage.setItem("bcw.fundSeen", "1"); }catch(e){ return; }
+  try{ if(localStorage.getItem("bcw.fundShown")) return; }catch(e){ return; }
   const box = document.getElementById("fundBanner"); box.hidden = false;
+  // it counts as seen only once it was really on the screen: the app can open on another page first
+  const seen = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting)) return; seen.disconnect();
+    try{ localStorage.setItem("bcw.fundShown", "1"); }catch(e){} }, {threshold: .6});
+  seen.observe(box);
   document.getElementById("fundClose").onclick = () => { box.hidden = true; };
   document.getElementById("fundOpen").onclick = () => { box.hidden = true; show("love"); scrollTo(0, 0); };
 })();
