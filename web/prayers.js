@@ -174,20 +174,32 @@ const BCPrayers = (() => {
     const c = cat(p.category), first = written(p) ? p.text[0] : (p.by ? T("Prayed by:") + " " + p.by : "");
     return `<button class="pr-card" data-id="${esc(p.id)}"><span class="pr-ci" aria-hidden="true">${c.icon}</span><span class="pr-cb"><b class="pvx">${esc(p.title)}</b><small class="pvx">${esc(p.refs.map(refName).join(" · "))}</small><span class="pr-snip pvx">${esc(first)}</span></span></button>`;
   }
+  /* the sections open and close; which are open is remembered on this phone only. The search bar stays at the top while the list scrolls. */
+  const SEC_KEY = "bc-pr-open";
+  const openSecs = () => { try{ const a = JSON.parse(localStorage.getItem(SEC_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
+  function wireListBar(){
+    const bar = root.querySelector(".pr-findbar"), head = root.querySelector(".pv-head");
+    if(bar && head) bar.style.top = head.offsetHeight + "px";
+    const secs = [...root.querySelectorAll("details.pr-tsec")];
+    secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => {
+      if(S.q || S.cat !== "all") return;
+      try{ localStorage.setItem(SEC_KEY, JSON.stringify(secs.filter(x => x.open).map(x => x.dataset.name))); }catch(e){} }, 0)));
+  }
   async function showList(){
     S.view = "list"; S.id = null;
     const d = await load(), t = today(P.votd ? P.votd() : null);
     const chips = [{id: "all", icon: "", name: "All"}].concat(d.categories).map(c => `<button class="pv-chip${S.cat === c.id ? " pv-chip-on" : ""}" data-cat="${esc(c.id)}">${c.icon ? c.icon + " " : ""}${esc(T(c.name))}</button>`).join("");
     const list = (S.q ? search(S.q) : d.prayers).filter(p => S.cat === "all" || p.category === S.cat);
-    const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<h3 class="pr-grp">${c.icon} ${esc(T(c.name))}</h3><div class="pr-grid">${ps.map(cardHtml).join("")}</div>` : ""; }).join("");
+    const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<details class="pr-tsec" data-name="${esc(c.id)}"${(S.q || S.cat !== "all" || openSecs().includes(c.id)) ? " open" : ""}><summary><span>${c.icon} ${esc(T(c.name))}</span><small>${ps.length}</small></summary><div class="pr-grid">${ps.map(cardHtml).join("")}</div></details>` : ""; }).join("");
     const arrived = S.arrived; S.arrived = false;
     frame("🙏 " + T("Prayers"), `${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared the BibleChat Prayers with you."))}</b> ${esc(T("Tap a prayer to pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}<p class="pv-lead">${esc(T("Prayers drawn from the Bible, and the prayers the Bible itself records. Tap one to pray it, listen to it or share it."))}</p>
       <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button> <button class="pv-btn pr-fromfile">📂 ${esc(T("Add from a file"))}</button></div>
       ${!S.q && S.cat === "all" ? `<div class="pr-today"><div class="pr-lab">☀ ${esc(T("Today's prayer"))}</div>${cardHtml(t)}</div>` : ""}
-      <input type="search" class="pr-find" placeholder="${esc(T("Find a prayer: fear, sleep, children, Psalm 91…"))}" value="${esc(S.q)}" aria-label="${esc(T("Find a prayer"))}">
+      <div class="pr-findbar"><input type="search" class="pr-find" placeholder="${esc(T("Find a prayer: fear, sleep, children, Psalm 91…"))}" value="${esc(S.q)}" aria-label="${esc(T("Find a prayer"))}"></div>
       <div class="pv-chips">${chips}</div>
       ${groups || `<p class="pv-small">${esc(T("No prayer has these words. Try another word."))}</p>`}
       <p class="pv-small">${esc(T(d.about))}</p>`, false);
+    wireListBar();
   }
   async function showPrayer(id, opts){
     const d = await load(), p = d.byId[id];
@@ -494,6 +506,15 @@ const BCPrayers = (() => {
 .pr-picbox{margin:0 0 6px}.pr-picprev{display:block;width:min(260px,70%);margin:0 auto 6px;border-radius:12px;border:1px solid var(--line);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .pr-today{margin:0 0 12px}.pr-lab{font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .pr-find{display:block;width:100%;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:inherit;font:inherit}
+.pr-findbar{position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0 4px}
+.pr-findbar .pr-find{margin:0;font-size:16px}
+.pr-tsec{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pr-tsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-weight:700;font-size:16px;color:var(--accent)}
+.pr-tsec>summary::-webkit-details-marker{display:none}
+.pr-tsec>summary small{margin-left:auto;color:var(--muted);font-weight:600}
+.pr-tsec>summary::after{content:"›";color:var(--muted);font-size:20px;transition:transform .15s}
+.pr-tsec[open]>summary::after{transform:rotate(90deg)}
+.pr-tsec>.pr-grid{padding:0 10px 12px}
 .pr-grp{font-size:16px;margin:16px 0 8px;color:var(--accent)}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .pr-card{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;color:inherit;cursor:pointer;font:inherit}
