@@ -31,6 +31,12 @@
   "Bel and the Dragon 1:31-32",
   "1 Clement 47:1-3"
  ],
+ "rainbow": {
+  "page": "outside-rainbow.html",
+  "image": "rainbow-outside.jpg",
+  "alt": "Arcs joining the writings outside the 66 books to the Bible passages that echo them",
+  "caption": "Each arc joins a passage in a writing outside the 66 books to a passage it echoes. Rainbow colours: the same words or story. Red: the texts plainly say different things. Amber: it depends on how a passage is read. Tap the picture to open it."
+ },
  "show": 8,
  "steps": [
   {
@@ -62,7 +68,8 @@
       "1 Enoch 10:4-6"
      ]
     }
-   ]
+   ],
+   "rainbow": "1 Enoch"
   },
   {
    "question": "How does Jubilees tell of the Watchers and Enoch, and what does Genesis say?",
@@ -93,7 +100,8 @@
       "Genesis 6:2"
      ]
     }
-   ]
+   ],
+   "rainbow": "Jubilees"
   },
   {
    "question": "Where does 2 Enoch place paradise, and where does Paul say he was caught up?",
@@ -115,7 +123,8 @@
       "2 Corinthians 12:2-4"
      ]
     }
-   ]
+   ],
+   "rainbow": "2 Enoch"
   },
   {
    "question": "What do 2 Chronicles and the Prayer of Manasseh each say about Manasseh's prayer?",
@@ -146,7 +155,8 @@
       "Prayer of Manasseh 1:1"
      ]
     }
-   ]
+   ],
+   "rainbow": "Prayer of Manasseh"
   },
   {
    "question": "How do 1 Esdras and Ezra open the return from Babylon?",
@@ -171,7 +181,8 @@
       "1 Esdras 4:41"
      ]
     }
-   ]
+   ],
+   "rainbow": "1 Esdras"
   },
   {
    "question": "What does 2 Esdras see in its vision of a man, and where does Daniel see something like it?",
@@ -193,7 +204,8 @@
       "Daniel 7:13"
      ]
     }
-   ]
+   ],
+   "rainbow": "2 Esdras"
   },
   {
    "question": "What does Tobit teach about doing to others, and how does Yeshua put the same rule?",
@@ -219,7 +231,8 @@
       "Revelation 8:2"
      ]
     }
-   ]
+   ],
+   "rainbow": "Tobit"
   },
   {
    "question": "What does Judith pray about Simeon, and what do Genesis 34 and Genesis 49 say about him?",
@@ -250,7 +263,8 @@
       "Genesis 49:7"
      ]
     }
-   ]
+   ],
+   "rainbow": "Judith"
   },
   {
    "question": "How does the Greek Esther explain Mordecai's dream, and what does the Hebrew Esther say of Esther becoming queen?",
@@ -274,7 +288,8 @@
       "Esther 2:17"
      ]
     }
-   ]
+   ],
+   "rainbow": "Esther (Greek)"
   },
   {
    "question": "How does Psalm 151 tell of David, and how do 1 Samuel 16 and 17 tell it?",
@@ -306,7 +321,8 @@
       "1 Samuel 17:51"
      ]
     }
-   ]
+   ],
+   "rainbow": "Psalm 151"
   },
   {
    "question": "What does Wisdom say about wisdom as an image of God, and about the righteous man who is mocked? Where do Hebrews and Matthew speak in similar words?",
@@ -344,7 +360,8 @@
       "Romans 1:20"
      ]
     }
-   ]
+   ],
+   "rainbow": "Wisdom"
   },
   {
    "question": "What does Sirach say about forgiving a neighbor and about wisdom's yoke, and what does Yeshua say in Matthew 6 and 11?",
@@ -371,7 +388,8 @@
       "Matthew 11:29"
      ]
     }
-   ]
+   ],
+   "rainbow": "Sirach"
   },
   {
    "question": "How does Baruch's confession compare with Daniel's prayer?",
@@ -394,7 +412,8 @@
       "Daniel 9:8"
      ]
     }
-   ]
+   ],
+   "rainbow": "Baruch"
   },
   {
    "question": "What does the Letter of Jeremiah warn the captives about, and how does Jeremiah 10 describe idols?",
@@ -421,7 +440,8 @@
       "Jeremiah 10:5"
      ]
     }
-   ]
+   ],
+   "rainbow": "Letter of Jeremiah"
   },
   {
    "question": "What does the Prayer of Azariah add to the story of the fiery furnace?",
@@ -445,7 +465,8 @@
       "Daniel 3:25"
      ]
     }
-   ]
+   ],
+   "rainbow": "Prayer of Azariah"
   },
   {
    "question": "How does Susanna introduce Daniel, and what does Daniel 1 say of him?",
@@ -468,7 +489,8 @@
       "Daniel 1:17"
      ]
     }
-   ]
+   ],
+   "rainbow": "Susanna"
   },
   {
    "question": "How does Bel and the Dragon tell of Daniel in the lions' den, and how does Daniel 6 tell it?",
@@ -504,7 +526,8 @@
       "Daniel 6:22"
      ]
     }
-   ]
+   ],
+   "rainbow": "Bel and the Dragon"
   },
   {
    "question": "What does 1 Clement say of Paul's letter to Corinth, and how does 1 Corinthians read?",
@@ -530,7 +553,8 @@
       "Hebrews 1:3"
      ]
     }
-   ]
+   ],
+   "rainbow": "1 Clement"
   },
   {
    "question": "Where do these writings differ from the 66 books?",
