@@ -184,13 +184,16 @@ const BCPaths = (() => {
     const sections = `<div class="pv-seg" role="tablist"><button class="pv-segb${S.section === "paths" ? " pv-segon" : ""}" data-sec="paths" role="tab">📖 Study Paths</button><button class="pv-segb${S.section === "community" ? " pv-segon" : ""}" data-sec="community" role="tab">👥 Community</button></div>`;
     if(S.section === "community"){ frame("📜 Study Paths / Community", sections + communityView(L, M, P)); return; }
     frame("📜 Study Paths / Community", sections + (arrivedList ? `<div class="pv-welcome">👋 <b>Someone shared the BibleChat Study Paths with you.</b> Pick a path below and press <b>Start</b>: every step shows the verses, the Hebrew and Greek words, and questions to think about. Free, no sign-up.</div>` : "")
+      + `<div class="pv-find"><input id="pvFind" type="search" placeholder="🔎 Find a study path…" aria-label="Find a study path" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>`
       + `<div class="pv-allshare"><button class="pv-btn pv-shareall">📱 Share all Study Paths · link or QR code</button></div>`
       + `<p class="pv-lead">Each path starts with a question, walks through every main verse on it, including the ones that seem to point the other way, and ends with questions whose answer is always a verse. The path asks; you decide.</p>`
       + `<div class="pv-chips" role="toolbar" aria-label="Show">${chips.map(c => `<button class="pv-chip${c === S.filter ? " pv-chip-on" : ""}" data-f="${esc(c)}" aria-pressed="${c === S.filter}">${c === GROUPS ? "👥 " : ""}${esc(c)}</button>`).join("")}</div>`
-      + (shown.length ? gridWithSeries(shown, P) : `<p class="pv-small pv-empty">${S.filter === BUSY ? "No path started yet. Pick one under All." : "No paths here yet."}</p>`)
+      + (shown.length ? (S.filter === ALL ? sectionedGrid(shown, P) : gridWithSeries(shown, P)) : `<p class="pv-small pv-empty">${S.filter === BUSY ? "No path started yet. Pick one under All." : "No paths here yet."}</p>`)
+      + `<p class="pv-small pv-empty" id="pvNone" hidden>No study path matches that. Try one word, like faith.</p>`
       + `<p class="pv-small">Make your own: open <b>👥 Community</b> and press <b>＋ Make your own study path</b>, or ask a question and press 📜 Make a study path under the answer.</p>`
       + `<button class="pv-card pv-quoted"><b>📚 Quoted or named in Scripture</b><span>Verses that quote or name another writing: the Book of Enoch, the Book of Jasher, lost books.</span></button>`
       + `<p class="pv-small">Your progress, notes and scores stay on this device.</p>`);
+    wirePathFind();
   }
   /* ---------- 🔊 Listen: every Study Path screen can be read aloud ----------
      A step: "Step 2 of 7", its question, every passage (in the reader's own Bible, with its own voice), the facts about the
@@ -585,6 +588,33 @@ const BCPaths = (() => {
     const t = today(), up = ps.filter(p => day(p.study_date) && day(p.study_date) >= t).sort((a, b) => day(a.study_date) - day(b.study_date));
     const past = ps.filter(p => !up.includes(p)).sort((a, b) => (day(b.study_date) || 0) - (day(a.study_date) || 0) || String(a.title).localeCompare(b.title));
     return {list: up.concat(past), next: up[0] || null};
+  }
+  /* the list in topic sections that open and close (which are open is remembered on this phone only) */
+  const SEC_KEY = "bc-pv-open";
+  const secOpen = () => { try{ const a = JSON.parse(localStorage.getItem(SEC_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
+  function sectionedGrid(shown, P){
+    const by = {}, order = [], open = secOpen();
+    for(const p of shown){ const c = p.category || "Other"; if(!by[c]){ by[c] = []; order.push(c); } by[c].push(p); }
+    return order.map(c => `<details class="pv-tsec" data-name="${esc(c)}"${open.includes(c) ? " open" : ""}><summary><span>${esc(c)}</span><small>${by[c].length}</small></summary>${gridWithSeries(by[c], P)}</details>`).join("");
+  }
+  /* the search bar stays at the top while the list scrolls; it hides the paths that do not match and opens the sections that have a match */
+  function wirePathFind(){
+    const inp = root.querySelector("#pvFind"); if(!inp) return;
+    const bar = root.querySelector(".pv-find"), head = root.querySelector(".pv-head");
+    if(bar && head) bar.style.top = head.offsetHeight + "px";
+    const cards = [...root.querySelectorAll(".pv-body .pv-pc")], secs = [...root.querySelectorAll("details.pv-tsec")], none = root.querySelector("#pvNone");
+    cards.forEach(c => { const t = c.querySelector(".pv-pc-txt"), k = c.querySelector(".pv-pc-cat"); c._t = ((t ? t.textContent : "") + " " + (k ? k.textContent : "")).toLowerCase(); });
+    const saveOpen = () => { try{ localStorage.setItem(SEC_KEY, JSON.stringify(secs.filter(d => d.open).map(d => d.dataset.name))); }catch(e){} };
+    secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => { if(!inp.value.trim()) saveOpen(); }, 0)));
+    const run = () => {
+      const q = inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean), saved = secOpen();
+      let n = 0;
+      cards.forEach(c => { const ok = q.every(w => c._t.includes(w)); c.hidden = !ok; if(ok) n++; });
+      secs.forEach(d => { const any = !!d.querySelector(".pv-pc:not([hidden])"); d.hidden = !any; d.open = q.length ? any : saved.includes(d.dataset.name); });
+      if(none) none.hidden = !(q.length && !n);
+    };
+    inp.addEventListener("input", run); inp.addEventListener("search", run);
+    inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); inp.blur(); } });
   }
   function gridWithSeries(shown, P){
     const cards = [], seen = {}, order = [];
@@ -1656,6 +1686,16 @@ mark.pv-diff{background:var(--hl,rgba(255,205,60,.35));color:inherit;border-radi
 .pv-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pv-chips::-webkit-scrollbar{display:none}
 .pv-chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pv-chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.pv-find{position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0 6px}
+.pv-find input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:11px 16px;font:inherit;font-size:16px}
+.pv-pc[hidden],.pv-tsec[hidden]{display:none}
+.pv-tsec{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pv-tsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-weight:700;font-size:16px}
+.pv-tsec>summary::-webkit-details-marker{display:none}
+.pv-tsec>summary small{margin-left:auto;color:var(--muted);font-weight:600}
+.pv-tsec>summary::after{content:"›";color:var(--muted);font-size:20px;transition:transform .15s}
+.pv-tsec[open]>summary::after{transform:rotate(90deg)}
+.pv-tsec>.pv-grid{padding:0 10px;margin:0 0 12px}
 .pv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 @media (min-width:760px){.pv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1060px){.pv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
