@@ -576,5 +576,21 @@ const c = P.choose(p); console.log(JSON.stringify({n: c.pick.length, rest: c.res
             self.assertEqual(out["whole"], {"book": "Jubilees", "c1": 4, "v1": None, "c2": 5, "v2": None})
 
 
+class PathFindTest(unittest.TestCase):
+    """The Study Paths list has a search bar that stays at the top and topic sections that open and close."""
+
+    def test_search_bar_and_sections(self):
+        js = read("web", "paths.js")
+        self.assertIn('id="pvFind"', js)                      # the search field
+        self.assertRegex(js, r"\.pv-find\{position:sticky")    # it stays at the top while the list scrolls
+        self.assertIn("function sectionedGrid", js)           # topic sections
+        self.assertIn("wirePathFind();", js)                  # wired up after the list is drawn
+        # the step pages already use class pv-sec for their own sections: the list must use another name
+        self.assertIn('class="pv-tsec"', js)
+        self.assertNotIn('<details class="pv-sec" data-name', js)
+        # which sections are open is kept on the phone only
+        self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function sectionedGrid")])
+
+
 if __name__ == "__main__":
     unittest.main()
