@@ -591,6 +591,13 @@ class PathFindTest(unittest.TestCase):
         # which sections are open is kept on the phone only
         self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function sectionedGrid")])
 
+    def test_prayers_list_has_sticky_search_and_sections(self):
+        js = read("web", "prayers.js")
+        self.assertRegex(js, r"\.pr-findbar\{position:sticky")
+        self.assertIn('<details class="pr-tsec"', js)
+        self.assertIn("wireListBar();", js)
+        self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function wireListBar")])
+
 
 if __name__ == "__main__":
     unittest.main()
