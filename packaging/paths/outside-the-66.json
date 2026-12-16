@@ -1,0 +1,773 @@
+{
+ "id": "outside-the-66",
+ "title": "Writings outside the 66 books",
+ "category": "Enoch",
+ "anim": {
+  "kind": "rainbow",
+  "x": 50,
+  "y": 22,
+  "s": 30
+ },
+ "share": "Read the 18 writings of the Ethiopian Bible that are not in the 66, and see where the 66 point to them, and where they differ.",
+ "opening_question": "The Ethiopian Bible holds writings that are not in the 66 books. Read each one beside the verses of the 66 that echo it, are echoed by it, or differ from it. Each step shows the words on both sides and asks what the text says and what it means for me.",
+ "required_refs": [
+  "Jude 1:14-15",
+  "1 Enoch 1:9",
+  "Jubilees 4:15",
+  "2 Enoch 8:1-3",
+  "Prayer of Manasseh 1:1-14",
+  "1 Esdras 2:1-4",
+  "2 Esdras 13:3",
+  "Tobit 4:15",
+  "Judith 9:2-3",
+  "Esther (Greek) 10:4-6",
+  "Psalm 151 1:1-7",
+  "Wisdom 7:25-26",
+  "Sirach 28:2",
+  "Baruch 1:15-18",
+  "Letter of Jeremiah 6:1-6",
+  "Prayer of Azariah 1:1-3",
+  "Susanna 1:44-45",
+  "Bel and the Dragon 1:31-32",
+  "1 Clement 47:1-3"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "What did Enoch prophesy according to Jude, and where do those words stand in 1 Enoch?",
+   "apply": "Do I hear Jude quoting a book, or telling the same prophecy another way?",
+   "refs": [
+    "Jude 1:14-15",
+    "1 Enoch 1:9",
+    "Jude 1:6",
+    "1 Enoch 10:4-6"
+   ],
+   "facts": [
+    {
+     "text": "Jude names Enoch as the seventh from Adam and says he prophesied that the Lord comes with ten thousands of his saints to execute judgment on all.",
+     "refs": [
+      "Jude 1:14-15"
+     ]
+    },
+    {
+     "text": "1 Enoch 1:9 says the Lord comes with ten thousands of His holy ones to execute judgement on all. The words are close, but not the same in every place.",
+     "refs": [
+      "1 Enoch 1:9"
+     ]
+    },
+    {
+     "text": "Jude 1:6 speaks of angels reserved in chains under darkness until the judgment of the great day. 1 Enoch 10:4-6 tells of one bound and cast into darkness, to be cast into the fire on the day of the great judgement.",
+     "refs": [
+      "Jude 1:6",
+      "1 Enoch 10:4-6"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Jubilees tell of the Watchers and Enoch, and what does Genesis say?",
+   "apply": "Genesis is short here. What do I learn from the longer telling, and what do I leave open?",
+   "refs": [
+    "Jubilees 4:15",
+    "Jubilees 4:21-22",
+    "Genesis 5:21-24",
+    "Genesis 6:1-2"
+   ],
+   "facts": [
+    {
+     "text": "Jubilees 4:15 says the angels called the Watchers came down in the days of Jared to teach people to do judgment and uprightness.",
+     "refs": [
+      "Jubilees 4:15"
+     ]
+    },
+    {
+     "text": "Jubilees 4:22 says Enoch testified against the Watchers who had sinned with the daughters of men.",
+     "refs": [
+      "Jubilees 4:22"
+     ]
+    },
+    {
+     "text": "Genesis tells that Enoch walked with God and was not, for God took him. It does not use the word Watchers. Genesis 6:2 speaks of the sons of God and the daughters of men.",
+     "refs": [
+      "Genesis 5:24",
+      "Genesis 6:2"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Where does 2 Enoch place paradise, and where does Paul say he was caught up?",
+   "apply": "Paul does not name the book. How do I hold a likeness without making it a quotation?",
+   "refs": [
+    "2 Enoch 8:1-3",
+    "2 Corinthians 12:2-4"
+   ],
+   "facts": [
+    {
+     "text": "2 Enoch 8:1-3 says Enoch was led up to the third heaven, where the tree of life stands in paradise.",
+     "refs": [
+      "2 Enoch 8:1-3"
+     ]
+    },
+    {
+     "text": "In 2 Corinthians 12:2-4 Paul writes of a man caught up to the third heaven and into paradise, who heard words that may not be uttered.",
+     "refs": [
+      "2 Corinthians 12:2-4"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What do 2 Chronicles and the Prayer of Manasseh each say about Manasseh's prayer?",
+   "apply": "Whose words do I pray when I have done wrong, and who hears me?",
+   "refs": [
+    "Prayer of Manasseh 1:1-14",
+    "2 Chronicles 33:12-13",
+    "2 Chronicles 33:18-19"
+   ],
+   "facts": [
+    {
+     "text": "2 Chronicles 33:12-13 says that in affliction Manasseh humbled himself and prayed, and God heard him.",
+     "refs": [
+      "2 Chronicles 33:12",
+      "2 Chronicles 33:13"
+     ]
+    },
+    {
+     "text": "2 Chronicles 33:18-19 says his prayer is written among the sayings of the seers.",
+     "refs": [
+      "2 Chronicles 33:18",
+      "2 Chronicles 33:19"
+     ]
+    },
+    {
+     "text": "The Prayer of Manasseh is a short prayer of repentance to the God of Abraham, Isaac and Jacob. Whether it is the prayer named in Chronicles is for each reader to weigh.",
+     "refs": [
+      "Prayer of Manasseh 1:1"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How do 1 Esdras and Ezra open the return from Babylon?",
+   "apply": "What does it mean that a king is moved by the Lord to let his people go home?",
+   "refs": [
+    "1 Esdras 2:1-4",
+    "Ezra 1:1-3",
+    "1 Esdras 4:41"
+   ],
+   "facts": [
+    {
+     "text": "Both begin in the first year of Cyrus, so that the word of the Lord by Jeremiah might be fulfilled, and both tell of his proclamation to build a house at Jerusalem.",
+     "refs": [
+      "1 Esdras 2:1",
+      "Ezra 1:1",
+      "Ezra 1:2"
+     ]
+    },
+    {
+     "text": "1 Esdras 4:41 records the people shouting that truth is great and strong above all things.",
+     "refs": [
+      "1 Esdras 4:41"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does 2 Esdras see in its vision of a man, and where does Daniel see something like it?",
+   "apply": "Daniel and 2 Esdras both see the clouds of heaven. What do I take from the picture?",
+   "refs": [
+    "2 Esdras 13:3",
+    "Daniel 7:13"
+   ],
+   "facts": [
+    {
+     "text": "In 2 Esdras 13:3 the seer sees the likeness of a man flying with the clouds of heaven, and everything under him trembles.",
+     "refs": [
+      "2 Esdras 13:3"
+     ]
+    },
+    {
+     "text": "In Daniel 7:13 one like the Son of man comes with the clouds of heaven to the Ancient of days.",
+     "refs": [
+      "Daniel 7:13"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does Tobit teach about doing to others, and how does Yeshua put the same rule?",
+   "apply": "Tobit says what not to do, and Yeshua says what to do. Which one do I find harder?",
+   "refs": [
+    "Tobit 4:15",
+    "Matthew 7:12",
+    "Tobit 12:15",
+    "Revelation 8:2"
+   ],
+   "facts": [
+    {
+     "text": "Tobit 4:15 says to do to no one what you hate yourself. In Matthew 7:12 Yeshua puts it the other way round: do to others whatever you would that they do to you.",
+     "refs": [
+      "Tobit 4:15",
+      "Matthew 7:12"
+     ]
+    },
+    {
+     "text": "In Tobit 12:15 Raphael says he is one of seven holy angels who present the prayers of the saints. Revelation 8:2 sees seven angels which stood before God.",
+     "refs": [
+      "Tobit 12:15",
+      "Revelation 8:2"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does Judith pray about Simeon, and what do Genesis 34 and Genesis 49 say about him?",
+   "apply": "Can I honour a person's courage and still ask whether the deed was right?",
+   "refs": [
+    "Judith 9:2-3",
+    "Genesis 34:25",
+    "Genesis 49:5-7"
+   ],
+   "facts": [
+    {
+     "text": "Judith 9:2 prays to the God of her father Simeon, to whom a sword was given to take vengeance on strangers who defiled a virgin.",
+     "refs": [
+      "Judith 9:2"
+     ]
+    },
+    {
+     "text": "Genesis 34:25 tells that Simeon and Levi, Dinah's brothers, took their swords and killed all the males of the city.",
+     "refs": [
+      "Genesis 34:25"
+     ]
+    },
+    {
+     "text": "In Genesis 49:5-7 Jacob speaks of Simeon and Levi's cruelty and curses their anger. This is taken up in the step on where the writings differ.",
+     "refs": [
+      "Genesis 49:5",
+      "Genesis 49:6",
+      "Genesis 49:7"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does the Greek Esther explain Mordecai's dream, and what does the Hebrew Esther say of Esther becoming queen?",
+   "apply": "A small spring became a great river. Where have I seen God do much with little?",
+   "refs": [
+    "Esther (Greek) 10:4-6",
+    "Esther 2:17"
+   ],
+   "facts": [
+    {
+     "text": "In the Greek additions Mordecai says God has done these things, and he remembers a dream in which a little fountain became a river.",
+     "refs": [
+      "Esther (Greek) 10:4",
+      "Esther (Greek) 10:5"
+     ]
+    },
+    {
+     "text": "The Greek text names the river as Esther, whom the king married and made queen. Esther 2:17 tells how the king made her queen.",
+     "refs": [
+      "Esther (Greek) 10:6",
+      "Esther 2:17"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Psalm 151 tell of David, and how do 1 Samuel 16 and 17 tell it?",
+   "apply": "David was the youngest and was overlooked. Where do I feel overlooked?",
+   "refs": [
+    "Psalm 151 1:1-7",
+    "1 Samuel 16:11-13",
+    "1 Samuel 17:51"
+   ],
+   "facts": [
+    {
+     "text": "Psalm 151 has David say he was small among his brothers, youngest in his father's house, tending his father's sheep.",
+     "refs": [
+      "Psalm 151 1:1"
+     ]
+    },
+    {
+     "text": "1 Samuel 16:11-13 tells that the youngest was keeping the sheep, and Samuel anointed him in the midst of his brothers.",
+     "refs": [
+      "1 Samuel 16:11",
+      "1 Samuel 16:13"
+     ]
+    },
+    {
+     "text": "Psalm 151:6-7 says he went out to meet the Philistine and took his sword. 1 Samuel 17:51 tells that he took the Philistine's sword and cut off his head.",
+     "refs": [
+      "Psalm 151 1:6",
+      "Psalm 151 1:7",
+      "1 Samuel 17:51"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does Wisdom say about wisdom as an image of God, and about the righteous man who is mocked? Where do Hebrews and Matthew speak in similar words?",
+   "apply": "Where do I see the same picture in the Old and New Testament, and what do I do with it?",
+   "refs": [
+    "Wisdom 7:25-26",
+    "Hebrews 1:3",
+    "Wisdom 2:12-20",
+    "Matthew 27:41-43",
+    "Wisdom 13:1-5",
+    "Romans 1:20-21"
+   ],
+   "facts": [
+    {
+     "text": "Wisdom 7:25-26 calls wisdom an effulgence of everlasting light and an image of God's goodness. Hebrews 1:3 calls the Son the brightness of his glory and the express image of his person.",
+     "refs": [
+      "Wisdom 7:25",
+      "Wisdom 7:26",
+      "Hebrews 1:3"
+     ]
+    },
+    {
+     "text": "Wisdom 2:12-20 shows the ungodly plotting against a righteous man who says God is his father. In Matthew 27:41-43 the rulers mock Yeshua that he trusted in God.",
+     "refs": [
+      "Wisdom 2:13",
+      "Wisdom 2:16",
+      "Matthew 27:43"
+     ]
+    },
+    {
+     "text": "Wisdom 13:1 says people did not recognize the architect from the works. Romans 1:20-21 says the invisible things of God are seen from the creation, so that people are without excuse.",
+     "refs": [
+      "Wisdom 13:1",
+      "Wisdom 13:5",
+      "Romans 1:20"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does Sirach say about forgiving a neighbor and about wisdom's yoke, and what does Yeshua say in Matthew 6 and 11?",
+   "apply": "Which of these invitations do I need to take up today?",
+   "refs": [
+    "Sirach 28:2",
+    "Matthew 6:14-15",
+    "Sirach 51:23-27",
+    "Matthew 11:28-30"
+   ],
+   "facts": [
+    {
+     "text": "Sirach 28:2 says to forgive your neighbor the hurt he has done, and then your sins will be pardoned when you pray. Matthew 6:14-15 says our Father forgives us if we forgive others.",
+     "refs": [
+      "Sirach 28:2",
+      "Matthew 6:14"
+     ]
+    },
+    {
+     "text": "Sirach 51:23-27 invites the unlearned to put their neck under the yoke and find rest. In Matthew 11:28-30 Yeshua invites the weary to take his yoke and find rest.",
+     "refs": [
+      "Sirach 51:26",
+      "Sirach 51:27",
+      "Matthew 11:29"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Baruch's confession compare with Daniel's prayer?",
+   "apply": "Both prayers say righteousness belongs to the Lord and shame to us. What does honest confession look like for me?",
+   "refs": [
+    "Baruch 1:15-18",
+    "Daniel 9:7-8"
+   ],
+   "facts": [
+    {
+     "text": "Baruch 1:15 says righteousness belongs to the Lord and confusion of face to us, to the men of Judah and the people of Jerusalem.",
+     "refs": [
+      "Baruch 1:15"
+     ]
+    },
+    {
+     "text": "Daniel 9:7-8 says the same of the men of Judah, Jerusalem, kings, princes and fathers: righteousness belongs to the Lord, and confusion of face to us.",
+     "refs": [
+      "Daniel 9:7",
+      "Daniel 9:8"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does the Letter of Jeremiah warn the captives about, and how does Jeremiah 10 describe idols?",
+   "apply": "What do I fear or admire that cannot speak or save?",
+   "refs": [
+    "Letter of Jeremiah 6:1-6",
+    "Jeremiah 29:1-4",
+    "Jeremiah 10:3-5"
+   ],
+   "facts": [
+    {
+     "text": "The Letter of Jeremiah 6:1-2 is a copy of a letter to those led captive to Babylon. Jeremiah 29:1-4 is also a letter sent to the captives.",
+     "refs": [
+      "Letter of Jeremiah 6:1",
+      "Jeremiah 29:1"
+     ]
+    },
+    {
+     "text": "Letter of Jeremiah 6:4-6 warns of gods of silver, gold and wood carried on shoulders, and says to worship the Lord in the heart. Jeremiah 10:3-5 says idols are cut from a tree, decked with silver and gold, and cannot speak.",
+     "refs": [
+      "Letter of Jeremiah 6:4",
+      "Letter of Jeremiah 6:6",
+      "Jeremiah 10:3",
+      "Jeremiah 10:5"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does the Prayer of Azariah add to the story of the fiery furnace?",
+   "apply": "What would I pray if I were in the middle of the fire?",
+   "refs": [
+    "Prayer of Azariah 1:1-3",
+    "Daniel 3:23-25"
+   ],
+   "facts": [
+    {
+     "text": "The Prayer of Azariah 1:1-3 tells that they walked in the fire praising God, and that Azarias stood and prayed.",
+     "refs": [
+      "Prayer of Azariah 1:1",
+      "Prayer of Azariah 1:2"
+     ]
+    },
+    {
+     "text": "Daniel 3:23-25 tells that three men fell bound into the fire, and the king saw four men loose, walking in the midst of the fire.",
+     "refs": [
+      "Daniel 3:23",
+      "Daniel 3:25"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Susanna introduce Daniel, and what does Daniel 1 say of him?",
+   "apply": "God raised up a young man to speak for the innocent. When do I speak up?",
+   "refs": [
+    "Susanna 1:44-45",
+    "Daniel 1:17"
+   ],
+   "facts": [
+    {
+     "text": "Susanna 1:44-45 says the Lord heard her voice, and God raised up the holy spirit of a young youth named Daniel.",
+     "refs": [
+      "Susanna 1:44",
+      "Susanna 1:45"
+     ]
+    },
+    {
+     "text": "Daniel 1:17 says God gave Daniel understanding in all visions and dreams.",
+     "refs": [
+      "Daniel 1:17"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does Bel and the Dragon tell of Daniel in the lions' den, and how does Daniel 6 tell it?",
+   "apply": "Two accounts of one rescue. What do both tell me about the God Daniel served?",
+   "refs": [
+    "Bel and the Dragon 1:31-32",
+    "Bel and the Dragon 1:36-39",
+    "Daniel 6:16-17",
+    "Daniel 6:18-19",
+    "Daniel 6:22"
+   ],
+   "facts": [
+    {
+     "text": "Bel and the Dragon 1:31-32 says Daniel was in the lions' den six days, with seven lions.",
+     "refs": [
+      "Bel and the Dragon 1:31",
+      "Bel and the Dragon 1:32"
+     ]
+    },
+    {
+     "text": "Bel and the Dragon 1:36-39 tells that an angel brought Habakkuk with a meal, and Daniel thanked God.",
+     "refs": [
+      "Bel and the Dragon 1:36",
+      "Bel and the Dragon 1:38"
+     ]
+    },
+    {
+     "text": "Daniel 6:16-19 tells that the king sealed the den, spent the night fasting and rose very early in the morning. Daniel 6:22 says God sent his angel and shut the lions' mouths. The two accounts differ on how long Daniel was in the den.",
+     "refs": [
+      "Daniel 6:17",
+      "Daniel 6:18",
+      "Daniel 6:19",
+      "Daniel 6:22"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does 1 Clement say of Paul's letter to Corinth, and how does 1 Corinthians read?",
+   "apply": "Paul's letter is read again by the Roman church. What do I learn from how the early church kept it?",
+   "refs": [
+    "1 Clement 47:1-3",
+    "1 Corinthians 1:10-12",
+    "1 Clement 36:2-3",
+    "Hebrews 1:3-4"
+   ],
+   "facts": [
+    {
+     "text": "1 Clement 47:1-3 tells the Corinthians to take up Paul's letter, in which he wrote of himself, Cephas and Apollos, because parties had formed. 1 Corinthians 1:12 lists those same names.",
+     "refs": [
+      "1 Clement 47:2",
+      "1 Corinthians 1:12"
+     ]
+    },
+    {
+     "text": "1 Clement 36:2-3 says that by him we look up to the heights of heaven and behold his visage as in a glass. Hebrews 1:3-4 speaks of the Son as the brightness of God's glory, seated on the right hand of the Majesty on high.",
+     "refs": [
+      "1 Clement 36:2",
+      "Hebrews 1:3"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Where do these writings differ from the 66 books?",
+   "apply": "Some differences are plain and some depend on how I read. Which do I treat as which, and why?",
+   "refs": [
+    "Judith 9:2-3",
+    "Genesis 49:5-7",
+    "Bel and the Dragon 1:31-32",
+    "Daniel 6:18-19",
+    "Sirach 25:24",
+    "Romans 5:12",
+    "1 Timothy 2:14",
+    "1 Enoch 6:1-2",
+    "Matthew 22:30",
+    "Tobit 12:9",
+    "Ephesians 2:8-9"
+   ],
+   "facts": [
+    {
+     "text": "Plain difference 1. Judith 9:2 thanks God for the sword given to Simeon. Jacob in Genesis 49:7 says: cursed be their anger, for it was fierce. The two texts judge Simeon's act in opposite ways.",
+     "refs": [
+      "Judith 9:2",
+      "Genesis 49:7"
+     ]
+    },
+    {
+     "text": "Plain difference 2. Bel and the Dragon 1:31-32 says Daniel was in the den six days. Daniel 6:18-19 says the king passed the night and went to the den very early in the morning.",
+     "refs": [
+      "Bel and the Dragon 1:31",
+      "Daniel 6:18",
+      "Daniel 6:19"
+     ]
+    },
+    {
+     "text": "Depends on the reading: who began sin. Sirach 25:24 says sin began from a woman. Romans 5:12 says sin entered by one man. 1 Timothy 2:14 says the woman was deceived. One reading says these stress different parts of one story. Another says Sirach and Romans give different answers.",
+     "refs": [
+      "Sirach 25:24",
+      "Romans 5:12",
+      "1 Timothy 2:14"
+     ]
+    },
+    {
+     "text": "Depends on the reading: angels and marriage. 1 Enoch 6:2 tells of angels who chose wives. Matthew 22:30 says that in the resurrection they neither marry, but are as the angels of God in heaven. One reading says Matthew speaks only of the resurrection. Another says the two cannot both describe what angels do.",
+     "refs": [
+      "1 Enoch 6:2",
+      "Matthew 22:30"
+     ]
+    },
+    {
+     "text": "Depends on the reading: alms and grace. Tobit 12:9 says alms delivers from death and purges away all sin. Ephesians 2:8-9 says we are saved by grace through faith, not of works. One reading says they answer different questions. Another says Paul rules out what Tobit says.",
+     "refs": [
+      "Tobit 12:9",
+      "Ephesians 2:8-9"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How do I read writings outside the 66 with care?",
+   "apply": "What is my own habit for testing what I read against the Scriptures?",
+   "refs": [
+    "Acts 17:11",
+    "1 Thessalonians 5:21"
+   ],
+   "facts": [
+    {
+     "text": "Acts 17:11 says the Bereans searched the scriptures daily, whether those things were so.",
+     "refs": [
+      "Acts 17:11"
+     ]
+    },
+    {
+     "text": "1 Thessalonians 5:21 says to prove all things and hold fast that which is good.",
+     "refs": [
+      "1 Thessalonians 5:21"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "Jude names Enoch as the seventh from Adam and speaks of his prophecy.",
+   "refs": [
+    "Jude 1:14"
+   ]
+  },
+  {
+   "text": "Genesis says Enoch walked with God and was not, for God took him.",
+   "refs": [
+    "Genesis 5:24"
+   ]
+  },
+  {
+   "text": "Paul writes of a man caught up to the third heaven and into paradise.",
+   "refs": [
+    "2 Corinthians 12:2-4"
+   ]
+  },
+  {
+   "text": "Jacob speaks of Simeon and Levi: cursed be their anger.",
+   "refs": [
+    "Genesis 49:7"
+   ]
+  },
+  {
+   "text": "Prove all things; hold fast that which is good.",
+   "refs": [
+    "1 Thessalonians 5:21"
+   ]
+  },
+  {
+   "text": "The Bereans searched the scriptures daily, whether those things were so.",
+   "refs": [
+    "Acts 17:11"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verse calls Enoch the seventh from Adam?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Jude 1:14"
+   ]
+  },
+  {
+   "q": "In 1 Corinthians 1:12, which names does Paul list beside his own?",
+   "type": "multiple_choice",
+   "options": [
+    "Apollos and Cephas",
+    "Peter and John",
+    "Timothy and Titus"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "1 Corinthians 1:12"
+   ],
+   "check": {
+    "word": "Apollos"
+   }
+  },
+  {
+   "q": "Which two sons of Jacob took swords to the city in Genesis 34:25?",
+   "type": "multiple_choice",
+   "options": [
+    "Simeon and Levi",
+    "Reuben and Judah",
+    "Joseph and Benjamin"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Genesis 34:25"
+   ],
+   "check": {
+    "word": "Simeon"
+   }
+  },
+  {
+   "q": "Which verse has Jacob say cursed be their anger?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Genesis 49:7"
+   ]
+  },
+  {
+   "q": "Fill in the word: caught up to the ___ heaven",
+   "type": "fill_word",
+   "ref": "2 Corinthians 12:2",
+   "bible": "KJV",
+   "word": "third"
+  },
+  {
+   "q": "In Daniel 6:19, when did the king go to the den of lions?",
+   "type": "multiple_choice",
+   "options": [
+    "Very early in the morning",
+    "After six days",
+    "At noon"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Daniel 6:19"
+   ],
+   "check": {
+    "word": "morning"
+   }
+  },
+  {
+   "q": "Which verse calls the Son the brightness of God's glory?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Hebrews 1:3"
+   ]
+  },
+  {
+   "q": "In Matthew 22:30, what are people in the resurrection like?",
+   "type": "multiple_choice",
+   "options": [
+    "They marry as before",
+    "As the angels of God in heaven",
+    "Like the stars"
+   ],
+   "answer": 1,
+   "answer_refs": [
+    "Matthew 22:30"
+   ],
+   "check": {
+    "word": "angels"
+   }
+  },
+  {
+   "q": "Which verse tells us to prove all things and hold fast what is good?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "1 Thessalonians 5:21"
+   ]
+  },
+  {
+   "q": "Fill in the word: searched the ___ daily",
+   "type": "fill_word",
+   "ref": "Acts 17:11",
+   "bible": "KJV",
+   "word": "scriptures"
+  },
+  {
+   "q": "Which verse says one like the Son of man came with the clouds of heaven?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 7:13"
+   ]
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "Ethiopian Canon (public domain)",
+  "OpenBible cross-references"
+ ]
+}
