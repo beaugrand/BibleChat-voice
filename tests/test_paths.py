@@ -595,7 +595,7 @@ class PathFindTest(unittest.TestCase):
         js = read("web", "prayers.js")
         self.assertRegex(js, r"\.pr-findbar\{position:sticky")
         self.assertIn('<details class="pr-tsec"', js)
-        self.assertIn("wireListBar();", js)
+        self.assertIn("wireListBar(d);", js)
         self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function wireListBar")])
 
     def test_share_has_save_image_and_copy_caption(self):

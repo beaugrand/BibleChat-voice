@@ -177,9 +177,15 @@ const BCPrayers = (() => {
   /* the sections open and close; which are open is remembered on this phone only. The search bar stays at the top while the list scrolls. */
   const SEC_KEY = "bc-pr-open";
   const openSecs = () => { try{ const a = JSON.parse(localStorage.getItem(SEC_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
-  function wireListBar(){
+  function wireListBar(d){
     const bar = root.querySelector(".pr-findbar"), head = root.querySelector(".pv-head");
     if(bar && head) bar.style.top = head.offsetHeight + "px";
+    const inp = root.querySelector(".pr-find");
+    if(window.BCSuggest && inp && d){   // 🔎 words that finish what you type (web/suggest.js), from the prayers' titles, words and topics
+      if(!d.sgv) d.sgv = BCSuggest.vocab(d.prayers.filter(x => x.category !== "paths").map(x => x.title + " " + (x.tags || []).join(" ") + " " + (x.text || []).join(" ")));
+      const sg = BCSuggest.attach(inp, text => (S.sgOff || !S.sg) ? [] : BCSuggest.words(d.sgv, text, 6), v => { S.sg = false; S.sgOff = true; inp.dispatchEvent(new Event("input", {bubbles: true})); S.sgOff = false; });
+      if(sg && S.sg && document.activeElement === inp) sg.show();   // the list was redrawn while typing: keep the suggestions up
+    }
     const secs = [...root.querySelectorAll("details.pr-tsec")];
     secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => {
       if(S.q || S.cat !== "all") return;
@@ -199,7 +205,7 @@ const BCPrayers = (() => {
       <div class="pv-chips">${chips}</div>
       ${groups || `<p class="pv-small">${esc(T("No prayer has these words. Try another word."))}</p>`}
       <p class="pv-small">${esc(T(d.about))}</p>`, false);
-    wireListBar();
+    wireListBar(d);
   }
   async function showPrayer(id, opts){
     const d = await load(), p = d.byId[id];
@@ -445,7 +451,7 @@ const BCPrayers = (() => {
   let findTimer = null;
   function onInput(e){
     if(!e.target.classList.contains("pr-find")) return;
-    clearTimeout(findTimer); const v = e.target.value;
+    clearTimeout(findTimer); const v = e.target.value; if(!S.sgOff) S.sg = true;
     findTimer = setTimeout(() => { S.q = v; showList().then(() => { const f = root.querySelector(".pr-find"); if(f){ f.focus(); f.setSelectionRange(v.length, v.length); } }); }, 250);
   }
 

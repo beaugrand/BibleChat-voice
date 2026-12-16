@@ -729,6 +729,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script src="i18n.js"></script>
 <script src="smart.js"></script>
+<script src="suggest.js"></script>
 <script src="guide.js"></script>
 <script src="paths.js"></script>
 <script src="prayers.js"></script>
@@ -1346,6 +1347,20 @@ async function runSearch(q, onFirst){   // onFirst: 🎙 Tap and talk reads the 
   }
 }
 let searchSeq = 0, meaningLoad = null, meaningOK = true, meaningNote = "";
+/* 🔎 words that finish what you type, under the Search field: your earlier searches, then the words of the open Bible
+   (the most used first), then book names. Tap one and the search runs. Worked out on the phone. */
+let sgVocab = null, sgFor = null;
+function searchSuggest(text){
+  if(!idx || !flat || !flat.length) return [];
+  if(sgFor !== flat){ sgVocab = BCSuggest.vocab(flat.map(x => x.t)); sgFor = flat; }
+  const t = text.trim().toLowerCase(), out = [];
+  for(const q of store.get("pastq", []).slice().reverse()) if(q.toLowerCase().startsWith(t) && q.toLowerCase() !== t && out.length < 2) out.push({label: q, value: q, icon: "🕘"});
+  out.push(...BCSuggest.words(sgVocab, text, 5));
+  if(/^[\p{L}0-9 .]{2,}$/u.test(t)) for(const b of bible.list) { const n = bName(b); if(n.toLowerCase().startsWith(t) && n.toLowerCase() !== t && out.length < 8 && !out.some(o => o.value === n)) out.push({label: n, value: n, icon: "📖"}); if(out.length >= 8) break; }
+  return out;
+}
+$("#q").addEventListener("focus", () => { if(!idx && typeof bible !== "undefined" && bible) setTimeout(() => { try{ if(!idx) buildIndex(); }catch(e){} }, 60); });   // the word list is ready by the first key
+BCSuggest.attach($("#q"), searchSuggest, v => { $("#q").blur(); runSearch(v); navNote(); });
 $("#sform").onsubmit = e => { e.preventDefault(); $("#q").blur(); runSearch($("#q").value); navNote(); };
 document.querySelectorAll(".hint [data-q]").forEach(b => b.onclick = () => { $("#q").value = b.dataset.q; runSearch(b.dataset.q); navNote(); });
 $("#results").addEventListener("click", e => { const a = e.target.closest("a[data-b]"); if(!a) return; e.preventDefault(); go(a.dataset.b, +a.dataset.c, +a.dataset.v); });
