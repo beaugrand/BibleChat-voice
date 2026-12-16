@@ -614,6 +614,10 @@ const BCPaths = (() => {
       if(none) none.hidden = !(q.length && !n);
     };
     inp.addEventListener("input", run); inp.addEventListener("search", run);
+    if(window.BCSuggest){   // 🔎 words that finish what you type (web/suggest.js), from the titles and topics on this list
+      const sgv = BCSuggest.vocab(cards.map(c => c._t));
+      BCSuggest.attach(inp, text => BCSuggest.words(sgv, text, 6), () => { run(); inp.blur(); });
+    }
     inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); inp.blur(); } });
   }
   function gridWithSeries(shown, P){

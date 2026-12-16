@@ -729,6 +729,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script src="i18n.js"></script>
 <script src="smart.js"></script>
+<script src="suggest.js"></script>
 <script src="guide.js"></script>
 <script src="paths.js"></script>
 <script src="prayers.js"></script>
@@ -1259,6 +1260,7 @@ async function runSearch(q, onFirst){   // onFirst: 🎙 Tap and talk reads the 
   if(!idx) buildIndex();
   if(XREF_CUE.test(q)) return xrefSearch(q);
   const out = $("#results");
+  out.innerHTML = `<div class="hint">${esc(tr("Searching…"))}</div>`;   // never a blank screen: a second search shows at once that it is working
   const ref = lookupRef(q);
   if(ref){
     out.innerHTML = `<div class="hint">${esc(bName(ref.book))} ${ref.ch}${ref.whole ? "" : ":" + ref.verses[0][0] + (ref.verses.length > 1 ? "-" + ref.verses[ref.verses.length - 1][0] : "")}</div>` +
@@ -1274,8 +1276,9 @@ async function runSearch(q, onFirst){   // onFirst: 🎙 Tap and talk reads the 
   const whyHtml = why => why && why.length ? `<div class="why">${esc(tr("Found by:"))} ${why.map(w => esc(w.replace(/^(Hebrew|Greek) word/, m => tr(m)).replace(/^matched.*/, m => tr(m)))).join(" · ")}</div>` : "";
   const draw = async () => {
     let found;
-    try{ found = await Smart.blend(q, ctx, 30); }catch(e){ found = search(q, 30).map(i => ({i, why: []})); }   // quietly the plain word search
-    await BCGuide.load("guide.json");   // web/guide.js: key passages, which Bibles a book is in, notes on hard verses
+    // quietly the plain word search if the smart search fails or takes more than 10 seconds
+    try{ found = await Promise.race([Smart.blend(q, ctx, 30), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 10000))]); }catch(e){ found = search(q, 30).map(i => ({i, why: []})); }
+    try{ await BCGuide.load("guide.json"); }catch(e){}   // web/guide.js: key passages, which Bibles a book is in, notes on hard verses
     if(seq !== searchSeq) return;   // a newer search is on screen
     // 📌 a broad topic ("women", "prayer", "money"): the key passages by theme on top, and the first answers spread over
     // the parts of the Bible, so the best word matches can't tell only half the story
@@ -1322,7 +1325,8 @@ async function runSearch(q, onFirst){   // onFirst: 🎙 Tap and talk reads the 
         BCGuide.aiText(q, notesOK ? found.slice(0, 8).map(f => `${flat[f.i].b} ${flat[f.i].c}:${flat[f.i].v}`) : []));   // web/guide.js: key passages by theme, notes, balance
     }
   };
-  await draw();
+  try{ await draw(); }
+  catch(e){ console.error(e); if(seq === searchSeq) out.innerHTML = `<div class="notice err">${esc(tr("The search ran into a problem. Press Find again."))}</div>`; return; }   // never a silent blank screen
   if(onFirst) onFirst();   // the meaning search may still be loading (once); the voice doesn't wait for it
   if(english && !Smart.meaningReady() && meaningOK){
     // search by meaning: the model and verse fingerprints load once (then they stay on the phone); the plain
@@ -1343,6 +1347,20 @@ async function runSearch(q, onFirst){   // onFirst: 🎙 Tap and talk reads the 
   }
 }
 let searchSeq = 0, meaningLoad = null, meaningOK = true, meaningNote = "";
+/* 🔎 words that finish what you type, under the Search field: your earlier searches, then the words of the open Bible
+   (the most used first), then book names. Tap one and the search runs. Worked out on the phone. */
+let sgVocab = null, sgFor = null;
+function searchSuggest(text){
+  if(!idx || !flat || !flat.length) return [];
+  if(sgFor !== flat){ sgVocab = BCSuggest.vocab(flat.map(x => x.t)); sgFor = flat; }
+  const t = text.trim().toLowerCase(), out = [];
+  for(const q of store.get("pastq", []).slice().reverse()) if(q.toLowerCase().startsWith(t) && q.toLowerCase() !== t && out.length < 2) out.push({label: q, value: q, icon: "🕘"});
+  out.push(...BCSuggest.words(sgVocab, text, 5));
+  if(/^[\p{L}0-9 .]{2,}$/u.test(t)) for(const b of bible.list) { const n = bName(b); if(n.toLowerCase().startsWith(t) && n.toLowerCase() !== t && out.length < 8 && !out.some(o => o.value === n)) out.push({label: n, value: n, icon: "📖"}); if(out.length >= 8) break; }
+  return out;
+}
+$("#q").addEventListener("focus", () => { if(!idx && typeof bible !== "undefined" && bible) setTimeout(() => { try{ if(!idx) buildIndex(); }catch(e){} }, 60); });   // the word list is ready by the first key
+BCSuggest.attach($("#q"), searchSuggest, v => { $("#q").blur(); runSearch(v); navNote(); });
 $("#sform").onsubmit = e => { e.preventDefault(); $("#q").blur(); runSearch($("#q").value); navNote(); };
 document.querySelectorAll(".hint [data-q]").forEach(b => b.onclick = () => { $("#q").value = b.dataset.q; runSearch(b.dataset.q); navNote(); });
 $("#results").addEventListener("click", e => { const a = e.target.closest("a[data-b]"); if(!a) return; e.preventDefault(); go(a.dataset.b, +a.dataset.c, +a.dataset.v); });
