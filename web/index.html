@@ -176,6 +176,11 @@ body.talking #player{display:none}
 .lens-pick small{color:var(--muted)}
 .lens-pick span{display:block;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;margin-top:4px}
 .lens-wait{font-size:18px;padding:18px 4px}
+.lens-fr{position:relative;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto 12px;line-height:0;border-radius:10px;touch-action:none;background:#000}
+.lens-box{position:absolute;box-sizing:border-box;border:2px solid #e8b028;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
+.lens-box i{position:absolute;width:30px;height:30px;border-radius:50%;background:#e8b028;opacity:.95;touch-action:none}
+.lens-box i[data-h=tl]{left:2px;top:2px}.lens-box i[data-h=tr]{right:2px;top:2px}.lens-box i[data-h=bl]{left:2px;bottom:2px}.lens-box i[data-h=br]{right:2px;bottom:2px}
+.lens-box i[data-h=l]{left:2px;top:50%;margin-top:-15px}.lens-box i[data-h=r]{right:2px;top:50%;margin-top:-15px}
 #lensBody .btn{margin:6px 6px 0 0}
 .pager{display:flex;justify-content:space-between;gap:10px;padding:8px 0 26px}
 /* study sheet */
