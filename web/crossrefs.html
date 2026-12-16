@@ -42,12 +42,20 @@ const APP = EMBED ? EMBED.app : "./";
 const $ = id => document.getElementById(id);
 const get = async u => { const r = await fetch(u); if(!r.ok) throw new Error(u); return r.json(); };
 const saved = k => { try{ return JSON.parse(localStorage.getItem("bcw." + k)); }catch(e){ return null; } };
+const SET = new URLSearchParams(location.search).get("set") === "outside" ? "outside" : null;   // the rainbow of the writings outside the 66 books
+let fall = {}, books66 = [], kinds = {};
 let books, text = [], bibleId = "eng-kjv", chapters = [], chIdx = {}, verses = [], pairs, shown = [], geo, book = null, chapter = null, other = null;
 const cv = $("c"), ctx = cv.getContext("2d"), base = document.createElement("canvas");
 
 async function load(){
-  let xref, bible;
-  if(EMBED){ books = EMBED.books; bible = EMBED.bible; xref = EMBED.xref; }
+  let xref, bible, hand = null;
+  if(SET){
+    // the Ethiopian Canon (its extra books) with the King James filling any verse its numbering lacks, and the hand-made links
+    const [eth, kjv, ol, b66] = await Promise.all([get("data/eng-ethiopian-canon.json"), get("data/eng-kjv.json"), get("outside-links.json"), get("data/study/books.json")]);
+    books = eth.books.map(b => b.n); bible = eth; bibleId = "eng-ethiopian-canon"; books66 = b66; hand = ol.links; kinds = ol.kinds;
+    for(const b of kjv.books) for(const [c, vs] of b.c) fall[b.n + "." + c] = Object.fromEntries(vs);
+    xref = [];
+  } else if(EMBED){ books = EMBED.books; bible = EMBED.bible; xref = EMBED.xref; }
   else {
     books = await get("data/study/books.json");
     const want = (saved("place") || {}).bible || "eng-kjv";
@@ -68,6 +76,12 @@ async function load(){
   });
   // one line for each pair of chapters; it keeps every verse link between them
   const map = new Map();
+  for(const [ob, oc, ov, ov2, bb, bc, bv, bv2, kind, note] of hand || []){
+    const i = chIdx[books.indexOf(ob) + "." + oc], j = chIdx[books.indexOf(bb) + "." + bc];
+    if(i === undefined || j === undefined || i === j) continue;
+    const k = Math.min(i, j) * 10000 + Math.max(i, j);
+    let p = map.get(k); if(!p) map.set(k, p = {a: Math.min(i, j), z: Math.max(i, j), w: 0, links: []});
+    p.w += 1; p.links.push([i, ov, j, bv, bc, bv2, 1, kind, note, ov2]); }
   xref.forEach((refs, b) => { for(const key in refs){ const [c, v] = key.split(":").map(Number), i = chIdx[b + "." + c];
     for(const [tb, tc, tv, tc2, tv2, votes] of refs[key]){ const j = chIdx[tb + "." + tc];
       if(i === undefined || j === undefined || i === j) continue;
@@ -78,6 +92,7 @@ async function load(){
   for(const p of map.values()){ const seen = new Set();
     p.links = p.links.sort((x, y) => y[6] - x[6]).filter(([i, v, j, tv]) => {
       const k = [i + ":" + v, j + ":" + tv].sort().join(" "); return !seen.has(k) && seen.add(k); }); }
+  for(const p of map.values()) p.kind = p.links.some(l => l[7] === "differs") ? "differs" : p.links.some(l => l[7] === "reading") ? "reading" : "echo";
   pairs = [...map.values()].sort((x, y) => y.w - x.w);
   const start = location.hash.slice(1).split(".");
   const at = (n, c) => chIdx[books.indexOf(decodeURIComponent(n || "")) + "." + c];
@@ -88,7 +103,8 @@ async function load(){
   if(chapter !== null && line) show(line);
 }
 
-const hue = p => 266 - 266 * (p.z - p.a) / chapters.length;
+const hue = p => p.kind === "differs" ? 0 : p.kind === "reading" ? 40 : 266 - 266 * (p.z - p.a) / chapters.length;
+const outside = b => SET && !books66.includes(books[b]);
 function arc(g, p){ const x1 = geo.x(p.a), x2 = geo.x(p.z); g.beginPath(); g.arc((x1 + x2) / 2, geo.y, (x2 - x1) / 2, Math.PI, 2 * Math.PI); g.stroke(); }
 
 function draw(){
@@ -103,11 +119,11 @@ function draw(){
   const g = base.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
   // the whole Bible paints only the strongest lines (painting all of them hides the arcs); every line can still be tapped
   const drawn = b === null && chapter === null ? shown.slice(0, 12000) : shown;
-  g.globalCompositeOperation = "lighter"; g.lineWidth = .6;
-  const alpha = Math.max(.05, Math.min(.6, 500 / drawn.length));
+  g.globalCompositeOperation = "lighter"; g.lineWidth = SET ? 2.4 : .6;
+  const alpha = SET ? .85 : Math.max(.05, Math.min(.6, 500 / drawn.length));
   for(const p of drawn){ g.strokeStyle = `hsla(${hue(p)},100%,60%,${alpha})`; arc(g, p); }
   g.globalCompositeOperation = "source-over";
-  chapters.forEach((c, i) => { g.fillStyle = b === c.b ? "#ffd76a" : c.b % 2 ? "#dcecff" : "#7fa3d4";
+  chapters.forEach((c, i) => { g.fillStyle = b === c.b ? "#ffd76a" : outside(c.b) ? "#ffb86b" : c.b % 2 ? "#dcecff" : "#7fa3d4";
     g.fillRect(geo.x(i) - (w - 6) / chapters.length / 2, geo.y + 2, (w - 6) / chapters.length, c.n / 176 * 42); });
 }
 
@@ -153,7 +169,7 @@ function view(){
 function verse(i, v, c2, v2){
   const c = chapters[i], out = [];
   const last = c2 === c.c ? Math.min(v2, v + 5) : v;
-  for(let n = v; n <= last; n++) if(text[i][n]) out.push(text[i][n]);
+  for(let n = v; n <= last; n++){ const t = text[i][n] || (fall[books[c.b] + "." + c.c] || {})[n]; if(t) out.push(t); }
   const box = document.createElement("div"), a = document.createElement("a"), p = document.createElement("p");
   a.href = APP + "#/" + [bibleId, books[c.b], c.c, v].map(encodeURIComponent).join("/");
   if(EMBED){ a.target = "_blank"; a.rel = "noopener"; }
@@ -168,9 +184,11 @@ function show(p){
   button("‹ All passages for " + name(chapter), "", view);
   $("title").textContent = name(chapter) + " ↔ " + name(p.a === chapter ? p.z : p.a);
   const list = $("list"); list.textContent = "";
-  for(const [i, v, j, tv, tc2, tv2] of [...p.links].sort((x, y) => y[6] - x[6])){
+  for(const l of [...p.links].sort((x, y) => y[6] - x[6])){
+    const [i, v, j, tv, tc2, tv2] = l;
     const d = document.createElement("div"); d.className = "pair";
-    d.append(verse(i, v, chapters[i].c, v), verse(j, tv, tc2, tv2)); list.appendChild(d);
+    if(l[7]){ const k = document.createElement("small"); k.textContent = (kinds[l[7]] || l[7]) + ". " + (l[8] || ""); d.append(k); }
+    d.append(verse(i, v, chapters[i].c, l[9] || v), verse(j, tv, tc2, tv2)); list.appendChild(d);
   }
   $("title").scrollIntoView({block: "start"});
 }
@@ -187,7 +205,7 @@ function link(){
   const parts = [], add = i => parts.push(encodeURIComponent(books[chapters[i].b]), chapters[i].c);
   if(chapter !== null){ add(chapter); if(other) add(other.a === chapter ? other.z : other.a); }
   else if(book !== null) parts.push(encodeURIComponent(books[book]));
-  return (EMBED ? APP + "crossrefs.html" : location.href.split("#")[0]) + (parts.length ? "#" + parts.join(".") : "");
+  return (SET ? new URL("outside-rainbow.html", location.href).href : EMBED ? APP + "crossrefs.html" : location.href.split("#")[0]) + (parts.length ? "#" + parts.join(".") : "");
 }
 $("share").onclick = async () => {
   if(!books) return;
@@ -200,5 +218,13 @@ $("share").onclick = async () => {
 $("book").onchange = () => { book = $("book").value === "" ? null : +$("book").value; chapter = null; view(); };
 let width = 0; addEventListener("resize", () => { if(pairs && cv.clientWidth !== width){ width = cv.clientWidth; draw(); paint(); } });
 $("home").href = APP;
+if(SET){
+  document.title = "Rainbow: writings outside the 66 books";
+  document.querySelector("h1").textContent = "Writings outside the 66 books: the rainbow";
+  document.querySelector("main > small").textContent = "Each line joins a passage in a writing outside the 66 books to a passage that echoes it. Rainbow colours: the same words or story. Red: the texts plainly say different things. Amber: whether they differ depends on how a passage is read. Zoom in with big taps: a book, then a chapter, then the passage it points to.";
+  $("home").href = APP + "#/path/outside-the-66/1";
+  $("home").textContent = "‹ Back to the study path";
+  document.querySelector("main > p small").innerHTML = "Links written by hand from the study path <b>Writings outside the 66 books</b>; every one was checked against the text in BibleChat. Verses come from the Ethiopian Canon (public domain), with the King James where its numbering differs.";
+}
 load().catch(() => { $("title").textContent = "Couldn't load the verses. Check the internet connection and try again."; });
 </script></body></html>
