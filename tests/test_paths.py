@@ -598,6 +598,11 @@ class PathFindTest(unittest.TestCase):
         self.assertIn("wireListBar();", js)
         self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function wireListBar")])
 
+    def test_share_has_save_image_and_copy_caption(self):
+        pr, ix = read("web", "prayers.js"), read("web", "index.html")
+        self.assertIn("pr-savepic", pr); self.assertIn("pr-copycap", pr); self.assertIn("function captionText", pr)
+        self.assertIn('id="viCopy"', ix); self.assertIn("function viCaption", ix)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -695,7 +695,7 @@ body.has-church #top .brand{display:none}
   <div id="viBgs"></div><input type="file" id="viPhoto" accept="image/*" hidden>
   <div id="viSizes"></div>
   <div class="virow"><button class="btn" id="viSmall" title="Smaller text">A−</button><button class="btn" id="viBig" title="Larger text">A+</button><button class="btn" id="viFont">Aa Classic</button><button class="btn" id="viQr" title="A small QR code on the picture opens this verse in BibleChat">▦ QR code</button></div>
-  <div class="virow"><button class="btn primary" id="viShare">↗ Share</button><button class="btn" id="viSave">⬇ Save image</button></div>
+  <div class="virow"><button class="btn primary" id="viShare">↗ Share</button><button class="btn" id="viSave">⬇ Save image</button><button class="btn" id="viCopy">📋 Copy caption</button></div>
   <p class="vinote">Pick a background or 📷 one of your photos (it stays on this device). The link to the verse goes along with the picture, and the ▦ QR code on it opens the verse too. Share sends it to Facebook, Instagram, WhatsApp, Messages and more; on a phone, Share → Save Image puts it in your photos.</p>
   </div>
 </div></div>
@@ -2212,6 +2212,11 @@ async function viDraw(){
   $("#viImg").src = c.toDataURL("image/jpeg", .86);
 }
 function viShareText(){ return viRef() + (vi.link ? "\n\nRead it in BibleChat: " + vi.link : " · BibleChat"); }
+/* the text to post with the picture (a Facebook group does not take it from the share sheet): the verse, where it is and the link */
+function viCaption(){
+  const d = vi.fixed || viGetVerses(vi.book, vi.ch, vi.v1, vi.v2);
+  return "\u201C" + d.text + "\u201D \u2014 " + viRef() + (d.label ? " (" + d.label + ")" : "") + "\n\n" + (vi.link ? "Read it in BibleChat: " + vi.link : "BibleChat \u00B7 beaugrand.github.io/BibleChat-voice");
+}
 function viName(){ return "BibleChat " + viRef().replace(/[:\s]+/g, "-") + ".png"; }
 async function viBlob(){ return new Promise(r => vi.canvas.toBlob(r, "image/png")); }
 $("#viBgs").addEventListener("click", e => {
@@ -2238,6 +2243,7 @@ $("#viSave").onclick = async () => {
   a.href = URL.createObjectURL(blob); a.download = viName(); document.body.appendChild(a); a.click(); a.remove();
   chSay("Image saved");
 };
+$("#viCopy").onclick = async () => { const t = viCaption(); try{ await navigator.clipboard.writeText(t); chSay("Caption copied: paste it into your post"); }catch(e){ prompt(tr("Copy this:"), t); } };
 $("#viShare").onclick = async () => {
   const blob = await viBlob(), f = new File([blob], viName(), {type: "image/png"});
   try{
