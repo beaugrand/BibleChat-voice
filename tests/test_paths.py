@@ -594,7 +594,7 @@ class PathFindTest(unittest.TestCase):
     def test_prayers_list_has_sticky_search_and_sections(self):
         js = read("web", "prayers.js")
         self.assertRegex(js, r"\.pr-findbar\{position:sticky")
-        self.assertIn('<details class="pr-tsec"', js)
+        self.assertIn('<details class="pr-tsec${S.q ? " sw-q" : ""}"', js)
         self.assertIn("wireListBar(d);", js)
         self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function wireListBar")])
 

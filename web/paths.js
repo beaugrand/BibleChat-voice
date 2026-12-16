@@ -598,20 +598,48 @@ const BCPaths = (() => {
     return order.map(c => `<details class="pv-tsec" data-name="${esc(c)}"${open.includes(c) ? " open" : ""}><summary><span>${esc(c)}</span><small>${by[c].length}</small></summary>${gridWithSeries(by[c], P)}</details>`).join("");
   }
   /* the search bar stays at the top while the list scrolls; it hides the paths that do not match and opens the sections that have a match */
+  /* an open section shows its cards in one row you swipe sideways; a peeking next card, a fading right edge, a "swipe" line and a round › button make it plain there is more */
+  function wireSwipe(){
+    const rows = [...root.querySelectorAll("details.pv-tsec>.pv-grid")];
+    rows.forEach(row => {
+      if(row._sw) return;
+      const sec = row.parentNode, hint = document.createElement("div"), btn = document.createElement("button");
+      hint.className = "sw-hint"; hint.textContent = T("Swipe sideways for more") + " ›";
+      btn.type = "button"; btn.className = "sw-next"; btn.textContent = "›"; btn.setAttribute("aria-label", T("Swipe sideways for more"));
+      sec.insertBefore(hint, row); sec.appendChild(btn);
+      row._sw = () => {
+        const left = row.scrollWidth - row.clientWidth - row.scrollLeft;
+        sec.classList.toggle("sw-more", !sec.classList.contains("sw-q") && row.clientWidth > 0 && left > 6);
+        if(row.offsetHeight) btn.style.top = (row.offsetTop + row.offsetHeight / 2 - 22) + "px";
+      };
+      row.addEventListener("scroll", row._sw, {passive: true});
+      btn.addEventListener("click", () => row.scrollBy({left: Math.max(180, row.clientWidth * 0.8), behavior: "smooth"}));
+      sec.addEventListener("toggle", () => setTimeout(row._sw, 0));
+      row.querySelectorAll("img").forEach(i => i.addEventListener("load", row._sw));
+      row._sw();
+    });
+    const upd = () => rows.forEach(r => r._sw && r._sw());
+    window.addEventListener("resize", upd);
+    setTimeout(upd, 150); setTimeout(upd, 800);
+    return upd;
+  }
   function wirePathFind(){
     const inp = root.querySelector("#pvFind"); if(!inp) return;
     const bar = root.querySelector(".pv-find"), head = root.querySelector(".pv-head");
     if(bar && head) bar.style.top = head.offsetHeight + "px";
     const cards = [...root.querySelectorAll(".pv-body .pv-pc")], secs = [...root.querySelectorAll("details.pv-tsec")], none = root.querySelector("#pvNone");
     cards.forEach(c => { const t = c.querySelector(".pv-pc-txt"), k = c.querySelector(".pv-pc-cat"); c._t = ((t ? t.textContent : "") + " " + (k ? k.textContent : "")).toLowerCase(); });
+    const swUpd = wireSwipe();
     const saveOpen = () => { try{ localStorage.setItem(SEC_KEY, JSON.stringify(secs.filter(d => d.open).map(d => d.dataset.name))); }catch(e){} };
     secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => { if(!inp.value.trim()) saveOpen(); }, 0)));
     const run = () => {
       const q = inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean), saved = secOpen();
       let n = 0;
       cards.forEach(c => { const ok = q.every(w => c._t.includes(w)); c.hidden = !ok; if(ok) n++; });
-      secs.forEach(d => { const any = !!d.querySelector(".pv-pc:not([hidden])"); d.hidden = !any; d.open = q.length ? any : saved.includes(d.dataset.name); });
+      secs.forEach(d => { const any = !!d.querySelector(".pv-pc:not([hidden])"); d.hidden = !any; d.open = q.length ? any : saved.includes(d.dataset.name); d.classList.toggle("sw-q", q.length > 0); });   // search results run down the page; only a tapped-open section is a sideways row
       if(none) none.hidden = !(q.length && !n);
+      secs.forEach(d => { const g = d.querySelector(".pv-grid"); if(g) g.scrollLeft = 0; });
+      swUpd();
     };
     inp.addEventListener("input", run); inp.addEventListener("search", run);
     if(window.BCSuggest){   // 🔎 words that finish what you type (web/suggest.js), from the titles and topics on this list
@@ -1690,7 +1718,7 @@ mark.pv-diff{background:var(--hl,rgba(255,205,60,.35));color:inherit;border-radi
 .pv-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pv-chips::-webkit-scrollbar{display:none}
 .pv-chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pv-chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
-.pv-find{position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0 6px}
+.pv-find{position:sticky;top:0;z-index:1;background:linear-gradient(var(--bg) 72%,transparent);padding:8px 0 16px;margin-bottom:-8px}
 .pv-find input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:11px 16px;font:inherit;font-size:16px}
 .pv-pc[hidden],.pv-tsec[hidden]{display:none}
 .pv-tsec{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -1699,7 +1727,19 @@ mark.pv-diff{background:var(--hl,rgba(255,205,60,.35));color:inherit;border-radi
 .pv-tsec>summary small{margin-left:auto;color:var(--muted);font-weight:600}
 .pv-tsec>summary::after{content:"›";color:var(--muted);font-size:20px;transition:transform .15s}
 .pv-tsec[open]>summary::after{transform:rotate(90deg)}
-.pv-tsec>.pv-grid{padding:0 10px;margin:0 0 12px}
+.pv-tsec{position:relative}
+.pv-tsec>.pv-grid{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:0 10px 14px;margin:0;scrollbar-width:thin}
+.pv-tsec>.pv-grid>.pv-pc{flex:0 0 64%;max-width:270px;scroll-snap-align:start}
+.pv-tsec>.pv-grid>.pv-pc:has(.pv-pc-steps[open]){flex-basis:92%;max-width:none}
+.pv-tsec.sw-q>.pv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:12px}
+.pv-tsec.sw-q>.pv-grid>.pv-pc{max-width:none}
+@media (max-width:340px){.pv-tsec.sw-q>.pv-grid{grid-template-columns:1fr}}
+.sw-hint{display:none;padding:0 14px 8px;font-size:13px;font-weight:600;color:var(--accent)}
+.sw-more>.sw-hint{display:block}
+.sw-next{display:none;position:absolute;right:6px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:rgba(20,24,31,.92);color:var(--accent);font-size:28px;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);animation:swNudge 1.6s ease-in-out 3}
+.sw-more>.sw-next{display:block}
+.sw-more>.pv-grid,.sw-more>.pr-grid{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+@keyframes swNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .pv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
 @media (min-width:760px){.pv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1060px){.pv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

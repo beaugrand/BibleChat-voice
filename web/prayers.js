@@ -177,6 +177,31 @@ const BCPrayers = (() => {
   /* the sections open and close; which are open is remembered on this phone only. The search bar stays at the top while the list scrolls. */
   const SEC_KEY = "bc-pr-open";
   const openSecs = () => { try{ const a = JSON.parse(localStorage.getItem(SEC_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
+  /* an open section shows its cards in one row you swipe sideways; a peeking next card, a fading right edge, a "swipe" line and a round › button make it plain there is more */
+  function wireSwipe(){
+    const rows = [...root.querySelectorAll("details.pr-tsec>.pr-grid")];
+    rows.forEach(row => {
+      if(row._sw) return;
+      const sec = row.parentNode, hint = document.createElement("div"), btn = document.createElement("button");
+      hint.className = "sw-hint"; hint.textContent = T("Swipe sideways for more") + " ›";
+      btn.type = "button"; btn.className = "sw-next"; btn.textContent = "›"; btn.setAttribute("aria-label", T("Swipe sideways for more"));
+      sec.insertBefore(hint, row); sec.appendChild(btn);
+      row._sw = () => {
+        const left = row.scrollWidth - row.clientWidth - row.scrollLeft;
+        sec.classList.toggle("sw-more", !sec.classList.contains("sw-q") && row.clientWidth > 0 && left > 6);
+        if(row.offsetHeight) btn.style.top = (row.offsetTop + row.offsetHeight / 2 - 22) + "px";
+      };
+      row.addEventListener("scroll", row._sw, {passive: true});
+      btn.addEventListener("click", () => row.scrollBy({left: Math.max(180, row.clientWidth * 0.8), behavior: "smooth"}));
+      sec.addEventListener("toggle", () => setTimeout(row._sw, 0));
+      row.querySelectorAll("img").forEach(i => i.addEventListener("load", row._sw));
+      row._sw();
+    });
+    const upd = () => rows.forEach(r => r._sw && r._sw());
+    window.addEventListener("resize", upd);
+    setTimeout(upd, 150); setTimeout(upd, 800);
+    return upd;
+  }
   function wireListBar(d){
     const bar = root.querySelector(".pr-findbar"), head = root.querySelector(".pv-head");
     if(bar && head) bar.style.top = head.offsetHeight + "px";
@@ -186,6 +211,7 @@ const BCPrayers = (() => {
       const sg = BCSuggest.attach(inp, text => (S.sgOff || !S.sg) ? [] : BCSuggest.words(d.sgv, text, 6), v => { S.sg = false; S.sgOff = true; inp.dispatchEvent(new Event("input", {bubbles: true})); S.sgOff = false; });
       if(sg && S.sg && document.activeElement === inp) sg.show();   // the list was redrawn while typing: keep the suggestions up
     }
+    wireSwipe();
     const secs = [...root.querySelectorAll("details.pr-tsec")];
     secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => {
       if(S.q || S.cat !== "all") return;
@@ -196,7 +222,7 @@ const BCPrayers = (() => {
     const d = await load(), t = today(P.votd ? P.votd() : null);
     const chips = [{id: "all", icon: "", name: "All"}].concat(d.categories).map(c => `<button class="pv-chip${S.cat === c.id ? " pv-chip-on" : ""}" data-cat="${esc(c.id)}">${c.icon ? c.icon + " " : ""}${esc(T(c.name))}</button>`).join("");
     const list = (S.q ? search(S.q) : d.prayers).filter(p => S.cat === "all" || p.category === S.cat);
-    const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<details class="pr-tsec" data-name="${esc(c.id)}"${(S.q || S.cat !== "all" || openSecs().includes(c.id)) ? " open" : ""}><summary><span>${c.icon} ${esc(T(c.name))}</span><small>${ps.length}</small></summary><div class="pr-grid">${ps.map(cardHtml).join("")}</div></details>` : ""; }).join("");
+    const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<details class="pr-tsec${S.q ? " sw-q" : ""}" data-name="${esc(c.id)}"${(S.q || S.cat !== "all" || openSecs().includes(c.id)) ? " open" : ""}><summary><span>${c.icon} ${esc(T(c.name))}</span><small>${ps.length}</small></summary><div class="pr-grid">${ps.map(cardHtml).join("")}</div></details>` : ""; }).join("");
     const arrived = S.arrived; S.arrived = false;
     frame("🙏 " + T("Prayers"), `${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared the BibleChat Prayers with you."))}</b> ${esc(T("Tap a prayer to pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}<p class="pv-lead">${esc(T("Prayers drawn from the Bible, and the prayers the Bible itself records. Tap one to pray it, listen to it or share it."))}</p>
       <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button> <button class="pv-btn pr-fromfile">📂 ${esc(T("Add from a file"))}</button></div>
@@ -521,7 +547,7 @@ const BCPrayers = (() => {
 .pr-picbox{margin:0 0 6px}.pr-picprev{display:block;width:min(260px,70%);margin:0 auto 6px;border-radius:12px;border:1px solid var(--line);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .pr-today{margin:0 0 12px}.pr-lab{font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
 .pr-find{display:block;width:100%;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:inherit;font:inherit}
-.pr-findbar{position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0 4px}
+.pr-findbar{position:sticky;top:0;z-index:1;background:linear-gradient(var(--bg) 72%,transparent);padding:8px 0 16px;margin-bottom:-8px}
 .pr-findbar .pr-find{margin:0;font-size:16px}
 .pr-tsec{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .pr-tsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;font-weight:700;font-size:16px;color:var(--accent)}
@@ -529,7 +555,17 @@ const BCPrayers = (() => {
 .pr-tsec>summary small{margin-left:auto;color:var(--muted);font-weight:600}
 .pr-tsec>summary::after{content:"›";color:var(--muted);font-size:20px;transition:transform .15s}
 .pr-tsec[open]>summary::after{transform:rotate(90deg)}
-.pr-tsec>.pr-grid{padding:0 10px 12px}
+.pr-tsec{position:relative}
+.pr-tsec>.pr-grid{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:0 10px 14px;scrollbar-width:thin}
+.pr-tsec>.pr-grid>.pr-card{flex:0 0 74%;max-width:300px;width:auto;scroll-snap-align:start}
+.pr-tsec.sw-q>.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible}
+.pr-tsec.sw-q>.pr-grid>.pr-card{max-width:none}
+.sw-hint{display:none;padding:0 14px 8px;font-size:13px;font-weight:600;color:var(--accent)}
+.sw-more>.sw-hint{display:block}
+.sw-next{display:none;position:absolute;right:6px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:rgba(20,24,31,.92);color:var(--accent);font-size:28px;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);animation:swNudge 1.6s ease-in-out 3}
+.sw-more>.sw-next{display:block}
+.sw-more>.pv-grid,.sw-more>.pr-grid{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+@keyframes swNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .pr-grp{font-size:16px;margin:16px 0 8px;color:var(--accent)}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .pr-card{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;color:inherit;cursor:pointer;font:inherit}
