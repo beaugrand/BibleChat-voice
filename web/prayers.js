@@ -299,6 +299,8 @@ const BCPrayers = (() => {
       ${wide ? qr : ""}
       <div class="pr-picbox"><img class="pr-picprev" alt="${esc(T("The prayer as a picture"))}" hidden>
         <div class="pr-acts"><button class="pv-btn pv-primary pr-pic">🖼 ${esc(T(canFiles() ? "Share as a picture (Facebook, Instagram…)" : "Save the prayer as a picture"))}</button></div>
+        <div class="pr-acts pr-acts2"><button class="pv-btn pr-savepic">⬇ ${esc(T("Save image"))}</button><button class="pv-btn pr-copycap">📋 ${esc(T("Copy caption"))}</button></div>
+        <p class="pv-small">${esc(T("For a Facebook group: Save image, then Copy caption. In the group, tap Write something, paste the caption and add the image."))}</p>
         <p class="pv-small">${esc(T("Facebook and Instagram don't take text from other apps, so the prayer goes as a picture: the whole prayer, its verses and the link. The prayer and its link are also copied, to paste into your post."))}</p></div>
       <div class="pv-shbtns">${navigator.share ? `<button class="pv-btn pr-sys">📤 ${esc(T("Send to someone"))}</button>` : ""}
         <a class="pv-btn" href="sms:?&body=${e(both)}">💬 ${esc(T("Text message"))}</a>
@@ -381,9 +383,14 @@ const BCPrayers = (() => {
     }
     savePicture(pic);
   }
-  function savePicture(pic){
+  function savePicture(pic, msg){
     const a = document.createElement("a"); a.href = pic.src; a.download = pic.name; document.body.appendChild(a); a.click(); a.remove();
-    toast(T("Picture saved. The prayer and its link are copied: paste them into your post."));
+    toast(msg || T("Picture saved. The prayer and its link are copied: paste them into your post."));
+  }
+  /* the text that goes with the picture in a post (a Facebook group does not take it from the share sheet): the prayer, its verses and the link */
+  function captionText(){
+    const p = S.shareP;
+    return (p ? shareText(p, S.versesId === p.id ? S.verses : null) : inviteText(null)) + "\n\n" + S.shareUrl;
   }
   /* from Home (today's prayer) or the end of a Study Path: open the share screen over the page; Back returns there */
   function shareFrom(p, from){
@@ -418,6 +425,8 @@ const BCPrayers = (() => {
     if(t.closest(".pr-shareall")){ share(null, () => showList()); return; }
     if(t.closest(".pr-sys")){ sysShare(); return; }
     const xb = t.closest(".pv-so-x"); if(xb && BCPaths.xPhone && BCPaths.xPhone(e, xb, root, toast)) return;   // X on a phone: copy, then open X and paste
+    if(t.closest(".pr-savepic")){ if(!S.pic){ toast(T("The picture is still being made. Try again in a moment.")); return; } savePicture(S.pic, T("Image saved. Now press Copy caption.")); return; }
+    if(t.closest(".pr-copycap")){ copy(captionText()); return; }
     if(t.closest(".pr-pic")){ sharePicture(); return; }
     if(t.closest(".pr-picprev")){ sharePicture(); return; }
     if(t.closest(".pr-fb")){   // Facebook takes only the link from a website: on a phone the picture goes instead; always copy the prayer to paste
