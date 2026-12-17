@@ -70,6 +70,7 @@ const BCVoice = (() => {
     const promise = new Promise(res => { settle = res; });
     const finish = res => {
       if(done) return; done = true; clearTimeout(timer);
+      try{ if(W.navigator && W.navigator.audioSession) W.navigator.audioSession.type = "playback"; }catch(e){}   // 🚗 the microphone is closed: sound goes back to the car stereo
       if(r){ const x = r; r = null; x.onend = x.onresult = x.onerror = x.onspeechstart = null; try{ x.abort(); }catch(e){} }
       settle(res);
     };
@@ -176,6 +177,7 @@ const BCVoice = (() => {
     const on = startInVoice();
     el.box.classList.toggle("compact", !on);
     if(el.setting) el.setting.checked = on;
+    if(el.offLine) el.offLine.hidden = on;   // voice mode off: a plain line at the top of Home says so, with a way back on
     if(on && el.top && el.box.previousElementSibling !== el.top) el.top.after(el.box);        // at the top of Home
     if(!on && el.low && el.box.previousElementSibling !== el.low) el.low.after(el.box);      // lower down, as before
   }
@@ -185,6 +187,7 @@ const BCVoice = (() => {
     if(el.stopBtn) el.stopBtn.onclick = () => stop(true);
     if(el.type) el.type.onclick = e => { if(e && e.preventDefault) e.preventDefault(); stop(true); if(A.typeInstead) A.typeInstead(); };
     if(el.setting) el.setting.onchange = () => setStartInVoice(el.setting.checked);
+    if(el.onLink) el.onLink.onclick = e => { if(e && e.preventDefault) e.preventDefault(); setStartInVoice(true); };
     if(el.privacy) el.privacy.hidden = !canListen();
     layout();
     if(typeof document !== "undefined" && document.addEventListener)
