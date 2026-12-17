@@ -76,6 +76,7 @@ const BCVoice = (() => {
     };
     const arm = () => { clearTimeout(timer); heardBy = Date.now() + ms; timer = setTimeout(() => finish({silence: true}), ms); };   // 8 seconds after the last word heard
     const start = () => {
+      try{ if(typeof BCRoute !== "undefined") BCRoute.release(); }catch(e){}   // the microphone opens: stop the silence that holds the Bluetooth route
       r = new R(); r.lang = o.lang || "en-US";
       r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
       r.onspeechstart = () => arm();
