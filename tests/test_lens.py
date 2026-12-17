@@ -82,6 +82,13 @@ class LensPageTest(unittest.TestCase):
         self.assertIn("const ocr = /\\/ocr\\//.test(url.pathname)", sw)
         self.assertIn("[SHELL, DATA, MEANING, STUDY, OCR]", sw)   # an app update does not throw the reader away
 
+
+    def test_framing_step_is_wired(self):
+        js = read("web", "lens.js")
+        for need in ("async function frame(file)", "lens-box", "data-readbox", "data-readall", "{text: true, blocks: true}", "readable(r && r.data)", "frame(f)"):
+            self.assertIn(need, js, need)
+        self.assertIn(".lens-box{", read("web", "index.html"))
+
     def test_site_build_ships_lens(self):
         self.assertIn('"lens.js"', read("web", "build_study.py"))
         self.assertIn("python web/build_ocr.py site", read(".github", "workflows", "pages.yml"))
@@ -196,6 +203,41 @@ class LensMatchTest(unittest.TestCase):
         self.assertEqual(got[3]["choices"][0][1:], ["Matthew", 5, 3, 5])
         self.assertEqual(got[4], {"sure": False, "kind": "none", "choices": []})
         self.assertFalse(got[5]["sure"])
+
+
+    def test_clipped_page_is_found_whole(self):
+        # a page of Matthew 7:7-13 whose lines are clipped at both edges and sprinkled with cross-reference marks: the
+        # pieces that match (7:7-9, 11-13) are joined, so the passage starts at verse 7 and is not lost (16 December 2026)
+        vs = [(n, self.v("eth", "Matthew", 7, n)) for n in range(7, 14)]
+        words = []
+        for n, t in vs:
+            words += [str(n)] + t.split()
+        lines = []
+        for i in range(0, len(words), 8):
+            ln = words[i:i + 8]
+            ln = ln[1:-1] if len(ln) > 5 else ln       # one word lost at each edge
+            lines.append(" ".join(ln + ["Lk", "xi.", "a", "b"]))
+        got = self.run_cases([{"text": "\n".join(lines), "in": ["eth"], "open": "eth"}])[0]
+        self.assertEqual(got["choices"][0][1:4], ["Matthew", 7, 7])
+        self.assertGreaterEqual(got["choices"][0][4], 12)
+
+    def test_readable_drops_tiny_and_shaky_words(self):
+        script = r"""
+const {BCLens} = require(process.argv[1]);
+const w = (text, h, confidence) => ({text, confidence, bbox: {x0: 0, y0: 0, x1: 10, y1: h}});
+const line = ws => ({words: ws});
+const data = {text: "RAW TEXT", blocks: [{paragraphs: [{lines: [
+  line([w("Ask,", 20, 90), w("and", 20, 90), w("a", 6, 90), w("it", 20, 90), w("shall", 20, 90), w("b", 20, 90)]),
+  line([w("be", 20, 90), w("given", 20, 30), w("you;", 20, 88), w("seek", 20, 91), w("Lk", 7, 88)])]}]}]};
+console.log(JSON.stringify([BCLens.readable(data), BCLens.readable({text: "plain words only here"}),
+  BCLens.readable({text: "RAW", blocks: [{paragraphs: [{lines: [line([w("x", 3, 10), w("y", 3, 10)])]}]}]})]));
+"""
+        r = subprocess.run(["node", "-e", script, os.path.join(ROOT, "web", "lens.js")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertEqual(got[0], "Ask, and it shall\nbe you; seek")    # the tiny "a" and "Lk", the lone "b" and the shaky "given" are gone
+        self.assertEqual(got[1], "plain words only here")             # no word data: the plain text
+        self.assertEqual(got[2], "RAW")                               # nearly everything would go: trust the plain text
 
     def test_only_bible_text_is_shown(self):
         # what Bible Lens opens is a place in a Bible (book, chapter, verses), never the words read from the photo
