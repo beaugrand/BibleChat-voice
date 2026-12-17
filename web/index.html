@@ -657,7 +657,7 @@ body.has-church #top .brand{display:none}
       <div id="ndSet" hidden>
         <label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="ndOn" style="width:20px;height:20px"> Read aloud with the downloaded voice</label>
         <label class="small">Voice <select class="find" id="ndStyle" style="width:auto"></select></label>
-        <label class="small">Quality <select class="find" id="ndQ" style="width:auto"><option value="3">Faster</option><option value="5">Better, slower</option></select></label>
+        <label class="small">Quality <select class="find" id="ndQ" style="width:auto"><option value="5">Better (default)</option><option value="3">Faster</option></select></label>
         <div class="alt"><button class="btn" id="ndTest">▶ Test this voice</button></div>
         <p class="small" id="ndTestOut"></p>
       </div>
@@ -1206,7 +1206,7 @@ $("#voiceChoose").onclick = () => BCVoices.open();
       try{ sayStop(); BCVoice.stop(true); }catch(e){}
       const r = await BCNeural.test();
       out.textContent = "Made " + r.seconds.toFixed(1) + " seconds of speech in " + (r.makeMs / 1000).toFixed(1) + " seconds (" + r.speedX.toFixed(2) + " times playing speed). "
-        + (r.speedX >= 1 ? "That is fast enough to read without gaps." : "That is slower than playing speed: expect short waits. Try Faster quality.");
+        + (r.speedX >= 1 ? "That is fast enough to read without gaps." : "That is slower than playing speed: expect short waits. Try the Faster quality setting.");
       try{ BCRoute.hold(); }catch(e){}
     }catch(e){ out.textContent = "Test failed: " + (e && e.message || e); }
     paint();

@@ -205,7 +205,7 @@ const BCNeural = (() => {
   const setEnabled = on => store.set(KEY_ON, !!on);
   const styleName = () => { const s = store.get(KEY_STYLE, "M1"); return STYLES.includes(s) ? s : "M1"; };
   const setStyle = s => { if(STYLES.includes(s)) store.set(KEY_STYLE, s); };
-  const steps = () => { const n = store.get(KEY_STEPS, FAST_STEPS); return n === STEPS ? STEPS : FAST_STEPS; };   // 3 = faster, 5 = better
+  const steps = () => { const n = store.get(KEY_STEPS, STEPS); return n === FAST_STEPS ? FAST_STEPS : STEPS; };   // 5 = better (the default), 3 = faster
   const setSteps = n => store.set(KEY_STEPS, n === STEPS ? STEPS : FAST_STEPS);
 
   /* ---------- making sound ahead of time ----------
