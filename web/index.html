@@ -644,6 +644,25 @@ body.has-church #top .brand{display:none}
   <div class="body">
     <p class="small">This voice reads aloud everywhere in BibleChat: Listen, Prayers, Study Paths, Tap and talk, guided study and Bible Lens. Your choice is saved on this phone, one voice for each language.</p>
     <p class="small"><b>Better voices:</b> <span id="vcWhere"></span> Voices marked Premium or Enhanced sound the most natural. Then close BibleChat and open it again.</p>
+    <div id="ndBox" class="ndBox" hidden>
+      <h3 class="vcH" style="margin-top:4px">🧠 Downloaded voice <b class="vcQ">beta</b></h3>
+      <p class="small">A natural voice that lives on this phone and plays as real sound, so it comes out of your Bluetooth speaker or car. It is <b>machine-made speech</b>, not a recording of a person. One download of about <b>400 MB</b> (use Wi-Fi), kept on this phone. Nothing you read or say is sent anywhere. The download comes straight from Hugging Face, which sees your internet address while it runs. This is a test: it may be slower than the phone's own voice, and it needs a recent iPhone.</p>
+      <div id="ndStatus" class="small" role="status"></div>
+      <div class="progress" id="ndBar" hidden><i style="width:0;animation:none"></i></div>
+      <div class="alt">
+        <button class="btn primary" id="ndGet">Download the voice</button>
+        <button class="btn" id="ndStop" hidden>Stop</button>
+        <button class="btn" id="ndDel" hidden>Remove from this phone</button>
+      </div>
+      <div id="ndSet" hidden>
+        <label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="ndOn" style="width:20px;height:20px"> Read aloud with the downloaded voice</label>
+        <label class="small">Voice <select class="find" id="ndStyle" style="width:auto"></select></label>
+        <label class="small">Quality <select class="find" id="ndQ" style="width:auto"><option value="3">Faster</option><option value="5">Better, slower</option></select></label>
+        <div class="alt"><button class="btn" id="ndTest">▶ Test this voice</button></div>
+        <p class="small" id="ndTestOut"></p>
+      </div>
+      <p class="small">Voices: English and 30 other languages. The system voice is used for any other language, and whenever the downloaded voice is off or not ready. Made by Supertone (code: MIT license; voice model: <a href="https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE" target="_blank" rel="noopener">Open RAIL-M license</a>, which forbids using it to deceive, to impersonate a real person, to give medical advice or to harm minors). Do not present this voice as a human reader. Engine: ONNX Runtime (MIT).</p>
+    </div>
     <select class="find" id="vcLang" aria-label="Language"></select>
     <div id="vcList"></div>
     <details class="vcRaw"><summary>All voices this browser gives BibleChat: <span id="vcCount">0</span></summary>
@@ -748,6 +767,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script src="prayers.js"></script>
 <script src="news.js"></script>
 <script src="route.js"></script>
+<script src="supertonic.js"></script>
 <script src="voice.js"></script>
 <script src="voices.js"></script>
 <script src="lens.js"></script>
@@ -1111,6 +1131,7 @@ function sayFrom(i, tok){
   u.onend = () => sayFrom(i + 1, tok); u.onerror = () => { if(tok === sayTok) sayPause(); };
   try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}   // route the sound like music: to Bluetooth/headphones, not the phone's own speaker
   speechSynthesis.speak(u);
+  try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u) && i + 1 < vs.length) BCNeural.prefetch(vs[i + 1][1], u.lang, u.rate); }catch(e){}   // 🧠 the downloaded voice makes the next verse while this one plays
 }
 function sayStart(i, until){
   sayUntil = until == null ? null : until;
@@ -1147,6 +1168,52 @@ BCVoices.mount({
 }, {sheet: $("#vcSheet"), close: $("#vcClose"), lang: $("#vcLang"), list: $("#vcList"), where: $("#vcWhere"),
     count: $("#vcCount"), raw: $("#vcRawList"), copy: $("#vcCopy")});
 $("#voiceChoose").onclick = () => BCVoices.open();
+
+/* 🧠 Downloaded voice (beta): the settings block in the voice sheet (engine: web/supertonic.js) */
+(() => {
+  if(typeof BCNeural === "undefined" || !BCNeural.supported()) return;
+  const box = $("#ndBox"), st = $("#ndStatus"), bar = $("#ndBar"), get = $("#ndGet"), stop = $("#ndStop"), del = $("#ndDel"), set = $("#ndSet");
+  box.hidden = false;
+  $("#ndStyle").innerHTML = BCNeural.STYLES.map(s => `<option value="${s}">${s[0] === "F" ? "Woman" : "Man"} ${s[1]}</option>`).join("");
+  $("#ndStyle").value = BCNeural.styleName(); $("#ndQ").value = String(BCNeural.steps()); $("#ndOn").checked = BCNeural.enabled();
+  let ctl = null, installed = false;
+  const mb = n => Math.round(n / 1048576);
+  async function paint(){
+    installed = await BCNeural.isInstalled();
+    get.hidden = installed || !!ctl; stop.hidden = !ctl; del.hidden = !installed; set.hidden = !installed;
+    const p = BCNeural.status().phase;
+    st.textContent = ctl ? "Downloading…" : !installed ? "Not downloaded." : p === "loading" ? "Getting the voice ready… (about a minute the first time)"
+      : p === "error" ? "Problem: " + BCNeural.status().note + " The system voice is used." : BCNeural.ready() ? "Ready." : "Downloaded. It starts when you read aloud, or press Test.";
+  }
+  BCNeural.onStatus(() => paint());
+  get.onclick = async () => {
+    ctl = new AbortController(); bar.hidden = false; paint();
+    try{
+      await BCNeural.install((d, t) => { bar.firstElementChild.style.width = Math.round(100 * d / t) + "%"; st.textContent = "Downloading… " + mb(d) + " of about " + mb(t) + " MB. Keep this open."; }, ctl.signal);
+      BCNeural.setEnabled(true); $("#ndOn").checked = true; toast("Voice downloaded");
+    }catch(e){ st.textContent = ctl && ctl.signal.aborted ? "Stopped. Press Download to carry on where it stopped." : "Download problem: " + (e && e.message || e); }
+    ctl = null; bar.hidden = true; paint();
+    if(BCNeural.enabled() && installed) BCNeural.load().catch(() => {});
+  };
+  stop.onclick = () => { try{ ctl.abort(); }catch(e){} };
+  del.onclick = async () => { if(!confirm("Remove the downloaded voice (about 400 MB) from this phone?")) return; BCNeural.setEnabled(false); $("#ndOn").checked = false; await BCNeural.remove(); paint(); };
+  $("#ndOn").onchange = e => { BCNeural.setEnabled(e.target.checked); if(e.target.checked) BCNeural.load().catch(() => {}); };
+  $("#ndStyle").onchange = e => BCNeural.setStyle(e.target.value);
+  $("#ndQ").onchange = e => BCNeural.setSteps(+e.target.value);
+  $("#ndTest").onclick = async () => {
+    const out = $("#ndTestOut"); out.textContent = "Getting ready…";
+    try{
+      try{ sayStop(); BCVoice.stop(true); }catch(e){}
+      const r = await BCNeural.test();
+      out.textContent = "Made " + r.seconds.toFixed(1) + " seconds of speech in " + (r.makeMs / 1000).toFixed(1) + " seconds (" + r.speedX.toFixed(2) + " times playing speed). "
+        + (r.speedX >= 1 ? "That is fast enough to read without gaps." : "That is slower than playing speed: expect short waits. Try Faster quality.");
+      try{ BCRoute.hold(); }catch(e){}
+    }catch(e){ out.textContent = "Test failed: " + (e && e.message || e); }
+    paint();
+  };
+  $("#voiceChoose").addEventListener("click", paint);
+  paint(); BCNeural.autoload();
+})();
 $("#voiceMore").onclick = () => { $("#voiceSheet").hidden = true; BCVoices.open(); };
 if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; $("#voiceChoose").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }
 $("#say").onclick = () => saying ? sayPause() : sayStart();

@@ -5,12 +5,6 @@ name: Check the downloaded voice
 # It writes a report and four sample sound files (as a download on the run's page). It never touches the live site.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/downloaded-voice"]
-    paths:
-      - "web/supertonic.js"
-      - "packaging/verify_supertonic.mjs"
-      - ".github/workflows/voice-check.yml"
 
 permissions:
   contents: read

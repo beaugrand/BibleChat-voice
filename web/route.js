@@ -7,7 +7,8 @@
    or when the microphone opens (voice.js calls BCRoute.release()), the silence stops, so nothing keeps playing.
 
    It wraps speechSynthesis.speak, so every reader (Listen, Prayers, Study Paths, Tap and talk, guided study, Bible Lens,
-   voice Preview) gets it without changes. Nothing is recorded, downloaded or sent anywhere: the silence is made here.
+   voice Preview) gets it without changes. When the 🗣 downloaded voice (web/supertonic.js) is on and ready, the same
+   wrapper plays the speech as real sound instead of using the phone's built-in voice. Nothing is recorded, downloaded or sent anywhere: the silence is made here.
    tests/test_route.py drives this file in Node with a pretend phone. */
 "use strict";
 const BCRoute = (() => {
@@ -26,7 +27,10 @@ const BCRoute = (() => {
     let bin = ""; for(let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
     return "data:audio/wav;base64," + W.btoa(bin);
   }
-  const busy = () => { try{ const s = W.speechSynthesis; return !!(s && (s.speaking || s.pending)); }catch(e){ return false; } };
+  const busy = () => {
+    try{ if(typeof BCNeural !== "undefined" && BCNeural.busy()) return true; }catch(e){}   // the downloaded voice is making or playing sound
+    try{ const s = W.speechSynthesis; return !!(s && (s.speaking || s.pending)); }catch(e){ return false; }
+  };
   const playing = () => !!el;
 
   function hold(){
@@ -46,8 +50,17 @@ const BCRoute = (() => {
   }
   function wrap(){
     if(wrapped) return; const s = W.speechSynthesis; if(!s || typeof s.speak !== "function") return;
-    const orig = s.speak.bind(s);
-    try{ s.speak = u => { try{ hold(); }catch(e){} return orig(u); }; wrapped = true; }catch(e){}
+    const orig = s.speak.bind(s), origCancel = typeof s.cancel === "function" ? s.cancel.bind(s) : null;
+    try{
+      s.speak = u => {
+        try{ hold(); }catch(e){}
+        // 🗣 the downloaded voice (web/supertonic.js), when turned on and ready: played as real sound, which follows Bluetooth
+        try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u)){ BCNeural.speak(u); return; } }catch(e){}
+        return orig(u);
+      };
+      if(origCancel) s.cancel = () => { try{ if(typeof BCNeural !== "undefined") BCNeural.cancel(); }catch(e){} return origCancel(); };
+      wrapped = true;
+    }catch(e){}
   }
   wrap();
   return {hold, release, playing, wrap, silenceUri};
