@@ -206,6 +206,25 @@ const BCLens = (() => {
     try{ if("speechSynthesis" in W){ const u = new SpeechSynthesisUtterance(""); u.volume = 0; speechSynthesis.speak(u); } }catch(e){}
   }
   function pick(capture){ unlockSpeech(); A.stopOthers(); (capture ? el.camera : el.library).value = ""; (capture ? el.camera : el.library).click(); }
+  /* 💡 the tips, before the camera opens the first time. "Do not show this again" is remembered on the phone only.
+     The small Tips link on Home brings them back at any time (then OK just closes them). */
+  const TIPS_HIDE = "lensTipsHide";
+  const TIPS = ["Hold the phone level and steady.", "Press the page flat.", "Fill the frame with just one column of text.",
+    "Keep every line inside the frame.", "Use good light."];
+  const tipsHidden = () => { try{ return !!(A && A.store && A.store.get(TIPS_HIDE, false)); }catch(e){ return false; } };
+  function tips(then){
+    sheet(`<p><b>${T("💡 Tips for a good photo")}</b></p>
+      <ul class="lens-tips">${TIPS.map(x => `<li>${T(x)}</li>`).join("")}</ul>
+      <label class="lens-nomore"><input type="checkbox" id="lensTipsNo"> ${T("Do not show this again")}</label>
+      <p><button class="btn primary" data-tipsok>${T("OK")}</button></p>`);
+    el.body.querySelector("[data-tipsok]").onclick = () => {
+      const no = el.body.querySelector("#lensTipsNo");
+      if(no && no.checked && A && A.store) A.store.set(TIPS_HIDE, true);
+      close();
+      if(then) then();
+    };
+  }
+  function start(capture){ if(tipsHidden()) pick(capture); else tips(() => pick(capture)); }   // the OK tap is the tap the phone needs to open the camera
   async function choose(c){ close(); await A.open(c); }
   async function show(res, opts){
     const cs = res.choices;
@@ -294,9 +313,10 @@ const BCLens = (() => {
     A = adapter; el = els;
     if(!el.btn) return;
     if(!("createImageBitmap" in W) || typeof WebAssembly !== "object"){ el.row.hidden = true; if(el.big) el.big.hidden = true; return; }
-    el.btn.onclick = () => pick(true);
-    if(el.big) el.big.onclick = () => pick(true);   // the big round button on Home does the same as the small one
-    el.alt.onclick = e => { e.preventDefault(); pick(false); };
+    el.btn.onclick = () => start(true);
+    if(el.big) el.big.onclick = () => start(true);   // the big round button on Home does the same as the small one
+    el.alt.onclick = e => { e.preventDefault(); start(false); };
+    if(el.tips) el.tips.onclick = e => { e.preventDefault(); tips(null); };
     el.camera.onchange = el.library.onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if(f){ el.last = ""; frame(f); } };   // emptied, so the same photo can be chosen again
     el.close.onclick = close;
     el.sheet.addEventListener("click", e => {
@@ -305,6 +325,6 @@ const BCLens = (() => {
       if(e.target.closest("[data-more]")) run(null, true);
     });
   }
-  return {mount, match, clean, readable, byMeaning, prepare, close};
+  return {mount, match, clean, readable, byMeaning, prepare, close, tips, TIPS};
 })();
 if(typeof module !== "undefined") module.exports = {BCLens};

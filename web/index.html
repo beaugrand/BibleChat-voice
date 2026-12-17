@@ -82,6 +82,8 @@ body.playing{padding-bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom
 .talk-priv{color:var(--muted);font-size:13px;max-width:34em;margin:6px auto}
 .talk-set{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14.5px;margin-top:4px;min-height:44px}
 .talk-set input{width:20px;height:20px}
+.voice-off{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.voice-off a{font-weight:700}
 .talk.compact{margin:10px auto}
 .talk.compact .talkbtn{flex-direction:row;width:auto;aspect-ratio:auto;border-radius:999px;padding:10px 20px;font-size:16px}
 .talk.compact .talkbtn .talk-ic{font-size:20px}
@@ -182,6 +184,9 @@ body.talking #player{display:none}
 .lens-box i[data-h=tl]{left:2px;top:2px}.lens-box i[data-h=tr]{right:2px;top:2px}.lens-box i[data-h=bl]{left:2px;bottom:2px}.lens-box i[data-h=br]{right:2px;bottom:2px}
 .lens-box i[data-h=l]{left:2px;top:50%;margin-top:-15px}.lens-box i[data-h=r]{right:2px;top:50%;margin-top:-15px}
 #lensBody .btn{margin:6px 6px 0 0}
+.lens-tips{margin:6px 0 10px;padding-left:22px;line-height:1.7;font-size:16.5px}
+.lens-nomore{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:15px}
+.lens-nomore input{width:20px;height:20px}
 .pager{display:flex;justify-content:space-between;gap:10px;padding:8px 0 26px}
 /* study sheet */
 #studyBody h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 2px 6px;font-weight:650;font-family:system-ui,sans-serif}
@@ -428,6 +433,8 @@ body.has-church #top .brand{display:none}
       <button type="button" id="fundOpen"><b>🤝 Be a part of BibleChat</b><span>Fundraiser: tap here for more information. You can find it any time in the ♥ Love tab.</span></button>
       <button type="button" class="iconbtn" id="fundClose" aria-label="Close">✕</button>
     </div>
+    <!-- 🎙 shown only while voice mode is off: a plain way back, right at the top of Home (web/voice.js) -->
+    <p class="voice-off" id="voiceOff" hidden>🎙 Voice mode is off. <a href="#" id="voiceOn">Turn it on</a> to get the big Tap and talk button here.</p>
     <button class="btn primary" id="homeInstall" hidden><span class="hi-ic" aria-hidden="true">📲</span><span><span>Add BibleChat to your home screen</span><small>Opens like an app, full screen, also offline</small></span></button>
     <!-- 🎙 Tap and talk: voice as the front door (web/voice.js). "Start in voice mode" puts it here, at the top;
          turned off, voice.js moves it below 📜 Study Paths, small -->
@@ -438,6 +445,7 @@ body.has-church #top .brand{display:none}
       <button class="talkbtn lensbig" id="lensBig" type="button"><span class="talk-ic" aria-hidden="true">📷</span><span class="talk-lb">Take a picture of Scripture and let me read it to you</span></button>
       <p class="talk-priv" id="talkPriv">When you talk, your browser sends your spoken words to Google, Apple or Microsoft to turn them into text. BibleChat keeps no recording.</p>
       <label class="talk-set"><input type="checkbox" id="talkStart" checked> Start in voice mode</label>
+      <p class="talk-priv" id="talkSetNote">Voice mode puts the big Tap and talk button at the top of Home. Turn it off and the button becomes small and moves lower down on Home.</p>
     </div>
     <!-- ☀ Verse of the day: the first thing on Home, above the cover -->
     <div id="votd" hidden></div>
@@ -454,7 +462,7 @@ body.has-church #top .brand{display:none}
     <!-- 📷 Bible Lens (web/lens.js): photograph a printed Bible page; the words are read on this phone, the verse opens and is read aloud -->
     <div class="lensRow" id="lensRow">
       <button class="btn lensBtn" id="lensBtn">📷 Bible Lens</button>
-      <small>Photograph a printed Bible page: BibleChat finds the verse and reads it aloud. The photo stays on this phone. <a href="#" id="lensPick">Pick a photo instead</a></small>
+      <small>Photograph a printed Bible page: BibleChat finds the verse and reads it aloud. The photo stays on this phone. <a href="#" id="lensPick">Pick a photo instead</a> · <a href="#" id="lensTips">💡 Tips</a></small>
       <input type="file" accept="image/*" capture="environment" id="lensCam" hidden>
       <input type="file" accept="image/*" id="lensLib" hidden>
     </div>
@@ -1401,7 +1409,7 @@ BCVoice.mount({
   toast: msg => toast(msg),
   store
 }, {box: $("#talkBox"), btn: $("#talkBtn"), type: $("#talkType"), setting: $("#talkStart"), privacy: $("#talkPriv"),
-    top: $("#homeInstall"), low: $("#homePathsRow"), bar: $("#talkBar"), state: $("#talkState"), heard: $("#talkHeard"), stopBtn: $("#talkStop")});
+    top: $("#homeInstall"), low: $("#homePathsRow"), offLine: $("#voiceOff"), onLink: $("#voiceOn"), bar: $("#talkBar"), state: $("#talkState"), heard: $("#talkHeard"), stopBtn: $("#talkStop")});
 
 /* ---------- 📷 Bible Lens (web/lens.js) ----------
    The photo is read on this phone (ocr/, Tesseract.js); the verse is matched in the English Bibles on this phone.
@@ -1421,10 +1429,15 @@ async function lensSources(all){
 async function lensOpen(c){
   sayStop();
   if(c.bible !== place.bible){ try{ await useBible(c.bible, true); }catch(e){ return toast(tr("That Bible didn't load. Try again.")); } }
+  try{ BCVoice.stop(true); }catch(e){}   // 🚗 listening is fully closed before anything is read aloud
   rRet = null; go(c.book, c.ch, c.v1);
   const vs = bible.byName[c.book].map.get(c.ch), i1 = vs.findIndex(x => x[0] === c.v1), i2 = vs.findIndex(x => x[0] === c.v2);
   for(let v = c.v1; v <= c.v2; v++){ const n = document.getElementById("v" + v); if(n) n.classList.add("lens"); }
-  if("speechSynthesis" in window && i1 >= 0) sayStart(i1, i2 >= i1 ? i2 : i1);
+  if("speechSynthesis" in window && i1 >= 0){
+    try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}   // 🚗 sound goes to the car stereo, not the phone's small speaker
+    await new Promise(ok => setTimeout(ok, 400));   // a moment for the phone to let go of the microphone and camera
+    sayStart(i1, i2 >= i1 ? i2 : i1);
+  }
 }
 BCLens.mount({
   base: "ocr/",
@@ -1434,9 +1447,10 @@ BCLens.mount({
   bibleAbbr: id => bAbbr(id),
   verseText: async c => { const b = await loadBible(c.bible), vs = b.byName[c.book].map.get(c.ch).filter(x => x[0] >= c.v1 && x[0] <= c.v2);
     const t = vs.map(x => x[1]).join(" "); return t.length > 320 ? t.slice(0, 300).replace(/\s+\S*$/, "") + " …" : t; },
-  stopOthers: () => { sayStop(); BCVoice.stop(true); }   // the camera opens: reading aloud and listening both stop first
+  stopOthers: () => { sayStop(); BCVoice.stop(true); },   // the camera opens: reading aloud and listening both stop first
+  store
 }, {row: $("#lensRow"), btn: $("#lensBtn"), big: $("#lensBig"), alt: $("#lensPick"), camera: $("#lensCam"), library: $("#lensLib"),
-    sheet: $("#lensSheet"), body: $("#lensBody"), close: $("#lensClose")});
+    sheet: $("#lensSheet"), body: $("#lensBody"), close: $("#lensClose"), tips: $("#lensTips")});
 
 /* ---------- Bibles list ---------- */
 const busy = {};

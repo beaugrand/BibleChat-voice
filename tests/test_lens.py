@@ -56,7 +56,7 @@ class LensPageTest(unittest.TestCase):
         self.assertIn('id="lensBtn"', home)
         self.assertIn('big: $("#lensBig")', s)                  # handed to lens.js, which opens the camera on tap
         js = read("web", "lens.js")
-        self.assertIn("if(el.big) el.big.onclick = () => pick(true);", js)
+        self.assertIn("if(el.big) el.big.onclick = () => start(true);", js)
         self.assertIn("if(el.big) el.big.hidden = true;", js)   # a phone that cannot read pages shows neither button
         self.assertIn("sayStop(); BCVoice.stop(true);", s)     # the camera opening also stops listening
 
