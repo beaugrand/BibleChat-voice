@@ -159,7 +159,7 @@ class SharePagesTest(unittest.TestCase):
         prayers = json.loads(read("web", "prayers.json"))["prayers"]
         series = {p["series"]["id"] for p in index if isinstance(p.get("series"), dict)}
         groups = {p["group"] for p in index if p.get("group")}                   # a Bible study group's folder has a page too
-        english = [f for f in self.files if not re.search(r"/(es|de)/index\.html$", f)]
+        english = [f for f in self.files if not re.search(r"/(es|de)/index\.html$", f) and os.sep + "read" + os.sep not in f]
         self.assertEqual(len(english), 2 + len(index) + len(series) + len(groups) + len(prayers))
         for p in index:
             h = self.page("p", p["id"])
@@ -205,6 +205,42 @@ class SharePagesTest(unittest.TestCase):
             self.assertIn('\n"%s": [' % phrase, i18n)
         self.assertIn('L + "/"', read("web", "paths.js"))
         self.assertIn('get("lang")', read("web", "index.html"))
+
+    def test_every_chapter_of_the_66_books_has_a_page_with_its_own_title(self):
+        """A verse link must not show the general Study Paths picture: Messages and Facebook never read what follows the "#"."""
+        self.assertEqual(sum(build_share.CHAPTERS), 1189)
+        pages = [f for f in self.files if os.sep + "read" + os.sep in f]
+        self.assertEqual(len(pages), 1189)
+        h = self.page("read", "matthew", "1")
+        self.assertEqual(self.meta(h, "og:title"), "Matthew 1")
+        self.assertEqual(self.meta(h, "og:image"), build_share.SITE + "paths/img/og-read.jpg?v=2")
+        self.assertEqual(self.meta(h, "og:url"), build_share.SITE + "read/matthew/1/")
+        self.assertEqual((self.meta(h, "og:image:width"), self.meta(h, "og:image:height")), ("1200", "630"))
+        self.assertEqual(self.meta(self.page("read", "1-john", "5"), "og:title"), "1 John 5")
+        self.assertEqual(self.meta(self.page("read", "psalms", "150"), "og:title"), "Psalms 150")
+        self.assertEqual(self.meta(self.page("read", "revelation", "22"), "og:title"), "Revelation 22")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_a_chapter_page_opens_the_bible_and_verse_in_the_link(self):
+        h = self.page("read", "1-john", "2")
+        js = re.search(r"<script>(.*)</script>", h, re.S).group(1)
+        for query, want in (("?b=eng-kjv&v=5", "../../../#/eng-kjv/1%20John/2/5/s"), ("?b=eng-kjv", "../../../#/eng-kjv/1%20John/2"),
+                            ("", "../../../"), ("?b=eng-kjv&v=x", "../../../#/eng-kjv/1%20John/2")):
+            r = subprocess.run(["node", "-e", f"var location={{search:{json.dumps(query)},replace:function(u){{console.log(u)}}}};" + js],
+                               capture_output=True, text=True, encoding="utf-8", timeout=60)
+            self.assertEqual(r.stdout.strip(), want, query)
+
+    def test_the_verse_share_button_uses_the_chapter_page(self):
+        """verseLinkAt (web/index.html) must make read/<book>/<chapter>/?b=…&v=… for the 66 books, with the same slug rule."""
+        src = read("web", "index.html")
+        self.assertIn('"read/" + shareBookSlug(book) + "/" + ch + "/?b="', src)
+        books = json.loads(re.search(r"const SHARE_BOOKS = new Set\((\[.*?\])\);", src).group(1))
+        sys.path.insert(0, ROOT)
+        from bibleask.loaders import PROTESTANT_BOOKS
+        self.assertEqual(books, list(PROTESTANT_BOOKS))
+        self.assertEqual(len(PROTESTANT_BOOKS), len(build_share.CHAPTERS))
+        self.assertEqual(build_share.book_slug("Song of Solomon"), "song-of-solomon")
+        self.assertIn(re.sub(r"[^a-z0-9]+", "-", "1 corinthians"), os.listdir(os.path.join(self.out, "read")))
 
     def test_the_phone_build_writes_them(self):
         self.assertIn("write_share_pages(out, web)", read("web", "build_study.py"))

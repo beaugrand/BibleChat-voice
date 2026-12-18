@@ -6,6 +6,7 @@
     group/<group-name>/index.html opens #/paths/group/<name>   (a Bible study group's folder, the next study first)
     pray/<prayer-id>/index.html  opens  #/prayers/<id>         (one prayer)
     pray/index.html              opens  #/prayers              (all the prayers)
+    read/<book>/<chapter>/index.html  opens  the chapter       (Bible chapter or verse: ?b=<bible id>&v=<verse>)
 
 Why: a link with "#/path/…" in it shows the same general picture everywhere it is posted, and some apps add their own
 tracking to the end of a link (Facebook Messenger adds "?fbclid=…" after the "#"). A short page has the path's or prayer's
@@ -29,6 +30,11 @@ WEB = os.path.join(ROOT, "web")
 SITE = "https://beaugrand.github.io/BibleChat-voice/"
 OG_PATHS = "paths/img/og-studypaths.jpg"
 OG_PRAYERS = "paths/img/og-prayers.jpg"
+OG_READ = "paths/img/og-read.jpg"
+
+# chapters in each of the 66 books, in the order of bibleask.loaders.PROTESTANT_BOOKS (1,189 chapters in all)
+CHAPTERS = [50, 40, 27, 36, 34, 24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10, 42, 150, 31, 12, 8, 66, 52, 5, 48, 12, 14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4,
+            28, 16, 24, 21, 28, 16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1, 13, 5, 5, 3, 5, 1, 1, 1, 22]
 
 PAGE = """<!doctype html>
 <html lang="{lang}">
@@ -108,7 +114,7 @@ def jpeg_size(path: str) -> tuple[int, int]:
 
 
 def page(out: str, rel: str, title: str, desc: str, image: str, app: str, kind: str, button: str, lang: str = "en",
-         small: str | None = None) -> str:
+         small: str | None = None, app_js: str | None = None) -> str:
     """Write OUT/<rel>index.html. `app` is the address of BibleChat at the path or prayer, relative to the page."""
     e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
     url = SITE + rel
@@ -116,7 +122,7 @@ def page(out: str, rel: str, title: str, desc: str, image: str, app: str, kind: 
     # picture is; "?v=" makes them fetch it afresh instead of using a copy they kept from before the size was given
     width, height = jpeg_size(os.path.join(WEB, *image.split("/")))
     body = PAGE.format(title=e(title), desc=e(short(desc)), url=e(url), image=e(SITE + image + "?v=2"), width=width, height=height, app=e(app),
-                       app_js=json.dumps(app), kind=e(kind), button=e(button), lang=e(lang),
+                       app_js=app_js or json.dumps(app), kind=e(kind), button=e(button), lang=e(lang),
                        small=e(small or f"{kind} in BibleChat. Free, no sign-up, nothing to install."))
     path = os.path.join(out, *rel.strip("/").split("/"), "index.html") if rel else os.path.join(out, "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -164,6 +170,32 @@ def write_share_pages(out: str, web: str = WEB) -> list[str]:
         written.append(page(out, f"pray/{p['id']}/", p["title"] if "prayer" in p["title"].lower() else f"{p['title']}: a prayer", desc, img,
                             f"../../#/prayers/{p['id']}", "A prayer", "🙏 Pray it in BibleChat"))
     written += language_pages(out, web, paths, prayers, images)
+    written += chapter_pages(out)
+    return written
+
+
+def book_slug(book: str) -> str:
+    """'1 John' -> '1-john', 'Song of Solomon' -> 'song-of-solomon' (the same rule as shareBookSlug in web/index.html)."""
+    return re.sub(r"[^a-z0-9]+", "-", book.lower()).strip("-")
+
+
+def chapter_pages(out: str) -> list[str]:
+    """📖 One short page for every chapter of the 66 books: read/<book>/<chapter>/. A verse or chapter link made with
+    "#/<bible>/<book>/<chapter>" shows the general BibleChat picture in Messages, WhatsApp and Facebook, because those apps
+    never read what comes after the "#". This page carries the chapter's own title ("Matthew 1") and a Bible picture, then
+    opens BibleChat at the Bible and verse named in the link's ?b= and ?v= (the page itself is the same for every Bible)."""
+    sys.path.insert(0, ROOT)
+    from bibleask.loaders import PROTESTANT_BOOKS
+    assert len(PROTESTANT_BOOKS) == len(CHAPTERS)
+    written = []
+    for book, n in zip(PROTESTANT_BOOKS, CHAPTERS):
+        for ch in range(1, n + 1):
+            js = ("(function(){var q=new URLSearchParams(location.search),b=q.get('b'),v=q.get('v'),h='';"
+                  f"if(b)h='#/'+encodeURIComponent(b)+'/'+encodeURIComponent({json.dumps(book)})+'/{ch}'+(/^\\d+$/.test(v||'')?'/'+v+'/s':'');"
+                  "return '../../../'+h})()")
+            written.append(page(out, f"read/{book_slug(book)}/{ch}/", f"{book} {ch}",
+                                f"Read {book} {ch} in BibleChat, a free Bible app: the verses, the Hebrew and Greek words, cross-references. No sign-up.",
+                                OG_READ, "../../../", "A Bible chapter", "📖 Read it in BibleChat", app_js=js))
     return written
 
 

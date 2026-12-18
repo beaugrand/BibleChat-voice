@@ -1544,7 +1544,16 @@ $("#blist").addEventListener("click", async e => {
 let shareV = null;
 function openApp(url){ location.href = url; }   // hands the message to the phone's Messages or Mail app
 function verseLink(v){ return verseLinkAt(place.book, place.ch, v); }
-function verseLinkAt(book, ch, v){ return location.origin + location.pathname + "#/" + encodeURIComponent(place.bible) + "/" + encodeURIComponent(book) + "/" + ch + "/" + v + "/s"; }
+/* A link that ends in "#/…" shows the general BibleChat picture in Messages, WhatsApp and Facebook (they never read what follows the "#").
+   So a verse in one of the 66 books is shared through its chapter's short page, read/<book>/<chapter>/ (web/build_share.py), which has
+   the chapter's own title and opens the same Bible and verse. Other books (Apocrypha, Ethiopian canon...) keep the plain "#/" link. */
+const SHARE_BOOKS = new Set(["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"]);
+const shareBookSlug = b => b.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function verseLinkAt(book, ch, v){
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  if(SHARE_BOOKS.has(book)) return base + "read/" + shareBookSlug(book) + "/" + ch + "/?b=" + encodeURIComponent(place.bible) + "&v=" + v;
+  return location.origin + location.pathname + "#/" + encodeURIComponent(place.bible) + "/" + encodeURIComponent(book) + "/" + ch + "/" + v + "/s";
+}
 function bibleAbbr(){ const m = catalog.find(c => c.id === place.bible); return m ? (m.abbr || m.name) : bible.name; }
 function verseText(v){ const x = (bible.byName[place.book].map.get(place.ch) || []).find(e => e[0] === v); return x ? x[1] : ""; }
 function shareMessage(v){ return "\u201C" + verseText(v) + "\u201D \u2014 " + bName(place.book) + " " + place.ch + ":" + v + " (" + bibleAbbr() + ")\n\nRead it in BibleChat: " + verseLink(v); }
