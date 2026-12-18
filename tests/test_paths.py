@@ -53,6 +53,13 @@ def load(path):
         return json.load(f)
 
 
+# the Friday night Bible study: one study for each of the 12 chapters of Daniel
+DANIEL_FRIDAY = ["daniel-1-purposed-in-his-heart", "daniel-2-statue-and-stone", "daniel-3-fiery-furnace", "daniel-4-the-tree-and-the-king",
+                 "daniel-5-writing-on-the-wall", "daniel-6-the-den-and-the-window", "daniel-7-four-beasts-and-the-son-of-man",
+                 "daniel-8-the-ram-the-goat-and-the-horn", "daniel-9-the-prayer-and-the-seventy-weeks", "daniel-10-the-man-in-linen",
+                 "daniel-11-kings-of-the-north-and-south", "daniel-12-the-end-and-the-rising"]
+
+
 class PathRulesTest(unittest.TestCase):
     def test_every_path_passes_every_rule(self):
         self.assertGreaterEqual(len(SOURCES), 6)
@@ -244,6 +251,22 @@ class PathPagesTest(unittest.TestCase):
         p = copy.deepcopy(good); p["remember"][1]["text"] = '"God is darkness"'       # a made-up quotation is refused
         with self.assertRaises(bp.PathError): bp.check_path(p, B, "light-before-sun")
 
+    def test_daniel_has_a_friday_study_for_every_chapter(self):
+        idx = {x["id"]: x for x in load(os.path.join(bp.OUT_DIR, "index.json"))}
+        dates = []
+        for n, pid in enumerate(DANIEL_FRIDAY, 1):
+            self.assertIn(pid, idx, f"Daniel {n}")
+            self.assertTrue(idx[pid]["title"].startswith(f"Daniel {n}:"), pid)
+            self.assertEqual(idx[pid]["group"], "Friday night Bible study")
+            self.assertEqual(idx[pid]["category"], "Bible Study Groups")
+            self.assertTrue(os.path.exists(os.path.join(bp.IMG_DIR, pid + ".jpg")), pid)
+            dates.append(idx[pid]["study_date"])
+        for n in range(6, 13):   # the new studies run one Friday after another, in chapter order
+            import datetime
+            d = datetime.date.fromisoformat(dates[n - 1])
+            self.assertEqual(d.weekday(), 4, f"Daniel {n} is not on a Friday")
+        self.assertEqual(dates[6:], sorted(dates[6:]))
+
     def test_bible_study_group_is_one_folder(self):
         # a Bible study group's studies (official and the ones readers make) are one folder, the next study first
         js = read("web", "paths.js")
@@ -251,7 +274,7 @@ class PathPagesTest(unittest.TestCase):
                      'data-f="group"', 'data-f="study_date"', "g: p.group || undefined", "· \" + esc(T(\"next\"))"):
             self.assertIn(part, js)
         friday = [x for x in load(os.path.join(bp.OUT_DIR, "index.json")) if x.get("group") == "Friday night Bible study"]
-        self.assertEqual(sorted(x["id"] for x in friday), ["daniel-2-statue-and-stone", "daniel-3-fiery-furnace", "daniel-4-the-tree-and-the-king", "daniel-5-writing-on-the-wall"])
+        self.assertEqual(sorted(x["id"] for x in friday), sorted(DANIEL_FRIDAY))                 # all twelve chapters of Daniel
         self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x["study_date"]) and x["read_along"]["label"] == "TS2009" for x in friday))
         import tempfile
         sys.path.insert(0, os.path.join(ROOT, "web")); import build_share

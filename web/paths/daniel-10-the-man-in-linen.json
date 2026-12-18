@@ -1,0 +1,939 @@
+{
+ "id": "daniel-10-the-man-in-linen",
+ "title": "Daniel 10: the man in linen and the unseen war",
+ "category": "Bible Study Groups",
+ "group": "Friday night Bible study",
+ "study_date": "2027-01-22",
+ "anim": {
+  "kind": "light"
+ },
+ "read_along": {
+  "label": "TS2009",
+  "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+ },
+ "opening_question": "After three weeks of mourning, Daniel saw a glorious man by the river and heard that his prayer was heard from the first day, but delayed by a prince of Persia until Michael came. Who was the man, what happened behind the scenes, and what does it mean for our unanswered prayers?",
+ "required_refs": [
+  "Daniel 10:1-4",
+  "Matthew 4:2",
+  "Daniel 10:5-9",
+  "Acts 9:7",
+  "Daniel 10:5-6",
+  "Revelation 1:12-18",
+  "Ezekiel 9:2",
+  "Daniel 8:16",
+  "Daniel 8:18",
+  "Daniel 9:21",
+  "Daniel 10:10-12",
+  "Daniel 10:15-19",
+  "Luke 1:13",
+  "Isaiah 41:10",
+  "Daniel 10:13",
+  "Daniel 10:20-21",
+  "Jude 1:9",
+  "Revelation 12:7",
+  "Daniel 10:20",
+  "Ephesians 6:12",
+  "2 Kings 6:16-17",
+  "Hebrews 1:14",
+  "Daniel 10:14",
+  "Daniel 10:21",
+  "Daniel 12:1",
+  "Psalms 119:105",
+  "Daniel 10:2-3",
+  "Daniel 10:12",
+  "James 5:16",
+  "Isaiah 40:31"
+ ],
+ "words": [
+  "H906",
+  "H210"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "When did Daniel receive this revelation? What was he doing for three weeks, and what did he give up?",
+   "refs": [
+    "Daniel 10:1-4",
+    "Matthew 4:2"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"In the third year of Cyrus king of Persia a thing was revealed unto Daniel\": about two years after Cyrus let the exiles go home.",
+     "refs": [
+      "Daniel 10:1"
+     ]
+    },
+    {
+     "text": "\"the thing was true, but the time appointed was long: and he understood the thing\". Daniel understood the message and knew it was for a long time.",
+     "refs": [
+      "Daniel 10:1"
+     ]
+    },
+    {
+     "text": "\"I Daniel was mourning three full weeks\". He ate \"no pleasant bread, neither came flesh nor wine in my mouth\".",
+     "refs": [
+      "Daniel 10:2",
+      "Daniel 10:3"
+     ]
+    },
+    {
+     "text": "It was \"the four and twentieth day of the first month\", \"by the side of the great river, which is Hiddekel\".",
+     "refs": [
+      "Daniel 10:4"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Whom did Daniel see by the river? How is he described, and what happened to the men who were with Daniel?",
+   "refs": [
+    "Daniel 10:5-9",
+    "Acts 9:7"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"a certain man clothed in linen, whose loins were girded with fine gold of Uphaz\".",
+     "refs": [
+      "Daniel 10:5"
+     ],
+     "strongs": [
+      "H906"
+     ]
+    },
+    {
+     "text": "\"His body also was like the beryl, and his face as the appearance of lightning, and his eyes as lamps of fire\".",
+     "refs": [
+      "Daniel 10:6"
+     ]
+    },
+    {
+     "text": "\"his arms and his feet like in colour to polished brass, and the voice of his words like the voice of a multitude\".",
+     "refs": [
+      "Daniel 10:6"
+     ]
+    },
+    {
+     "text": "\"I Daniel alone saw the vision\": the men with him saw nothing, but \"a great quaking fell upon them\". On the road to Damascus, Paul's companions heard a voice but saw no one.",
+     "refs": [
+      "Daniel 10:7",
+      "Acts 9:7"
+     ]
+    },
+    {
+     "text": "Daniel was left with \"no strength in me\" and \"in a deep sleep on my face\".",
+     "refs": [
+      "Daniel 10:8",
+      "Daniel 10:9"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who is the man in linen? What do the readers say, and what does the Bible say about the same pictures?",
+   "refs": [
+    "Daniel 10:5-6",
+    "Revelation 1:12-18",
+    "Ezekiel 9:2",
+    "Daniel 8:16",
+    "Daniel 8:18",
+    "Daniel 9:21"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Reading 1: he is Yeshua before his birth. Readers who hold this compare the \"face as the appearance of lightning\", \"eyes as lamps of fire\" and feet of \"polished brass\" with John's vision of \"one like unto the Son of man\": \"his eyes were as a flame of fire\" and \"his feet like unto fine brass\".",
+     "refs": [
+      "Daniel 10:6",
+      "Revelation 1:13",
+      "Revelation 1:14",
+      "Revelation 1:15"
+     ]
+    },
+    {
+     "text": "Reading 2: he is an angel, such as Gabriel. Readers who hold this note that Gabriel earlier \"touched me, and set me upright\", and that Gabriel \"touched me\" while he was praying.",
+     "refs": [
+      "Daniel 8:16",
+      "Daniel 8:18",
+      "Daniel 9:21"
+     ]
+    },
+    {
+     "text": "Reading 3: the figure in verses 5-6 is a glorious being and the one who touches and speaks later is another \"one like the appearance of a man\": the text says \"there came again and touched me one like the appearance of a man\".",
+     "refs": [
+      "Daniel 10:5",
+      "Daniel 10:18"
+     ]
+    },
+    {
+     "text": "Ezekiel saw one man \"clothed with linen\" and Daniel a man \"clothed in linen\".",
+     "refs": [
+      "Ezekiel 9:2",
+      "Daniel 10:5"
+     ]
+    },
+    {
+     "text": "In John's vision the figure \"laid his right hand upon me, saying unto me, Fear not\", as the figure does with Daniel.",
+     "refs": [
+      "Revelation 1:17",
+      "Daniel 10:10",
+      "Daniel 10:12"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did the heavenly man say to Daniel? How was Daniel strengthened, and what did he say about him?",
+   "refs": [
+    "Daniel 10:10-12",
+    "Daniel 10:15-19",
+    "Luke 1:13",
+    "Isaiah 41:10"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "A hand touched him and \"set me upon my knees and upon the palms of my hands\". Then \"O Daniel, a man greatly beloved\".",
+     "refs": [
+      "Daniel 10:10",
+      "Daniel 10:11"
+     ]
+    },
+    {
+     "text": "\"Fear not, Daniel: for from the first day that thou didst set thine heart to understand, and to chasten thyself before thy God, thy words were heard\". The answer was sent on the first day.",
+     "refs": [
+      "Daniel 10:12"
+     ]
+    },
+    {
+     "text": "The angel said to Zacharias \"Fear not, Zacharias: for thy prayer is heard\".",
+     "refs": [
+      "Luke 1:13"
+     ]
+    },
+    {
+     "text": "\"O man greatly beloved, fear not: peace be unto thee, be strong, yea, be strong\".",
+     "refs": [
+      "Daniel 10:19"
+     ]
+    },
+    {
+     "text": "\"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee\".",
+     "refs": [
+      "Isaiah 41:10"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Why was the answer delayed? Who withstood the messenger, who came to help, and for how long?",
+   "refs": [
+    "Daniel 10:13",
+    "Daniel 10:20-21",
+    "Jude 1:9",
+    "Revelation 12:7"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"the prince of the kingdom of Persia withstood me one and twenty days: but, lo, Michael, one of the chief princes, came to help me\". Daniel's prayer was heard at once; the answer took three weeks.",
+     "refs": [
+      "Daniel 10:13"
+     ]
+    },
+    {
+     "text": "\"now will I return to fight with the prince of Persia: and when I am gone forth, lo, the prince of Grecia shall come\".",
+     "refs": [
+      "Daniel 10:20"
+     ]
+    },
+    {
+     "text": "\"there is none that holdeth with me in these things, but Michael your prince\".",
+     "refs": [
+      "Daniel 10:21"
+     ]
+    },
+    {
+     "text": "Michael is named elsewhere: \"Michael the archangel, when contending with the devil\" and \"Michael and his angels fought against the dragon\".",
+     "refs": [
+      "Jude 1:9",
+      "Revelation 12:7"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who is the prince of Persia? What do the readers say, and what does Paul say about our struggle?",
+   "refs": [
+    "Daniel 10:13",
+    "Daniel 10:20",
+    "Ephesians 6:12",
+    "2 Kings 6:16-17",
+    "Hebrews 1:14"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Reading 1: a spiritual power over Persia, one of the \"principalities, against powers, against the rulers of the darkness of this world\" Paul names. The text has the prince \"withstood me\" and a messenger fighting him.",
+     "refs": [
+      "Daniel 10:13",
+      "Ephesians 6:12"
+     ]
+    },
+    {
+     "text": "Reading 2: the human ruler of Persia, since the same verse says \"I remained there with the kings of Persia\". Readers who hold this see an angel influencing a human king's mind.",
+     "refs": [
+      "Daniel 10:13"
+     ]
+    },
+    {
+     "text": "Either way, the story shows more than we see. When Elisha's servant was afraid, \"the LORD opened the eyes of the young man; and he saw: and, behold, the mountain was full of horses and chariots of fire round about Elisha\".",
+     "refs": [
+      "2 Kings 6:17"
+     ]
+    },
+    {
+     "text": "Angels are \"ministering spirits, sent forth to minister for them who shall be heirs of salvation\".",
+     "refs": [
+      "Hebrews 1:14"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did the messenger say he would show Daniel? What is the scripture of truth, and what is it about?",
+   "refs": [
+    "Daniel 10:14",
+    "Daniel 10:21",
+    "Daniel 12:1",
+    "Psalms 119:105"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I am come to make thee understand what shall befall thy people in the latter days: for yet the vision is for many days\".",
+     "refs": [
+      "Daniel 10:14"
+     ]
+    },
+    {
+     "text": "\"I will shew thee that which is noted in the scripture of truth\": what comes in Daniel 11 was already written.",
+     "refs": [
+      "Daniel 10:21"
+     ]
+    },
+    {
+     "text": "Michael appears again at the end: \"at that time shall Michael stand up, the great prince which standeth for the children of thy people\".",
+     "refs": [
+      "Daniel 12:1"
+     ]
+    },
+    {
+     "text": "\"Thy word is a lamp unto my feet, and a light unto my path\".",
+     "refs": [
+      "Psalms 119:105"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Living it out: what did Daniel do before the answer came? What does James say about prayer, and what does Isaiah say about waiting?",
+   "apply": "What am I praying for that has not been answered yet, and what might be happening that I cannot see?",
+   "refs": [
+    "Daniel 10:2-3",
+    "Daniel 10:12",
+    "James 5:16",
+    "Isaiah 40:31"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Daniel kept praying for three weeks without seeing the answer. The words were heard \"from the first day\".",
+     "refs": [
+      "Daniel 10:2",
+      "Daniel 10:12"
+     ]
+    },
+    {
+     "text": "\"The effectual fervent prayer of a righteous man availeth much.\"",
+     "refs": [
+      "James 5:16"
+     ]
+    },
+    {
+     "text": "\"they that wait upon the LORD shall renew their strength\".",
+     "refs": [
+      "Isaiah 40:31"
+     ]
+    },
+    {
+     "text": "\"be strong, yea, be strong\": the angel did not scold his fear, he strengthened him.",
+     "refs": [
+      "Daniel 10:19"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"I Daniel alone saw the vision\"",
+   "refs": [
+    "Daniel 10:7"
+   ]
+  },
+  {
+   "text": "\"O Daniel, a man greatly beloved\"",
+   "refs": [
+    "Daniel 10:11"
+   ]
+  },
+  {
+   "text": "\"Fear not, Daniel: for from the first day that thou didst set thine heart to understand, and to chasten thyself before thy God, thy words were heard\"",
+   "refs": [
+    "Daniel 10:12"
+   ]
+  },
+  {
+   "text": "\"the prince of the kingdom of Persia withstood me one and twenty days\"",
+   "refs": [
+    "Daniel 10:13"
+   ]
+  },
+  {
+   "text": "\"O man greatly beloved, fear not: peace be unto thee, be strong, yea, be strong\"",
+   "refs": [
+    "Daniel 10:19"
+   ]
+  },
+  {
+   "text": "\"I will shew thee that which is noted in the scripture of truth\"",
+   "refs": [
+    "Daniel 10:21"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verse says \"I Daniel was mourning three full weeks\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:2"
+   ],
+   "signals": {
+    "xref": 5,
+    "votes": 34,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.174,
+    "quoted": null
+   },
+   "why": [
+    "5 cross-references point here"
+   ],
+   "score": 0.3104
+  },
+  {
+   "q": "Which verse says \"I ate no pleasant bread\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:3"
+   ],
+   "signals": {
+    "xref": 8,
+    "votes": 45,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.541,
+    "quoted": null
+   },
+   "why": [
+    "8 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.4227
+  },
+  {
+   "q": "Which verse says \"by the side of the great river, which is Hiddekel\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:4"
+   ],
+   "signals": {
+    "xref": 2,
+    "votes": 22,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.431,
+    "quoted": null
+   },
+   "why": [
+    "2 cross-references point here"
+   ],
+   "score": 0.3431
+  },
+  {
+   "q": "Which verse says \"a certain man clothed in linen\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:5"
+   ],
+   "signals": {
+    "xref": 10,
+    "votes": 55,
+    "word": "H906",
+    "word_count": 2,
+    "differ": 0.461,
+    "quoted": null
+   },
+   "why": [
+    "10 cross-references point here",
+    "The Hebrew word bad (H906) is in 2 verses of this path"
+   ],
+   "score": 0.4758
+  },
+  {
+   "q": "Which verse says \"his face as the appearance of lightning, and his eyes as lamps of fire\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:6"
+   ],
+   "signals": {
+    "xref": 13,
+    "votes": 126,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.435,
+    "quoted": null
+   },
+   "why": [
+    "13 cross-references point here"
+   ],
+   "score": 0.4724
+  },
+  {
+   "q": "Which verse says \"I Daniel alone saw the vision\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:7"
+   ],
+   "signals": {
+    "xref": 6,
+    "votes": 44,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.414,
+    "quoted": null
+   },
+   "why": [
+    "6 cross-references point here"
+   ],
+   "score": 0.3893
+  },
+  {
+   "q": "Which verse says \"an hand touched me, which set me upon my knees\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:10"
+   ],
+   "signals": {
+    "xref": 8,
+    "votes": 57,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.409,
+    "quoted": null
+   },
+   "why": [
+    "8 cross-references point here"
+   ],
+   "score": 0.4071
+  },
+  {
+   "q": "Which verse says \"O Daniel, a man greatly beloved\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:11"
+   ],
+   "signals": {
+    "xref": 14,
+    "votes": 95,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.414,
+    "quoted": null
+   },
+   "why": [
+    "14 cross-references point here"
+   ],
+   "score": 0.4462
+  },
+  {
+   "q": "Which verse says \"thy words were heard, and I am come for thy words\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:12"
+   ],
+   "signals": {
+    "xref": 13,
+    "votes": 147,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.451,
+    "quoted": null
+   },
+   "why": [
+    "13 cross-references point here"
+   ],
+   "score": 0.4879
+  },
+  {
+   "q": "In Daniel 10:13, how many days did the prince of Persia withstand the messenger?",
+   "type": "multiple_choice",
+   "options": [
+    "One and twenty",
+    "Seven",
+    "Forty",
+    "Three"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Daniel 10:13"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "twenty"
+   },
+   "signals": {
+    "xref": 8,
+    "votes": 68,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.309,
+    "quoted": null
+   },
+   "why": [
+    "8 cross-references point here"
+   ],
+   "score": 0.3951
+  },
+  {
+   "q": "Which verse says \"Michael, one of the chief princes, came to help me\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:13"
+   ],
+   "signals": {
+    "xref": 8,
+    "votes": 68,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.309,
+    "quoted": null
+   },
+   "why": [
+    "8 cross-references point here"
+   ],
+   "score": 0.3951
+  },
+  {
+   "q": "Which verse says \"what shall befall thy people in the latter days\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:14"
+   ],
+   "signals": {
+    "xref": 15,
+    "votes": 103,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.43,
+    "quoted": null
+   },
+   "why": [
+    "15 cross-references point here"
+   ],
+   "score": 0.4562
+  },
+  {
+   "q": "Which verse says \"one like the similitude of the sons of men touched my lips\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:16"
+   ],
+   "signals": {
+    "xref": 15,
+    "votes": 94,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.52,
+    "quoted": null
+   },
+   "why": [
+    "15 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.4719
+  },
+  {
+   "q": "Which verse says \"be strong, yea, be strong\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:19"
+   ],
+   "signals": {
+    "xref": 21,
+    "votes": 191,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.538,
+    "quoted": null
+   },
+   "why": [
+    "21 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5292
+  },
+  {
+   "q": "Which verse says \"the prince of Grecia shall come\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:20"
+   ],
+   "signals": {
+    "xref": 3,
+    "votes": 15,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.511,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3359
+  },
+  {
+   "q": "Which verse says \"noted in the scripture of truth\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 10:21"
+   ],
+   "signals": {
+    "xref": 10,
+    "votes": 83,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.544,
+    "quoted": null
+   },
+   "why": [
+    "10 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.4686
+  },
+  {
+   "q": "Which verse says \"his eyes were as a flame of fire\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 1:14"
+   ],
+   "signals": {
+    "xref": 15,
+    "votes": 90,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.221,
+    "quoted": null
+   },
+   "why": [
+    "15 cross-references point here"
+   ],
+   "score": 0.3939
+  },
+  {
+   "q": "Which verse says \"thy prayer is heard\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Luke 1:13"
+   ],
+   "signals": {
+    "xref": 34,
+    "votes": 319,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.52,
+    "quoted": null
+   },
+   "why": [
+    "34 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5631
+  },
+  {
+   "q": "Which verse says \"the mountain was full of horses and chariots of fire round about Elisha\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "2 Kings 6:17"
+   ],
+   "signals": {
+    "xref": 17,
+    "votes": 136,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.379,
+    "quoted": null
+   },
+   "why": [
+    "17 cross-references point here"
+   ],
+   "score": 0.4641
+  },
+  {
+   "q": "Which verse says \"they that wait upon the LORD shall renew their strength\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Isaiah 40:31"
+   ],
+   "signals": {
+    "xref": 52,
+    "votes": 2327,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.32,
+    "quoted": null
+   },
+   "why": [
+    "52 cross-references point here"
+   ],
+   "score": 0.53
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "Strong's",
+  "OpenBible cross-references",
+  "Scofield (1917)",
+  "Matthew Henry",
+  "TS2009 (read-along link only)"
+ ],
+ "share": "Daniel 10: three weeks of mourning, a man in linen, the prince of Persia and Michael who came to help.",
+ "verse_count": 46,
+ "image": "img/daniel-10-the-man-in-linen.jpg",
+ "labels": {
+  "scofield": "Commentary (Scofield, 1917)",
+  "henry": "Commentary (Matthew Henry, Concise)"
+ },
+ "built_from": {
+  "file": "packaging/paths/daniel-10-the-man-in-linen.json",
+  "sha": "d6a2f6e53c1a9d22",
+  "checked_in": [
+   "KJV",
+   "ETH",
+   "BSB"
+  ]
+ }
+}

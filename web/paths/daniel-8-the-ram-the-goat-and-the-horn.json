@@ -1,0 +1,940 @@
+{
+ "id": "daniel-8-the-ram-the-goat-and-the-horn",
+ "title": "Daniel 8: the ram, the goat and the little horn",
+ "category": "Bible Study Groups",
+ "group": "Friday night Bible study",
+ "study_date": "2027-01-08",
+ "anim": {
+  "kind": "fire"
+ },
+ "read_along": {
+  "label": "TS2009",
+  "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+ },
+ "opening_question": "Daniel saw a two-horned ram, a goat from the west and a little horn that took away the daily sacrifice. Gabriel names the kingdoms. What did Daniel see, what is the 2300 days, and who is the king of fierce countenance?",
+ "required_refs": [
+  "Daniel 8:1-4",
+  "Daniel 8:5-8",
+  "Daniel 8:9-12",
+  "Daniel 8:13-14",
+  "Daniel 8:26",
+  "Daniel 8:15-19",
+  "Luke 1:19",
+  "Luke 1:26",
+  "Daniel 8:20-22",
+  "Daniel 11:2-4",
+  "Daniel 8:23-25",
+  "Isaiah 14:13-14",
+  "Daniel 2:34",
+  "Daniel 8:9",
+  "Daniel 8:23",
+  "Daniel 8:25",
+  "Daniel 7:8",
+  "Daniel 7:25",
+  "Daniel 8:26-27"
+ ],
+ "words": [
+  "H8548",
+  "H6153",
+  "H1242",
+  "H6944"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "Where was Daniel in this vision, and when? What did he see standing by the river?",
+   "refs": [
+    "Daniel 8:1-4"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"In the third year of the reign of king Belshazzar a vision appeared unto me\". The language changes here: Daniel 2 to 7 are written in Aramaic, Daniel 8 returns to Hebrew.",
+     "refs": [
+      "Daniel 8:1"
+     ]
+    },
+    {
+     "text": "Daniel was \"at Shushan in the palace, which is in the province of Elam\" and \"by the river of Ulai\": in a vision he stood in Persian lands.",
+     "refs": [
+      "Daniel 8:2"
+     ]
+    },
+    {
+     "text": "A ram \"which had two horns: and the two horns were high; but one was higher than the other, and the higher came up last\".",
+     "refs": [
+      "Daniel 8:3"
+     ]
+    },
+    {
+     "text": "It pushed \"westward, and northward, and southward\" and \"did according to his will, and became great\".",
+     "refs": [
+      "Daniel 8:4"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What came against the ram from the west? What did it do to the ram, and what happened to its great horn?",
+   "refs": [
+    "Daniel 8:5-8"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"an he goat came from the west on the face of the whole earth, and touched not the ground\": speed.",
+     "refs": [
+      "Daniel 8:5"
+     ]
+    },
+    {
+     "text": "It had \"a notable horn between his eyes\", ran at the ram \"in the fury of his power\" and \"brake his two horns\".",
+     "refs": [
+      "Daniel 8:5",
+      "Daniel 8:6",
+      "Daniel 8:7"
+     ]
+    },
+    {
+     "text": "\"when he was strong, the great horn was broken; and for it came up four notable ones toward the four winds of heaven\".",
+     "refs": [
+      "Daniel 8:8"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What grew out of one of the four horns? Where did it grow, and what did it do to the host of heaven, the prince of the host and the sanctuary?",
+   "refs": [
+    "Daniel 8:9-12"
+   ],
+   "look_closer": {
+    "strongs": [
+     "H8548"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant land\".",
+     "refs": [
+      "Daniel 8:9"
+     ]
+    },
+    {
+     "text": "It \"waxed great, even to the host of heaven\" and \"cast down some of the host and of the stars to the ground\".",
+     "refs": [
+      "Daniel 8:10"
+     ]
+    },
+    {
+     "text": "\"he magnified himself even to the prince of the host, and by him the daily sacrifice was taken away\".",
+     "refs": [
+      "Daniel 8:11"
+     ],
+     "strongs": [
+      "H8548"
+     ]
+    },
+    {
+     "text": "It \"cast down the truth to the ground; and it practised, and prospered\".",
+     "refs": [
+      "Daniel 8:12"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did the two saints ask, and what was the answer? How is the number 2300 written in Hebrew, and what do the readers say?",
+   "refs": [
+    "Daniel 8:13-14",
+    "Daniel 8:26"
+   ],
+   "look_closer": {
+    "strongs": [
+     "H6153",
+     "H1242"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "One saint asked \"How long shall be the vision concerning the daily sacrifice, and the transgression of desolation\".",
+     "refs": [
+      "Daniel 8:13"
+     ],
+     "strongs": [
+      "H6588",
+      "H8074"
+     ]
+    },
+    {
+     "text": "The answer: \"Unto two thousand and three hundred days; then shall the sanctuary be cleansed.\"",
+     "refs": [
+      "Daniel 8:14"
+     ],
+     "strongs": [
+      "H6944",
+      "H6663"
+     ]
+    },
+    {
+     "text": "The Hebrew reads evening-morning: the word for evening is dusk and the word for morning is dawn. Some readers count each evening and each morning as one day (2300 days); others count the two daily sacrifices separately (1150 days).",
+     "refs": [
+      "Daniel 8:14"
+     ],
+     "strongs": [
+      "H6153",
+      "H1242"
+     ]
+    },
+    {
+     "text": "A third reading takes each day as a year, and a fourth treats the number as a fixed time, since Daniel was told \"shut thou up the vision\". The text says the vision \"is true\" and \"shall be for many days\".",
+     "refs": [
+      "Daniel 8:26"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who explained the vision to Daniel? What did Daniel do when the angel came, and what was the time of the vision?",
+   "refs": [
+    "Daniel 8:15-19",
+    "Luke 1:19",
+    "Luke 1:26"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I heard a man's voice between the banks of Ulai, which called, and said, Gabriel, make this man to understand the vision.\"",
+     "refs": [
+      "Daniel 8:16"
+     ]
+    },
+    {
+     "text": "Daniel \"was afraid, and fell upon my face\", and the angel said \"Understand, O son of man: for at the time of the end shall be the vision\".",
+     "refs": [
+      "Daniel 8:17"
+     ]
+    },
+    {
+     "text": "\"he touched me, and set me upright\".",
+     "refs": [
+      "Daniel 8:18"
+     ]
+    },
+    {
+     "text": "This Gabriel is also the one who told Zacharias \"I am Gabriel, that stand in the presence of God\", and who was sent to Nazareth.",
+     "refs": [
+      "Luke 1:19",
+      "Luke 1:26"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Which kingdoms did Gabriel name? Which are the ram, the goat and the great horn? What happens to the horn and to the four?",
+   "refs": [
+    "Daniel 8:20-22",
+    "Daniel 11:2-4"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"The ram which thou sawest having two horns\" are \"the kings of Media and Persia\".",
+     "refs": [
+      "Daniel 8:20"
+     ]
+    },
+    {
+     "text": "\"the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king.\"",
+     "refs": [
+      "Daniel 8:21"
+     ]
+    },
+    {
+     "text": "\"four kingdoms shall stand up out of the nation, but not in his power\". Daniel 11 says it again: \"his kingdom shall be broken, and shall be divided toward the four winds of heaven\".",
+     "refs": [
+      "Daniel 8:22",
+      "Daniel 11:4"
+     ]
+    },
+    {
+     "text": "Outside the Bible, not Scripture: historians identify the first king as Alexander the Great, whose empire divided among four of his generals after his death. The angel does not name him; the text names only Media, Persia and Grecia.",
+     "refs": [
+      "Daniel 8:21",
+      "Daniel 8:22"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the king of fierce countenance like? Who does he stand against, and how does he end?",
+   "refs": [
+    "Daniel 8:23-25",
+    "Isaiah 14:13-14",
+    "Daniel 2:34"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"in the latter time of their kingdom, when the transgressors are come to the full, a king of fierce countenance, and understanding dark sentences, shall stand up\".",
+     "refs": [
+      "Daniel 8:23"
+     ]
+    },
+    {
+     "text": "\"his power shall be mighty, but not by his own power: and he shall destroy wonderfully\".",
+     "refs": [
+      "Daniel 8:24"
+     ]
+    },
+    {
+     "text": "\"through his policy also he shall cause craft to prosper in his hand; and he shall magnify himself in his heart, and by peace shall destroy many\".",
+     "refs": [
+      "Daniel 8:25"
+     ]
+    },
+    {
+     "text": "He will \"stand up against the Prince of princes; but he shall be broken without hand\". Compare Daniel 2:34, the stone cut \"without hands\".",
+     "refs": [
+      "Daniel 8:25",
+      "Daniel 2:34"
+     ]
+    },
+    {
+     "text": "The pride is old: \"I will ascend above the heights of the clouds; I will be like the most High\".",
+     "refs": [
+      "Isaiah 14:14"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who is this little horn, and is it the same as the little horn in Daniel 7? What do the readers say?",
+   "refs": [
+    "Daniel 8:9",
+    "Daniel 8:23",
+    "Daniel 8:25",
+    "Daniel 7:8",
+    "Daniel 7:25"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Reading 1: the horn of Daniel 8 is Antiochus Epiphanes (Outside the Bible: a Greek ruler of Syria who profaned the Jerusalem temple in the second century before Yeshua). Readers who hold this point to the Greek setting, the four divisions and the taking away of the daily sacrifice.",
+     "refs": [
+      "Daniel 8:9",
+      "Daniel 8:11",
+      "Daniel 8:21"
+     ]
+    },
+    {
+     "text": "Reading 2: Antiochus is a first picture, and the horn also points to a final ruler at \"the time of the end\" and \"the last end of the indignation\".",
+     "refs": [
+      "Daniel 8:17",
+      "Daniel 8:19"
+     ]
+    },
+    {
+     "text": "Reading 3: the horn of Daniel 8 and the horn of Daniel 7 are the same figure. Readers who hold this note that one will \"magnify himself in his heart\", the other will \"speak great words against the most High\", and both are ended by God.",
+     "refs": [
+      "Daniel 8:25",
+      "Daniel 7:8",
+      "Daniel 7:25"
+     ]
+    },
+    {
+     "text": "Reading 4: they are two different figures, because one grows from the third kingdom (Greece) and the other from the fourth beast.",
+     "refs": [
+      "Daniel 8:9",
+      "Daniel 7:8"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Living it out: how did Daniel respond to the vision? What did he go back to do?",
+   "apply": "What do I still not understand, and what is my king's business to do while I wait?",
+   "refs": [
+    "Daniel 8:26-27"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"the vision of the evening and the morning which was told is true\".",
+     "refs": [
+      "Daniel 8:26"
+     ]
+    },
+    {
+     "text": "\"I Daniel fainted, and was sick certain days; afterward I rose up, and did the king's business\". He was shaken, then went back to his duty.",
+     "refs": [
+      "Daniel 8:27"
+     ]
+    },
+    {
+     "text": "He was \"astonished at the vision, but none understood it\". Faithfulness did not wait for full understanding.",
+     "refs": [
+      "Daniel 8:27"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"a ram which had two horns\"",
+   "refs": [
+    "Daniel 8:3"
+   ]
+  },
+  {
+   "text": "\"an he goat came from the west on the face of the whole earth, and touched not the ground\"",
+   "refs": [
+    "Daniel 8:5"
+   ]
+  },
+  {
+   "text": "\"The ram which thou sawest having two horns are the kings of Media and Persia\"",
+   "refs": [
+    "Daniel 8:20"
+   ]
+  },
+  {
+   "text": "\"the rough goat is the king of Grecia\"",
+   "refs": [
+    "Daniel 8:21"
+   ]
+  },
+  {
+   "text": "\"he shall also stand up against the Prince of princes; but he shall be broken without hand\"",
+   "refs": [
+    "Daniel 8:25"
+   ]
+  },
+  {
+   "text": "\"I Daniel fainted, and was sick certain days; afterward I rose up, and did the king's business\"",
+   "refs": [
+    "Daniel 8:27"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verse says \"I was at Shushan in the palace\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:2"
+   ],
+   "signals": {
+    "xref": 9,
+    "votes": 38,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.473,
+    "quoted": null
+   },
+   "why": [
+    "9 cross-references point here"
+   ],
+   "score": 0.3933
+  },
+  {
+   "q": "In Daniel 8:3, how many horns did the ram have?",
+   "type": "multiple_choice",
+   "options": [
+    "Two",
+    "Four",
+    "Seven",
+    "Ten"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Daniel 8:3"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "two"
+   },
+   "signals": {
+    "xref": 3,
+    "votes": 9,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.368,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here"
+   ],
+   "score": 0.2649
+  },
+  {
+   "q": "Which verse says \"he did according to his will, and became great\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:4"
+   ],
+   "signals": {
+    "xref": 3,
+    "votes": 13,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.569,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3404
+  },
+  {
+   "q": "Which verse says \"an he goat came from the west on the face of the whole earth\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:5"
+   ],
+   "signals": {
+    "xref": 3,
+    "votes": 9,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.512,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3009
+  },
+  {
+   "q": "Which verse says \"a notable horn between his eyes\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:5"
+   ],
+   "signals": {
+    "xref": 3,
+    "votes": 9,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.512,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3009
+  },
+  {
+   "q": "Which verse says \"the great horn was broken\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:8"
+   ],
+   "signals": {
+    "xref": 7,
+    "votes": 31,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.573,
+    "quoted": null
+   },
+   "why": [
+    "7 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.4034
+  },
+  {
+   "q": "Which verse says \"out of one of them came forth a little horn\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:9"
+   ],
+   "signals": {
+    "xref": 11,
+    "votes": 52,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.447,
+    "quoted": null
+   },
+   "why": [
+    "11 cross-references point here"
+   ],
+   "score": 0.4098
+  },
+  {
+   "q": "Which verse says \"by him the daily sacrifice was taken away\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:11"
+   ],
+   "signals": {
+    "xref": 13,
+    "votes": 69,
+    "word": "H8548",
+    "word_count": 3,
+    "differ": 0.545,
+    "quoted": null
+   },
+   "why": [
+    "13 cross-references point here",
+    "The Hebrew word tâmîyd (H8548) is in 3 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.5427
+  },
+  {
+   "q": "Which verse says \"it cast down the truth to the ground\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:12"
+   ],
+   "signals": {
+    "xref": 11,
+    "votes": 62,
+    "word": "H8548",
+    "word_count": 3,
+    "differ": 0.666,
+    "quoted": null
+   },
+   "why": [
+    "11 cross-references point here",
+    "The Hebrew word tâmîyd (H8548) is in 3 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.565
+  },
+  {
+   "q": "Fill in the word: \"Unto two thousand and three ___ days; then shall the sanctuary be cleansed\"",
+   "type": "fill_word",
+   "ref": "Daniel 8:14",
+   "bible": "KJV",
+   "word": "hundred",
+   "answer_refs": [
+    "Daniel 8:14"
+   ],
+   "signals": {
+    "xref": 5,
+    "votes": 22,
+    "word": "H6153",
+    "word_count": 2,
+    "differ": 0.507,
+    "quoted": null
+   },
+   "why": [
+    "5 cross-references point here",
+    "The Hebrew word ‛ereb (H6153) is in 2 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.4205
+  },
+  {
+   "q": "Which verse says \"Gabriel, make this man to understand the vision\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:16"
+   ],
+   "signals": {
+    "xref": 8,
+    "votes": 37,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.28,
+    "quoted": null
+   },
+   "why": [
+    "8 cross-references point here"
+   ],
+   "score": 0.3431
+  },
+  {
+   "q": "Which verse says \"Understand, O son of man: for at the time of the end shall be the vision\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:17"
+   ],
+   "signals": {
+    "xref": 11,
+    "votes": 63,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.406,
+    "quoted": null
+   },
+   "why": [
+    "11 cross-references point here"
+   ],
+   "score": 0.4137
+  },
+  {
+   "q": "Which verse says \"he touched me, and set me upright\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:18"
+   ],
+   "signals": {
+    "xref": 11,
+    "votes": 55,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.374,
+    "quoted": null
+   },
+   "why": [
+    "11 cross-references point here"
+   ],
+   "score": 0.3957
+  },
+  {
+   "q": "Which verse says \"are the kings of Media and Persia\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:20"
+   ],
+   "signals": {
+    "xref": 2,
+    "votes": 7,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.463,
+    "quoted": null
+   },
+   "why": [
+    "2 cross-references point here"
+   ],
+   "score": 0.2719
+  },
+  {
+   "q": "Which verse says \"the rough goat is the king of Grecia\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:21"
+   ],
+   "signals": {
+    "xref": 3,
+    "votes": 17,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.359,
+    "quoted": null
+   },
+   "why": [
+    "3 cross-references point here"
+   ],
+   "score": 0.3067
+  },
+  {
+   "q": "Which verse says \"a king of fierce countenance\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:23"
+   ],
+   "signals": {
+    "xref": 4,
+    "votes": 24,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.549,
+    "quoted": null
+   },
+   "why": [
+    "4 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3789
+  },
+  {
+   "q": "Which verse says \"he shall be broken without hand\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:25"
+   ],
+   "signals": {
+    "xref": 19,
+    "votes": 85,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.398,
+    "quoted": null
+   },
+   "why": [
+    "19 cross-references point here"
+   ],
+   "score": 0.4339
+  },
+  {
+   "q": "Which verse says \"I am Gabriel, that stand in the presence of God\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Luke 1:19"
+   ],
+   "signals": {
+    "xref": 17,
+    "votes": 115,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.491,
+    "quoted": null
+   },
+   "why": [
+    "17 cross-references point here"
+   ],
+   "score": 0.4796
+  },
+  {
+   "q": "Which verse says \"I Daniel fainted, and was sick certain days\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 8:27"
+   ],
+   "signals": {
+    "xref": 7,
+    "votes": 25,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.55,
+    "quoted": null
+   },
+   "why": [
+    "7 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.3821
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "Strong's",
+  "OpenBible cross-references",
+  "Scofield (1917)",
+  "Matthew Henry",
+  "TS2009 (read-along link only)"
+ ],
+ "share": "Daniel 8: a ram and a goat, a little horn, the daily sacrifice and Gabriel's explanation.",
+ "verse_count": 37,
+ "image": "img/daniel-8-the-ram-the-goat-and-the-horn.jpg",
+ "labels": {
+  "scofield": "Commentary (Scofield, 1917)",
+  "henry": "Commentary (Matthew Henry, Concise)"
+ },
+ "built_from": {
+  "file": "packaging/paths/daniel-8-the-ram-the-goat-and-the-horn.json",
+  "sha": "4f75496c4bab6856",
+  "checked_in": [
+   "KJV",
+   "ETH",
+   "BSB"
+  ]
+ }
+}

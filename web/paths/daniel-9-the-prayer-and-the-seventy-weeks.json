@@ -1,0 +1,1028 @@
+{
+ "id": "daniel-9-the-prayer-and-the-seventy-weeks",
+ "title": "Daniel 9: the prayer and the seventy weeks",
+ "category": "Bible Study Groups",
+ "group": "Friday night Bible study",
+ "study_date": "2027-01-15",
+ "anim": {
+  "kind": "light"
+ },
+ "read_along": {
+  "label": "TS2009",
+  "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+ },
+ "opening_question": "Daniel read Jeremiah's seventy years, set his face to pray and confessed his people's sin. While he prayed, Gabriel came with seventy weeks. What did Daniel pray, what are the readings of the seventy weeks, and what can we learn about praying with Scripture?",
+ "required_refs": [
+  "Daniel 9:1-2",
+  "Jeremiah 25:11-12",
+  "Jeremiah 29:10",
+  "Daniel 9:3-6",
+  "Nehemiah 1:5-9",
+  "Leviticus 26:40-42",
+  "Daniel 9:7-14",
+  "Daniel 9:15-19",
+  "Psalms 79:8-9",
+  "Psalms 51:1",
+  "1 John 1:9",
+  "Daniel 9:20-23",
+  "Luke 1:8-12",
+  "Luke 1:19",
+  "Daniel 9:24",
+  "Titus 2:14",
+  "Hebrews 9:26",
+  "Daniel 9:25",
+  "Ezra 1:1-3",
+  "Isaiah 44:28",
+  "Ezra 7:11-13",
+  "Nehemiah 2:1",
+  "Nehemiah 2:5",
+  "Daniel 9:26-27",
+  "Isaiah 53:8",
+  "Matthew 24:15",
+  "Luke 21:20",
+  "2 Thessalonians 2:4",
+  "Jeremiah 29:12-14",
+  "Matthew 6:12"
+ ],
+ "words": [
+  "H7620",
+  "H4899",
+  "H3772",
+  "H1285"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "What did Daniel do in the first year of Darius? What did he understand by books, and what was the number?",
+   "refs": [
+    "Daniel 9:1-2",
+    "Jeremiah 25:11-12",
+    "Jeremiah 29:10"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I Daniel understood by books the number of the years, whereof the word of the LORD came to Jeremiah the prophet\": Daniel was reading Scripture.",
+     "refs": [
+      "Daniel 9:2"
+     ]
+    },
+    {
+     "text": "Jeremiah had written \"seventy years in the desolations of Jerusalem\": Daniel read it and saw that the time was near. Jeremiah 29:10 adds \"after seventy years be accomplished at Babylon I will visit you\".",
+     "refs": [
+      "Daniel 9:2",
+      "Jeremiah 29:10"
+     ]
+    },
+    {
+     "text": "The prophecy gave Daniel a reason to pray, not a reason to wait. Jeremiah also wrote that the nations would pay: \"when seventy years are accomplished, that I will punish the king of Babylon\".",
+     "refs": [
+      "Jeremiah 25:12"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How did Daniel set himself to pray? What did he first say about God, and about himself and his people?",
+   "refs": [
+    "Daniel 9:3-6",
+    "Nehemiah 1:5-9",
+    "Leviticus 26:40-42"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I set my face unto the Lord God, to seek by prayer and supplications, with fasting, and sackcloth, and ashes\".",
+     "refs": [
+      "Daniel 9:3"
+     ]
+    },
+    {
+     "text": "He began with who God is: \"the great and dreadful God, keeping the covenant and mercy to them that love him\".",
+     "refs": [
+      "Daniel 9:4"
+     ]
+    },
+    {
+     "text": "Then \"We have sinned\". The book never accuses Daniel of a fault (Daniel 6:4), yet he prays \"we\", not \"they\".",
+     "refs": [
+      "Daniel 9:5",
+      "Daniel 6:4"
+     ]
+    },
+    {
+     "text": "Nehemiah prays almost the same way: \"both I and my father's house have sinned\". God had said that if they would \"confess their iniquity, and the iniquity of their fathers\" he would \"remember my covenant\".",
+     "refs": [
+      "Nehemiah 1:6",
+      "Leviticus 26:40",
+      "Leviticus 26:42"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did Daniel say about God's righteousness and Israel's disobedience? What curse had come, and what had they not done?",
+   "refs": [
+    "Daniel 9:7-14"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"O Lord, righteousness belongeth unto thee, but unto us confusion of faces\".",
+     "refs": [
+      "Daniel 9:7"
+     ]
+    },
+    {
+     "text": "\"To the Lord our God belong mercies and forgivenesses, though we have rebelled against him\".",
+     "refs": [
+      "Daniel 9:9"
+     ]
+    },
+    {
+     "text": "The exile was no accident: \"the curse is poured upon us, and the oath that is written in the law of Moses the servant of God\".",
+     "refs": [
+      "Daniel 9:11"
+     ]
+    },
+    {
+     "text": "\"yet made we not our prayer before the LORD our God, that we might turn from our iniquities, and understand thy truth\".",
+     "refs": [
+      "Daniel 9:13"
+     ]
+    },
+    {
+     "text": "\"the LORD our God is righteous in all his works which he doeth: for we obeyed not his voice\".",
+     "refs": [
+      "Daniel 9:14"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did Daniel ask God to do? On what ground did he ask, and what did he say about our own righteousness?",
+   "refs": [
+    "Daniel 9:15-19",
+    "Psalms 79:8-9",
+    "Psalms 51:1",
+    "1 John 1:9"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "He asked for Jerusalem and the sanctuary: \"cause thy face to shine upon thy sanctuary that is desolate, for the Lord's sake\".",
+     "refs": [
+      "Daniel 9:17"
+     ]
+    },
+    {
+     "text": "\"for we do not present our supplications before thee for our righteousnesses, but for thy great mercies\".",
+     "refs": [
+      "Daniel 9:18"
+     ]
+    },
+    {
+     "text": "\"O Lord, hear; O Lord, forgive; O Lord, hearken and do; defer not, for thine own sake, O my God\".",
+     "refs": [
+      "Daniel 9:19"
+     ]
+    },
+    {
+     "text": "Asaph prayed the same ground: \"deliver us, and purge away our sins, for thy name's sake\". David: \"Have mercy upon me, O God, according to thy lovingkindness\".",
+     "refs": [
+      "Psalms 79:9",
+      "Psalms 51:1"
+     ]
+    },
+    {
+     "text": "John: \"If we confess our sins, he is faithful and just to forgive us our sins\".",
+     "refs": [
+      "1 John 1:9"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who came to Daniel while he prayed? When did he come, and what did he say about Daniel?",
+   "refs": [
+    "Daniel 9:20-23",
+    "Luke 1:8-12",
+    "Luke 1:19"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"whiles I was speaking in prayer, even the man Gabriel, whom I had seen in the vision at the beginning, being caused to fly swiftly, touched me about the time of the evening oblation\".",
+     "refs": [
+      "Daniel 9:21"
+     ]
+    },
+    {
+     "text": "Gabriel said \"At the beginning of thy supplications the commandment came forth\": the answer was sent before Daniel finished.",
+     "refs": [
+      "Daniel 9:23"
+     ]
+    },
+    {
+     "text": "\"O Daniel, I am now come forth to give thee skill and understanding\", and \"thou art greatly beloved\".",
+     "refs": [
+      "Daniel 9:22",
+      "Daniel 9:23"
+     ]
+    },
+    {
+     "text": "Gabriel also appeared to Zacharias \"at the time of incense\", and said \"I am Gabriel, that stand in the presence of God\".",
+     "refs": [
+      "Luke 1:10",
+      "Luke 1:19"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does the angel say the seventy weeks are for? Which six things will be done?",
+   "refs": [
+    "Daniel 9:24",
+    "Titus 2:14",
+    "Hebrews 9:26"
+   ],
+   "look_closer": {
+    "strongs": [
+     "H7620"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"Seventy weeks are determined upon thy people and upon thy holy city\". The Hebrew word means \"sevened\", a week, and most readers take each seven as seven years: 490 years.",
+     "refs": [
+      "Daniel 9:24"
+     ],
+     "strongs": [
+      "H7620"
+     ]
+    },
+    {
+     "text": "Six purposes: \"to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity\".",
+     "refs": [
+      "Daniel 9:24"
+     ],
+     "strongs": [
+      "H3607",
+      "H3722"
+     ]
+    },
+    {
+     "text": "And \"to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy\".",
+     "refs": [
+      "Daniel 9:24"
+     ],
+     "strongs": [
+      "H6664",
+      "H4886"
+     ]
+    },
+    {
+     "text": "Titus says Yeshua \"gave himself for us, that he might redeem us from all iniquity\", and Hebrews says he appeared \"to put away sin by the sacrifice of himself\".",
+     "refs": [
+      "Titus 2:14",
+      "Hebrews 9:26"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "When does the count begin? Which decree is it, and where does it end up? What do the readers say?",
+   "refs": [
+    "Daniel 9:25",
+    "Ezra 1:1-3",
+    "Isaiah 44:28",
+    "Ezra 7:11-13",
+    "Nehemiah 2:1",
+    "Nehemiah 2:5"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "The text: \"from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks\".",
+     "refs": [
+      "Daniel 9:25"
+     ],
+     "strongs": [
+      "H4899",
+      "H5057"
+     ]
+    },
+    {
+     "text": "Starting point 1: the decree of Cyrus. \"Thus saith Cyrus king of Persia\" and he was charged \"to build him an house at Jerusalem\". Isaiah named it long before: \"Thou shalt be built\".",
+     "refs": [
+      "Ezra 1:2",
+      "Isaiah 44:28"
+     ]
+    },
+    {
+     "text": "Starting point 2: Artaxerxes' decree to Ezra, \"I make a decree, that all they of the people of Israel\" may \"go up to Jerusalem\".",
+     "refs": [
+      "Ezra 7:13"
+     ]
+    },
+    {
+     "text": "Starting point 3: Artaxerxes and Nehemiah, \"in the month Nisan, in the twentieth year of Artaxerxes\", when Nehemiah asked to be sent \"that I may build it\".",
+     "refs": [
+      "Nehemiah 2:1",
+      "Nehemiah 2:5"
+     ]
+    },
+    {
+     "text": "Each start gives a different end date, so readers disagree where the 69 weeks end. The text adds \"the street shall be built again, and the wall, even in troublous times\", which fits the rebuilding in Ezra and Nehemiah.",
+     "refs": [
+      "Daniel 9:25"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who is cut off? What happens to the city and the sanctuary? What is the covenant, and who confirms it? What do the readers say?",
+   "refs": [
+    "Daniel 9:26-27",
+    "Isaiah 53:8",
+    "Matthew 24:15",
+    "Luke 21:20",
+    "2 Thessalonians 2:4"
+   ],
+   "look_closer": {
+    "strongs": [
+     "H3772",
+     "H1396",
+     "H1285"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "The text: \"after threescore and two weeks shall Messiah be cut off, but not for himself\". Isaiah wrote \"he was cut off out of the land of the living: for the transgression of my people was he stricken\".",
+     "refs": [
+      "Daniel 9:26",
+      "Isaiah 53:8"
+     ],
+     "strongs": [
+      "H3772"
+     ]
+    },
+    {
+     "text": "\"the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood\". Yeshua said \"when ye shall see Jerusalem compassed with armies, then know that the desolation thereof is nigh\".",
+     "refs": [
+      "Daniel 9:26",
+      "Luke 21:20"
+     ]
+    },
+    {
+     "text": "Reading 1: \"he shall confirm the covenant with many for one week\" is Yeshua, who in the middle of the week \"cause the sacrifice and the oblation to cease\" by his own sacrifice (Hebrews 9:26), and the \"prince that shall come\" is Rome in AD 70.",
+     "refs": [
+      "Daniel 9:26",
+      "Daniel 9:27",
+      "Hebrews 9:26"
+     ]
+    },
+    {
+     "text": "Reading 2: the \"he\" is the \"prince that shall come\", a future ruler who makes a covenant for a final week of seven years and breaks it in the middle. Readers who hold this link it to \"the abomination of desolation, spoken of by Daniel the prophet\", and to the man who \"as God sitteth in the temple of God\", with a gap between the 69th and 70th week.",
+     "refs": [
+      "Daniel 9:26",
+      "Daniel 9:27",
+      "Matthew 24:15",
+      "2 Thessalonians 2:4"
+     ]
+    },
+    {
+     "text": "Reading 3: the prince is Antiochus Epiphanes and the cut-off anointed one is the high priest Onias III (Outside the Bible, not Scripture). Readers who hold this read the whole passage as the second century before Yeshua.",
+     "refs": [
+      "Daniel 9:26",
+      "Daniel 9:27"
+     ]
+    },
+    {
+     "text": "All three agree on the end: \"that determined shall be poured upon the desolate\".",
+     "refs": [
+      "Daniel 9:27"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Living it out: how did Daniel's prayer begin and end? What does God promise those who seek him with all the heart? How should we ask forgiveness?",
+   "apply": "What would change if I prayed Daniel's way, with Scripture first, then confession, then a plea for mercy?",
+   "refs": [
+    "Jeremiah 29:12-14",
+    "Matthew 6:12",
+    "1 John 1:9"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Daniel opened the book, then opened his heart: first Scripture, then prayer, then confession, then plea for mercy.",
+     "refs": [
+      "Daniel 9:2",
+      "Daniel 9:3"
+     ]
+    },
+    {
+     "text": "God's promise: \"ye shall seek me, and find me, when ye shall search for me with all your heart\".",
+     "refs": [
+      "Jeremiah 29:13"
+     ]
+    },
+    {
+     "text": "Yeshua taught \"forgive us our debts, as we forgive our debtors\".",
+     "refs": [
+      "Matthew 6:12"
+     ]
+    },
+    {
+     "text": "\"O Lord, hear; O Lord, forgive; O Lord, hearken and do\": a prayer that can be prayed today.",
+     "refs": [
+      "Daniel 9:19"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"I Daniel understood by books the number of the years\"",
+   "refs": [
+    "Daniel 9:2"
+   ]
+  },
+  {
+   "text": "\"We have sinned, and have committed iniquity\"",
+   "refs": [
+    "Daniel 9:5"
+   ]
+  },
+  {
+   "text": "\"we do not present our supplications before thee for our righteousnesses, but for thy great mercies\"",
+   "refs": [
+    "Daniel 9:18"
+   ]
+  },
+  {
+   "text": "\"O Lord, hear; O Lord, forgive; O Lord, hearken and do\"",
+   "refs": [
+    "Daniel 9:19"
+   ]
+  },
+  {
+   "text": "\"thou art greatly beloved\"",
+   "refs": [
+    "Daniel 9:23"
+   ]
+  },
+  {
+   "text": "\"Seventy weeks are determined upon thy people and upon thy holy city\"",
+   "refs": [
+    "Daniel 9:24"
+   ]
+  },
+  {
+   "text": "\"after threescore and two weeks shall Messiah be cut off, but not for himself\"",
+   "refs": [
+    "Daniel 9:26"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verse says \"I Daniel understood by books the number of the years\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:2"
+   ],
+   "signals": {
+    "xref": 9,
+    "votes": 61,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.406,
+    "quoted": null
+   },
+   "why": [
+    "9 cross-references point here"
+   ],
+   "score": 0.4113
+  },
+  {
+   "q": "Which verse says \"I set my face unto the Lord God, to seek by prayer and supplications\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:3"
+   ],
+   "signals": {
+    "xref": 27,
+    "votes": 210,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.304,
+    "quoted": null
+   },
+   "why": [
+    "27 cross-references point here"
+   ],
+   "score": 0.4778
+  },
+  {
+   "q": "Which verse says \"the great and dreadful God, keeping the covenant and mercy\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:4"
+   ],
+   "signals": {
+    "xref": 29,
+    "votes": 217,
+    "word": "H1285",
+    "word_count": 6,
+    "differ": 0.449,
+    "quoted": null
+   },
+   "why": [
+    "29 cross-references point here",
+    "The Hebrew word berîyth (H1285) is in 6 verses of this path"
+   ],
+   "score": 0.6915
+  },
+  {
+   "q": "Which verse says \"We have sinned, and have committed iniquity\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:5"
+   ],
+   "signals": {
+    "xref": 26,
+    "votes": 159,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.574,
+    "quoted": null
+   },
+   "why": [
+    "26 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5245
+  },
+  {
+   "q": "Which verse says \"righteousness belongeth unto thee, but unto us confusion of faces\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:7"
+   ],
+   "signals": {
+    "xref": 39,
+    "votes": 202,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.508,
+    "quoted": null
+   },
+   "why": [
+    "39 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5259
+  },
+  {
+   "q": "Which verse says \"To the Lord our God belong mercies and forgivenesses\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:9"
+   ],
+   "signals": {
+    "xref": 37,
+    "votes": 216,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.264,
+    "quoted": null
+   },
+   "why": [
+    "37 cross-references point here"
+   ],
+   "score": 0.4699
+  },
+  {
+   "q": "Which verse says \"yet made we not our prayer before the LORD our God\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:13"
+   ],
+   "signals": {
+    "xref": 28,
+    "votes": 152,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.427,
+    "quoted": null
+   },
+   "why": [
+    "28 cross-references point here"
+   ],
+   "score": 0.4844
+  },
+  {
+   "q": "Which verse says \"we do not present our supplications before thee for our righteousnesses, but for thy great mercies\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:18"
+   ],
+   "signals": {
+    "xref": 48,
+    "votes": 277,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.511,
+    "quoted": null
+   },
+   "why": [
+    "48 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5502
+  },
+  {
+   "q": "Which verse says \"O Lord, hear; O Lord, forgive; O Lord, hearken and do\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:19"
+   ],
+   "signals": {
+    "xref": 43,
+    "votes": 236,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.423,
+    "quoted": null
+   },
+   "why": [
+    "43 cross-references point here"
+   ],
+   "score": 0.5163
+  },
+  {
+   "q": "In Daniel 9:21, who touched Daniel while he was praying?",
+   "type": "multiple_choice",
+   "options": [
+    "Gabriel",
+    "Michael",
+    "Zacharias",
+    "Darius"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Daniel 9:21"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "Gabriel"
+   },
+   "signals": {
+    "xref": 26,
+    "votes": 224,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.452,
+    "quoted": null
+   },
+   "why": [
+    "26 cross-references point here"
+   ],
+   "score": 0.5196
+  },
+  {
+   "q": "Which verse says \"thou art greatly beloved\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:23"
+   ],
+   "signals": {
+    "xref": 24,
+    "votes": 208,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.518,
+    "quoted": null
+   },
+   "why": [
+    "24 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5306
+  },
+  {
+   "q": "Which verse says \"Seventy weeks are determined upon thy people and upon thy holy city\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:24"
+   ],
+   "signals": {
+    "xref": 65,
+    "votes": 446,
+    "word": "H7620",
+    "word_count": 6,
+    "differ": 0.31,
+    "quoted": null
+   },
+   "why": [
+    "65 cross-references point here",
+    "The Hebrew word shâbûa‛ (H7620) is in 6 verses of this path"
+   ],
+   "score": 0.7025
+  },
+  {
+   "q": "Which verse says \"to bring in everlasting righteousness\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:24"
+   ],
+   "signals": {
+    "xref": 65,
+    "votes": 446,
+    "word": "H7620",
+    "word_count": 6,
+    "differ": 0.31,
+    "quoted": null
+   },
+   "why": [
+    "65 cross-references point here",
+    "The Hebrew word shâbûa‛ (H7620) is in 6 verses of this path"
+   ],
+   "score": 0.7025
+  },
+  {
+   "q": "Which verse says \"unto the Messiah the Prince shall be seven weeks, and threescore and two weeks\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:25"
+   ],
+   "signals": {
+    "xref": 43,
+    "votes": 246,
+    "word": "H7620",
+    "word_count": 6,
+    "differ": 0.56,
+    "quoted": null
+   },
+   "why": [
+    "43 cross-references point here",
+    "The Hebrew word shâbûa‛ (H7620) is in 6 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.7286
+  },
+  {
+   "q": "Which verse says \"the street shall be built again, and the wall, even in troublous times\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:25"
+   ],
+   "signals": {
+    "xref": 43,
+    "votes": 246,
+    "word": "H7620",
+    "word_count": 6,
+    "differ": 0.56,
+    "quoted": null
+   },
+   "why": [
+    "43 cross-references point here",
+    "The Hebrew word shâbûa‛ (H7620) is in 6 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.7286
+  },
+  {
+   "q": "Which verse says \"shall Messiah be cut off, but not for himself\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:26"
+   ],
+   "signals": {
+    "xref": 55,
+    "votes": 281,
+    "word": "H7620",
+    "word_count": 6,
+    "differ": 0.458,
+    "quoted": null
+   },
+   "why": [
+    "55 cross-references point here",
+    "The Hebrew word shâbûa‛ (H7620) is in 6 verses of this path"
+   ],
+   "score": 0.7131
+  },
+  {
+   "q": "Which verse says \"he shall confirm the covenant with many for one week\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Daniel 9:27"
+   ],
+   "signals": {
+    "xref": 34,
+    "votes": 237,
+    "word": "H1285",
+    "word_count": 6,
+    "differ": 0.561,
+    "quoted": null
+   },
+   "why": [
+    "34 cross-references point here",
+    "The Hebrew word berîyth (H1285) is in 6 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.7261
+  },
+  {
+   "q": "Which verse says \"he was cut off out of the land of the living\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Isaiah 53:8"
+   ],
+   "signals": {
+    "xref": 40,
+    "votes": 362,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.37,
+    "quoted": null
+   },
+   "why": [
+    "40 cross-references point here"
+   ],
+   "score": 0.535
+  },
+  {
+   "q": "Which verse says \"ye shall seek me, and find me, when ye shall search for me with all your heart\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Jeremiah 29:13"
+   ],
+   "signals": {
+    "xref": 54,
+    "votes": 1581,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.184,
+    "quoted": null
+   },
+   "why": [
+    "54 cross-references point here"
+   ],
+   "score": 0.496
+  },
+  {
+   "q": "Which verse says \"If we confess our sins, he is faithful and just to forgive us our sins\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "1 John 1:9"
+   ],
+   "signals": {
+    "xref": 69,
+    "votes": 713,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.105,
+    "quoted": null
+   },
+   "why": [
+    "69 cross-references point here"
+   ],
+   "score": 0.4763
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "Strong's",
+  "OpenBible cross-references",
+  "Scofield (1917)",
+  "Matthew Henry",
+  "TS2009 (read-along link only)"
+ ],
+ "share": "Daniel 9: Daniel reads Jeremiah, prays for his people and Gabriel brings seventy weeks.",
+ "verse_count": 67,
+ "image": "img/daniel-9-the-prayer-and-the-seventy-weeks.jpg",
+ "labels": {
+  "scofield": "Commentary (Scofield, 1917)",
+  "henry": "Commentary (Matthew Henry, Concise)"
+ },
+ "built_from": {
+  "file": "packaging/paths/daniel-9-the-prayer-and-the-seventy-weeks.json",
+  "sha": "db634a92496bb7a6",
+  "checked_in": [
+   "KJV",
+   "ETH",
+   "BSB"
+  ]
+ }
+}
