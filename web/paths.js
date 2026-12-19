@@ -182,7 +182,7 @@ const BCPaths = (() => {
     const shown = L.filter(p => p.category !== COMMUNITY && p.category !== GROUPS).filter(keep);  /* Bible study groups (Friday night) live under 👥 Community only */
     const arrivedList = S.arrivedList; S.arrivedList = false;
     const sections = `<div class="pv-seg" role="tablist"><button class="pv-segb${S.section === "paths" ? " pv-segon" : ""}" data-sec="paths" role="tab">📖 Study Paths</button><button class="pv-segb${S.section === "community" ? " pv-segon" : ""}" data-sec="community" role="tab">👥 Community</button></div>`;
-    if(S.section === "community"){ frame("📜 Study Paths / Community", sections + communityView(L, M, P)); return; }
+    if(S.section === "community"){ frame("📜 Study Paths / Community", sections + communityView(L, M, P)); wirePathFind(); return; }
     frame("📜 Study Paths / Community", sections + (arrivedList ? `<div class="pv-welcome">👋 <b>Someone shared the BibleChat Study Paths with you.</b> Pick a path below and press <b>Start</b>: every step shows the verses, the Hebrew and Greek words, and questions to think about. Free, no sign-up.</div>` : "")
       + `<div class="pv-find"><input id="pvFind" type="search" placeholder="🔎 Find a study path…" aria-label="Find a study path" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>`
       + `<div class="pv-allshare"><button class="pv-btn pv-shareall">📱 Share all Study Paths · link or QR code</button></div>`
@@ -422,16 +422,19 @@ const BCPaths = (() => {
   const COMMUNITY = "Community";
   const VIS = {private: "🔒 Only you", link: "🔗 Anyone with the link", community: "👥 Community"};
   function communityView(L, M, P){
-    const comm = L.filter(p => p.category === COMMUNITY), groups = L.filter(p => p.category === GROUPS);
-    return `<p class="pv-lead">Study paths made by BibleChat readers. Pick the verses, the questions, the commentaries and the Hebrew/Greek words yourself.</p>
-      <div class="pv-who"><b>Who can see a path you make?</b><span>🔒 <b>Only you</b>: it stays on this device.</span><span>🔗 <b>Anyone with the link</b>: send the link or QR code; the whole path travels inside the link, nothing is stored on a server.</span><span>👥 <b>Community</b>: send it to Hans; once he has checked that every verse and word is right, it appears here for everyone.</span></div>
-      <button class="pv-btn pv-primary pv-new">＋ Make your own study path</button>
-      <button class="pv-btn pv-fromfile">📂 Add from a file (paths and prayers)</button>
-      <h3 class="pv-grp">✍ Your study paths</h3>`
-      + (M.length ? gridWithSeries(M, P) : `<p class="pv-small">None yet. Press ＋ Make your own study path, or 📜 Make a study path under a search or chat answer.</p>`)
-      + `<h3 class="pv-grp">👥 Community study paths</h3>`
-      + (comm.length ? gridWithSeries(comm, P) : `<p class="pv-small">Paths readers send in appear here after Hans has checked them. Be the first: make one and choose 👥 Community.</p>`)
-      + (groups.length ? `<h3 class="pv-grp">👥 Bible Study Groups</h3>` + groupsView(groups, P) : "");
+    const comm = L.filter(p => p.category === COMMUNITY), groups = L.filter(p => p.category === GROUPS), reqs = get("requests", []), open = secOpen();
+    const sec = (name, label, count, inner) => `<details class="pv-tsec" data-name="${esc(name)}"${open.includes(name) ? " open" : ""}><summary><span>${esc(label)}</span><small>${count}</small></summary>${inner}</details>`;
+    const grpGrid = `<div class="pv-grid">${gridWithSeries(groups, P).replace(/^<div class="pv-grid">|<\/div>$/g, "")}${ADD_CARD}</div>`;
+    return `<div class="pv-find"><input id="pvFind" type="search" placeholder="🔎 Find a study or a group…" aria-label="Find a study or a group" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>`
+      + `<p class="pv-small pv-empty" id="pvNone" hidden>No study matches that. Try one word, like Daniel.</p>`
+      + (groups.length ? sec(GRP_SEC, "👥 " + GRP_SEC, groups.length, `<p class="pv-small pv-grplead">The group picks the Bible and the verses, and the study is written for them. The next study is first, so everyone can read ahead.</p>` + grpGrid) : "")
+      + (reqs.length ? `<h3 class="pv-grp">📨 Your requests</h3>` + reqs.map(r => `<div class="pv-req"><b class="pvx">${esc(r.passage)}</b> <span class="pvx">· ${esc(r.group)} · ${esc(r.bible)}</span><small>Sent ${esc(r.date)}. It will appear in your group's folder here when it's ready.</small></div>`).join("") : "")
+      + `<button class="pv-btn pv-primary pv-new">＋ Make your own study path</button>`
+      + `<button class="pv-btn pv-fromfile">📂 Add from a file (paths and prayers)</button>`
+      + (comm.length ? sec("Community study paths", "👥 Community study paths", comm.length, gridWithSeries(comm, P)) : `<h3 class="pv-grp">👥 Community study paths</h3><p class="pv-small">Paths readers send in appear here after Hans has checked them. Be the first: make one and choose 👥 Community.</p>`)
+      + (M.length ? sec("Your study paths", "✍ Your study paths", M.length, gridWithSeries(M, P)) : `<h3 class="pv-grp">✍ Your study paths</h3><p class="pv-small">None yet. Press ＋ Make your own study path, or 📜 Make a study path under a search or chat answer.</p>`)
+      + `<p class="pv-lead">Study paths made by BibleChat readers. Pick the verses, the questions, the commentaries and the Hebrew/Greek words yourself.</p>`
+      + `<div class="pv-who"><b>Who can see a path you make?</b><span>🔒 <b>Only you</b>: it stays on this device.</span><span>🔗 <b>Anyone with the link</b>: send the link or QR code; the whole path travels inside the link, nothing is stored on a server.</span><span>👥 <b>Community</b>: send it to Hans; once he has checked that every verse and word is right, it appears here for everyone.</span></div>`;
   }
   function blankStep(){ return {question: "", refs: [], notes: ["scofield", "henry"], compare: ["KJV", "ETH", "BSB"], look_closer: {strongs: [], xref_top: 5}, my_note: ""}; }
   function editPath(p){
@@ -591,7 +594,9 @@ const BCPaths = (() => {
   }
   /* the list in topic sections that open and close (which are open is remembered on this phone only) */
   const SEC_KEY = "bc-pv-open";
-  const secOpen = () => { try{ const a = JSON.parse(localStorage.getItem(SEC_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
+  const COMM_KEY = "bc-pv-copen", GRP_SEC = "Bible Study Groups";
+  const secKey = () => S.section === "community" ? COMM_KEY : SEC_KEY;
+  const secOpen = () => { try{ const raw = localStorage.getItem(secKey()); if(raw === null) return S.section === "community" ? [GRP_SEC] : []; const a = JSON.parse(raw); return Array.isArray(a) ? a : []; }catch(e){ return S.section === "community" ? [GRP_SEC] : []; } };
   function sectionedGrid(shown, P){
     const by = {}, order = [], open = secOpen();
     for(const p of shown){ const c = p.category || "Other"; if(!by[c]){ by[c] = []; order.push(c); } by[c].push(p); }
@@ -630,7 +635,7 @@ const BCPaths = (() => {
     const cards = [...root.querySelectorAll(".pv-body .pv-pc")], secs = [...root.querySelectorAll("details.pv-tsec")], none = root.querySelector("#pvNone");
     cards.forEach(c => { const t = c.querySelector(".pv-pc-txt"), k = c.querySelector(".pv-pc-cat"); c._t = ((t ? t.textContent : "") + " " + (k ? k.textContent : "")).toLowerCase(); });
     const swUpd = wireSwipe();
-    const saveOpen = () => { try{ localStorage.setItem(SEC_KEY, JSON.stringify(secs.filter(d => d.open).map(d => d.dataset.name))); }catch(e){} };
+    const saveOpen = () => { try{ localStorage.setItem(secKey(), JSON.stringify(secs.filter(d => d.open).map(d => d.dataset.name))); }catch(e){} };
     secs.forEach(d => d.querySelector("summary").addEventListener("click", () => setTimeout(() => { if(!inp.value.trim()) saveOpen(); }, 0)));
     const run = () => {
       const q = inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean), saved = secOpen();

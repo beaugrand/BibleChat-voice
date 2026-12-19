@@ -614,6 +614,15 @@ class PathFindTest(unittest.TestCase):
         # which sections are open is kept on the phone only
         self.assertIn("localStorage", js[js.index("const SEC_KEY"):js.index("function sectionedGrid")])
 
+    def test_community_has_sticky_search_and_sections(self):
+        js = read("web", "paths.js")
+        body = js[js.index("function communityView"):js.index("function blankStep")]
+        self.assertIn('id="pvFind"', body)                      # the same search bar as Study Paths
+        self.assertIn('class="pv-tsec"', body)                  # sections that open and close
+        self.assertLess(body.index("GRP_SEC, \"👥 \""), body.index("Community study paths"))   # the Bible study groups come first
+        self.assertIn("wirePathFind(); return; }", js)          # wired up after the Community screen is drawn
+        self.assertIn("COMM_KEY", js)                           # Community remembers its own open sections, on the phone only
+
     def test_prayers_list_has_sticky_search_and_sections(self):
         js = read("web", "prayers.js")
         self.assertRegex(js, r"\.pr-findbar\{position:sticky")
