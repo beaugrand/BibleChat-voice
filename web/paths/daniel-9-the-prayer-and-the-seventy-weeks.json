@@ -3,7 +3,6 @@
  "title": "Daniel 9: the prayer and the seventy weeks",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-01-15",
  "anim": {
   "kind": "light"
  },
@@ -1018,7 +1017,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-9-the-prayer-and-the-seventy-weeks.json",
-  "sha": "db634a92496bb7a6",
+  "sha": "e0f6bc21ab0dd268",
   "checked_in": [
    "KJV",
    "ETH",

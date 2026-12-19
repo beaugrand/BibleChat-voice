@@ -3,7 +3,6 @@
  "title": "Daniel 7: the four beasts and the Son of man",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-01-01",
  "anim": {
   "kind": "storm"
  },
@@ -966,7 +965,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-7-four-beasts-and-the-son-of-man.json",
-  "sha": "8b61d5801e8722e5",
+  "sha": "a65ba303b0b5c173",
   "checked_in": [
    "KJV",
    "ETH",

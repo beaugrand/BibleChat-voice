@@ -3,7 +3,6 @@
  "title": "Daniel 5: the writing on the wall",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2026-11-13",
  "anim": {
   "kind": "stars"
  },
@@ -857,7 +856,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-5-writing-on-the-wall.json",
-  "sha": "10ec8b962e5615b3",
+  "sha": "9f6f271e6bda6ebe",
   "checked_in": [
    "KJV",
    "ETH",

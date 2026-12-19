@@ -3,7 +3,6 @@
  "title": "Daniel 12: the end and the rising",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-02-05",
  "anim": {
   "kind": "stars"
  },
@@ -961,7 +960,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-12-the-end-and-the-rising.json",
-  "sha": "45d3ba2d1bbde09d",
+  "sha": "c20065f426c56f6a",
   "checked_in": [
    "KJV",
    "ETH",

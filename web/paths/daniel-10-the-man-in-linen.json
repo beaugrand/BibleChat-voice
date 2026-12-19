@@ -3,7 +3,6 @@
  "title": "Daniel 10: the man in linen and the unseen war",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-01-22",
  "anim": {
   "kind": "light"
  },
@@ -929,7 +928,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-10-the-man-in-linen.json",
-  "sha": "d6a2f6e53c1a9d22",
+  "sha": "8c518e29ffb101f8",
   "checked_in": [
    "KJV",
    "ETH",

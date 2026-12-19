@@ -253,19 +253,18 @@ class PathPagesTest(unittest.TestCase):
 
     def test_daniel_has_a_friday_study_for_every_chapter(self):
         idx = {x["id"]: x for x in load(os.path.join(bp.OUT_DIR, "index.json"))}
-        dates = []
         for n, pid in enumerate(DANIEL_FRIDAY, 1):
             self.assertIn(pid, idx, f"Daniel {n}")
             self.assertTrue(idx[pid]["title"].startswith(f"Daniel {n}:"), pid)
             self.assertEqual(idx[pid]["group"], "Friday night Bible study")
             self.assertEqual(idx[pid]["category"], "Bible Study Groups")
             self.assertTrue(os.path.exists(os.path.join(bp.IMG_DIR, pid + ".jpg")), pid)
-            dates.append(idx[pid]["study_date"])
-        for n in range(6, 13):   # the new studies run one Friday after another, in chapter order
-            import datetime
-            d = datetime.date.fromisoformat(dates[n - 1])
-            self.assertEqual(d.weekday(), 4, f"Daniel {n} is not on a Friday")
-        self.assertEqual(dates[6:], sorted(dates[6:]))
+            # Hans, 19 December: no dates. The group cannot know how many chapters it finishes in a night.
+            self.assertNotIn("study_date", idx[pid], pid)
+
+    def test_undated_group_studies_run_in_chapter_order(self):
+        js = read("web", "paths.js")
+        self.assertIn("localeCompare(String(b.title), undefined, {numeric: true})", js[js.index("function groupOrder("):js.index("function groupOrder(") + 700])
 
     def test_bible_study_group_is_one_folder(self):
         # a Bible study group's studies (official and the ones readers make) are one folder, the next study first
@@ -275,7 +274,7 @@ class PathPagesTest(unittest.TestCase):
             self.assertIn(part, js)
         friday = [x for x in load(os.path.join(bp.OUT_DIR, "index.json")) if x.get("group") == "Friday night Bible study"]
         self.assertEqual(sorted(x["id"] for x in friday), sorted(DANIEL_FRIDAY))                 # all twelve chapters of Daniel
-        self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x["study_date"]) and x["read_along"]["label"] == "TS2009" for x in friday))
+        self.assertTrue(all(x["read_along"]["label"] == "TS2009" for x in friday))
         import tempfile
         sys.path.insert(0, os.path.join(ROOT, "web")); import build_share
         with tempfile.TemporaryDirectory() as out:                              # the group's own share page

@@ -3,7 +3,6 @@
  "title": "Daniel 11: the kings of the north and the south",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-01-29",
  "anim": {
   "kind": "stars"
  },
@@ -985,7 +984,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-11-kings-of-the-north-and-south.json",
-  "sha": "1c59cd7171a74ced",
+  "sha": "2abda83dc47942a2",
   "checked_in": [
    "KJV",
    "ETH",

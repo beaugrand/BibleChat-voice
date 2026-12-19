@@ -3,7 +3,6 @@
  "title": "Daniel 1: purposed in his heart",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2026-10-16",
  "anim": {
   "kind": "light"
  },
@@ -799,7 +798,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-1-purposed-in-his-heart.json",
-  "sha": "a3d7a873805ac3ed",
+  "sha": "2a47d9bbf70e4f04",
   "checked_in": [
    "KJV",
    "ETH",

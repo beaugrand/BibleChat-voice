@@ -6,7 +6,6 @@
   "kind": "stars"
  },
  "group": "Friday night Bible study",
- "study_date": "2026-10-23",
  "read_along": {
   "label": "TS2009",
   "url": "https://www.bible.com/bible/316/DAN.{c}.TS2009"
@@ -734,7 +733,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-2-statue-and-stone.json",
-  "sha": "29c58ba890db9cf4",
+  "sha": "02d83d2958ecc36c",
   "checked_in": [
    "KJV",
    "ETH",

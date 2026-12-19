@@ -3,7 +3,6 @@
  "title": "Daniel 8: the ram, the goat and the little horn",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2027-01-08",
  "anim": {
   "kind": "fire"
  },
@@ -930,7 +929,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-8-the-ram-the-goat-and-the-horn.json",
-  "sha": "4f75496c4bab6856",
+  "sha": "e29fb45e7db64d07",
   "checked_in": [
    "KJV",
    "ETH",
