@@ -25,6 +25,12 @@ class LicenseTest(unittest.TestCase):
 
 
 class PagesTest(unittest.TestCase):
+    def test_llms_txt_gives_the_public_connector_address(self):
+        txt = read(os.path.join(ROOT, "web", "llms.txt"))
+        self.assertIn("https://biblechat-voice.onrender.com/mcp", txt)
+        self.assertIn("io.github.beaugrand/biblechat", txt)
+        self.assertNotIn("A public hosted address is not available yet", txt)
+
     def test_llms_txt_for_agents(self):
         txt = read(os.path.join(ROOT, "web", "llms.txt"))
         self.assertTrue(txt.startswith("# BibleChat\n"))
