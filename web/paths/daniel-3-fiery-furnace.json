@@ -3,7 +3,6 @@
  "title": "Daniel 3: the fiery furnace",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2026-10-30",
  "anim": {
   "kind": "fire",
   "x": 27,
@@ -1034,7 +1033,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-3-fiery-furnace.json",
-  "sha": "e6d491b02e6258e9",
+  "sha": "a55496e311a0b123",
   "checked_in": [
    "KJV",
    "ETH",

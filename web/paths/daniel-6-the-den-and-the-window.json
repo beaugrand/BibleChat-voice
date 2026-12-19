@@ -3,7 +3,6 @@
  "title": "Daniel 6: the den and the window",
  "category": "Bible Study Groups",
  "group": "Friday night Bible study",
- "study_date": "2026-12-25",
  "anim": {
   "kind": "light"
  },
@@ -984,7 +983,7 @@
  },
  "built_from": {
   "file": "packaging/paths/daniel-6-the-den-and-the-window.json",
-  "sha": "d1e2f6facd140d5e",
+  "sha": "2298501df2570ac3",
   "checked_in": [
    "KJV",
    "ETH",

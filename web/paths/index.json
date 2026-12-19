@@ -76,7 +76,6 @@
   "verses": 48,
   "minutes": 40,
   "group": "Friday night Bible study",
-  "study_date": "2026-10-16",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -122,7 +121,6 @@
   "verses": 46,
   "minutes": 45,
   "group": "Friday night Bible study",
-  "study_date": "2027-01-22",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -166,7 +164,6 @@
   "verses": 73,
   "minutes": 55,
   "group": "Friday night Bible study",
-  "study_date": "2027-01-29",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -214,7 +211,6 @@
   "verses": 42,
   "minutes": 40,
   "group": "Friday night Bible study",
-  "study_date": "2027-02-05",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -253,7 +249,6 @@
   "verses": 75,
   "minutes": 50,
   "group": "Friday night Bible study",
-  "study_date": "2026-10-23",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/DAN.{c}.TS2009"
@@ -326,7 +321,6 @@
   "verses": 61,
   "minutes": 50,
   "group": "Friday night Bible study",
-  "study_date": "2026-10-30",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -403,7 +397,6 @@
   "verses": 68,
   "minutes": 50,
   "group": "Friday night Bible study",
-  "study_date": "2026-11-06",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -474,7 +467,6 @@
   "verses": 43,
   "minutes": 45,
   "group": "Friday night Bible study",
-  "study_date": "2026-11-13",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -549,7 +541,6 @@
   "verses": 58,
   "minutes": 45,
   "group": "Friday night Bible study",
-  "study_date": "2026-12-25",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -590,7 +581,6 @@
   "verses": 52,
   "minutes": 45,
   "group": "Friday night Bible study",
-  "study_date": "2027-01-01",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -627,7 +617,6 @@
   "verses": 37,
   "minutes": 45,
   "group": "Friday night Bible study",
-  "study_date": "2027-01-08",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -674,7 +663,6 @@
   "verses": 67,
   "minutes": 50,
   "group": "Friday night Bible study",
-  "study_date": "2027-01-15",
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"

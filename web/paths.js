@@ -589,7 +589,7 @@ const BCPaths = (() => {
   /* a group's studies: the next one (today or later) first, then the later ones, then the past ones newest first */
   function groupOrder(ps){
     const t = today(), up = ps.filter(p => day(p.study_date) && day(p.study_date) >= t).sort((a, b) => day(a.study_date) - day(b.study_date));
-    const past = ps.filter(p => !up.includes(p)).sort((a, b) => (day(b.study_date) || 0) - (day(a.study_date) || 0) || String(a.title).localeCompare(b.title));
+    const past = ps.filter(p => !up.includes(p)).sort((a, b) => (day(b.study_date) || 0) - (day(a.study_date) || 0) || String(a.title).localeCompare(String(b.title), undefined, {numeric: true}));   // studies without a date run in order: Daniel 2 before Daniel 10
     return {list: up.concat(past), next: up[0] || null};
   }
   /* the list in topic sections that open and close (which are open is remembered on this phone only) */
