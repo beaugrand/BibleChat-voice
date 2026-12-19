@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.beaugrand/biblechat",
+  "title": "BibleChat",
+  "description": "Real Bible text, Strong's Hebrew and Greek, cross-references and study paths. Read-only, no login.",
+  "version": "1.2.0",
+  "websiteUrl": "https://beaugrand.github.io/BibleChat-voice/",
+  "repository": {
+    "url": "https://github.com/beaugrand/BibleChat-voice",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://biblechat-voice.onrender.com/mcp"
+    }
+  ]
+}
