@@ -1,0 +1,214 @@
+/* BibleChat 📱 The Home feed: Home in two halves. The top half is the two big buttons (Tap and talk, Bible Lens);
+   the bottom half is a deck of cards you swipe sideways, like a feed turned on its side.
+
+   The rules:
+   - The two big buttons stay at the top, big and in the same place. The deck only ever sits under them. (They were
+     made for a person who cannot see well, so nothing here moves them or takes the focus.)
+   - Newest first: today's verse and prayer, what is new in BibleChat, then a mix of study paths, verses and prayers.
+     It keeps loading more as the person swipes, six cards at a time.
+   - The cards that were already on Home (verse of the day, today's prayer, the news, the Bible cover, the rainbow,
+     the Bible Lens tips) are moved into the deck as they are; their own code still draws them.
+   - Everything in a card is real: the "what is new" cards are written by hand in feed.json (each one from the
+     README status list); the verses come from the Bible that is open, the prayers from prayers.json, the study
+     paths from paths/index.json. Nothing is made up and nothing is sent anywhere.
+   - The mix changes each day (a day's order is fixed, so the feed does not jump around while you read).
+   - It stops after 120 cards with "That is today's scroll", and a button back to the talk buttons. No streaks, no
+     red badges, no pressure to come back.
+   - Every card is a normal button or link, large enough to tap. There are ‹ › buttons too, for anyone who cannot swipe.
+     Nothing moves by itself.
+
+   index.html hands this file a small adapter (BCFeed.mount). tests/test_feed.py drives the pure parts in Node. */
+"use strict";
+const BCFeed = (() => {
+  const BATCH = 6, MAX_CARDS = 120, EARLY = 2;   // EARLY: the first 2 streamed cards go in before the news and the Bible cover
+  const PATTERN = ["new", "path", "verse", "prayer", "verse", "path"];
+  let A = null, host = null, sentinel = null, obs = null, data = null, started = false, loading = null;
+  let count = 0, finished = false;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const T = x => (typeof tr === "function" ? tr(x) : x);
+
+  /* ---------- the pure parts ---------- */
+  function seedOf(str){ let h = 2166136261; for(const ch of String(str)){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed){   // a small, steady random generator: the same seed always gives the same numbers
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffle(list, rnd){ const a = list.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  /* the short text of a prayer (a text or a list of lines), cut at a sentence or a word, never in the middle of one */
+  function excerpt(text, max){
+    const s = (Array.isArray(text) ? text.join(" ") : String(text || "")).replace(/\s+/g, " ").trim();
+    max = max || 220;
+    if(s.length <= max) return s;
+    const cut = s.slice(0, max), dot = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    if(dot > max * 0.5) return cut.slice(0, dot + 1);
+    return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\s]+$/, "") + "…";
+  }
+  /* what to show next: a stream that goes round PATTERN. Each kind has its own list; "new" gives the hand-written
+     cards first, newest first, then (once they are all shown) the "try this" cards in the day's order. A list that
+     runs out is shuffled again, so the stream never repeats one card twice in a row and never runs dry. */
+  function makeStream(pools, rnd){
+    const left = {}, last = {};
+    const take = kind => {
+      const p = pools[kind]; if(!p || !p.items.length) return null;
+      if(!left[kind] || !left[kind].length){ left[kind] = (p.firstInOrder && !p.used) ? p.items.slice() : shuffle(p.items, rnd); p.used = true;
+        if(left[kind].length > 1 && last[kind] && left[kind][0].id === last[kind].id) left[kind].push(left[kind].shift()); }   // not the same card twice in a row
+      last[kind] = left[kind].shift(); return last[kind];
+    };
+    let i = 0;
+    return {next(){
+      for(let tries = 0; tries < PATTERN.length; tries++){
+        const kind = PATTERN[i++ % PATTERN.length], item = take(kind);
+        if(item) return {kind, item};
+      }
+      return null;
+    }};
+  }
+
+  /* ---------- the cards ---------- */
+  const when = d => { try{ return new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric"}); }catch(e){ return ""; } };
+  function card(spec){
+    const {kind, item} = spec;
+    if(kind === "new"){
+      const label = item.kind === "new" ? `✨ ${T("New")}${item.date ? " · " + when(item.date) : ""}` : `💡 ${T("Try this")}`;
+      return `<small class="fd-lab">${esc(label)}</small><h3>${esc(item.icon || "")} ${esc(T(item.title))}</h3><p>${esc(T(item.text))}</p>
+        <div class="fd-btns"><button type="button" class="btn" data-act="${esc(item.action.type)}" data-target="${esc(item.action.target || "")}">${esc(T(item.action.label))}</button></div>`;
+    }
+    if(kind === "verse"){
+      return `<small class="fd-lab">📖 ${esc(T("A verse"))}</small><blockquote>${esc(item.text)}</blockquote><p class="fd-ref">${esc(item.label)}</p>
+        <div class="fd-btns"><button type="button" class="btn" data-act="read" data-i="${esc(item.key)}">${esc(T("📖 Read the chapter"))}</button>
+        <button type="button" class="btn" data-act="image" data-i="${esc(item.key)}">${esc(T("🖼 Image"))}</button>
+        <button type="button" class="btn" data-act="ask" data-i="${esc(item.key)}">${esc(T("✨ Ask AI"))}</button></div>`;
+    }
+    if(kind === "prayer"){
+      return `<small class="fd-lab">🙏 ${esc(T("A prayer"))}${item.category ? " · " + esc(item.category) : ""}</small><h3>${esc(item.title)}</h3><p>${esc(excerpt(item.text))}</p>
+        <div class="fd-btns"><button type="button" class="btn" data-act="prayer" data-target="${esc(item.id)}">${esc(T("🙏 Read the prayer"))}</button></div>`;
+    }
+    return "";   // study paths are drawn as the older "post" picture cards
+  }
+  function pathPost(p){
+    const b = document.createElement("button"); b.type = "button"; b.className = "post fd-post";
+    b.innerHTML = `<img src="paths/${esc(p.image)}" width="624" height="416" alt="" loading="lazy"><span><small>📜 ${esc(T("Study Path"))} · ${+p.steps} ${esc(T("steps"))}</small><b>${esc(p.title)}</b><i>${esc(p.share || p.opening_question || "")}</i></span>`;
+    b.dataset.act = "path"; b.dataset.target = p.id;
+    return b;
+  }
+
+  /* ---------- the deck on the page ---------- */
+  let stream = null, verseKeys = {}, anchor = null, early = EARLY;
+  const $ = id => document.getElementById(id);
+  const slide = el => { el.classList.add("slide"); el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "card"); return el; };
+  function wrap(...els){ const d = document.createElement("div"); for(const e of els) if(e) d.appendChild(e); return slide(d); }
+  /* the old Home blocks, moved into the deck: they keep their ids, so the code that draws them still finds them */
+  function adopt(){
+    const q = id => $(id), add = (...els) => { const real = els.filter(Boolean); if(real.length) { const w = wrap(...real); w.dataset.adopted = "1"; host.appendChild(w); return w; } return null; };
+    add(q("votd")); add(q("prayToday"));
+    anchor = add(q("newsCard"));
+    const cover = add(q("homeCover"), document.querySelector("#v-home .homeHint"), q("homeWhere")); if(cover) cover.classList.add("cover-slide");
+    add(q("homeRainbow")); add(q("lensRow"));
+    if(!anchor) anchor = host.firstChild;
+  }
+  function put(el){
+    slide(el);
+    if(early > 0 && anchor){ host.insertBefore(el, anchor); early--; } else host.insertBefore(el, sentinel);
+    count++;
+  }
+  function more(){
+    if(finished || !stream) return;
+    let made = 0, guard = 0;
+    while(made < BATCH && count < MAX_CARDS && guard++ < 40){
+      const spec = stream.next(); if(!spec) break;
+      let el;
+      if(spec.kind === "path"){ el = pathPost(spec.item); }
+      else{
+        if(spec.kind === "verse"){ const t = A.verse(spec.item.ref); if(!t) continue; spec.item = Object.assign({}, spec.item, {text: t.text, label: t.label});
+          verseKeys[spec.item.key] = spec.item; }
+        el = document.createElement("article"); el.className = "fd"; el.innerHTML = card(spec);
+        if(!el.innerHTML.trim()) continue;
+      }
+      put(el); made++;
+    }
+    if(count >= MAX_CARDS || !made){ end(); }
+  }
+  function end(){
+    if(finished) return; finished = true; if(obs) obs.disconnect();
+    const el = document.createElement("article"); el.className = "fd fd-end";
+    el.innerHTML = `<h3>${esc(T("That is today's scroll."))}</h3><p>${esc(T("A new mix waits tomorrow."))}</p>
+      <div class="fd-btns"><button type="button" class="btn primary" data-act="top">${esc(T("↑ Back to Tap and talk"))}</button></div>`;
+    slide(el); host.insertBefore(el, sentinel);
+  }
+  function nudge(dir){
+    const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    host.scrollBy({left: dir * Math.max(200, host.clientWidth * 0.88), behavior: calm ? "auto" : "smooth"});
+  }
+
+  function act(e){
+    const b = e.target.closest("[data-act]"); if(!b || !host.contains(b)) return;
+    const a = b.dataset.act, t = b.dataset.target || "";
+    if(a === "path") return A.openPath(t);
+    if(a === "paths") return A.openPaths();
+    if(a === "prayer") return A.openPrayer(t);
+    if(a === "prayers") return A.openPrayers();
+    if(a === "lens") return A.lens();
+    if(a === "link") return A.link(t);
+    if(a === "top") return A.top();
+    const v = verseKeys[b.dataset.i]; if(!v) return;
+    if(a === "read") return A.read(v.book, v.ch, v.v1);
+    if(a === "image") return A.image(v.book, v.ch, v.v1, v.v2);
+    if(a === "ask") return A.ask(`Help me understand ${v.label}: "${v.text}" What does it mean, and how can I live it out today?`);
+  }
+
+  /* a verse reference from a prayer ("Psalms 91:1-4"): kept to a single chapter and to three verses at most */
+  function verseItems(prayers, parse){
+    const seen = new Set(), out = [];
+    for(const p of prayers) for(const r of (p.refs || [])){
+      const x = parse(r); if(!x || x.v1 === null || x.c1 !== x.c2) continue;
+      const v2 = Math.min(x.v2, x.v1 + 2), key = `${x.book}|${x.c1}|${x.v1}|${v2}`;
+      if(seen.has(key)) continue; seen.add(key);
+      out.push({id: key, key, ref: {book: x.book, ch: x.c1, v1: x.v1, v2}, book: x.book, ch: x.c1, v1: x.v1, v2});
+    }
+    return out;
+  }
+
+  function load(){
+    if(data) return Promise.resolve(data);
+    return loading || (loading = Promise.all([
+      fetch("feed.json").then(r => r.ok ? r.json() : {cards: []}).catch(() => ({cards: []})),
+      fetch("prayers.json").then(r => r.ok ? r.json() : {prayers: []}).catch(() => ({prayers: []})),
+      fetch("paths/index.json").then(r => r.ok ? r.json() : []).catch(() => [])
+    ]).then(([f, p, i]) => { data = {cards: f.cards || [], prayers: p.prayers || [], paths: (i || []).filter(x => !x.group && x.image)}; return data; }));
+  }
+
+  function mount(adapter){
+    A = adapter; host = A.host; if(!host) return;
+    host.setAttribute("role", "region"); host.setAttribute("aria-label", T("Cards: swipe sideways, or use the arrow buttons"));
+    host.tabIndex = 0;
+    host.addEventListener("keydown", e => { if(e.key === "ArrowRight") { nudge(1); e.preventDefault(); } else if(e.key === "ArrowLeft") { nudge(-1); e.preventDefault(); } });
+    const prev = $("deckPrev"), next = $("deckNext");
+    if(prev) prev.onclick = () => nudge(-1);
+    if(next) next.onclick = () => nudge(1);
+    sentinel = document.createElement("div"); sentinel.className = "fd-sentinel"; sentinel.setAttribute("aria-hidden", "true");
+    adopt(); host.appendChild(sentinel);   // the old Home blocks go into the deck straight away, so nothing flashes in the wrong place
+  }
+  /* called when the Bible is ready (and again each time Home is built): starts the feed once */
+  function ready(){
+    if(started || !host || !A) return; started = true;
+    load().then(d => {
+      const day = new Date().toLocaleDateString("en-CA"), rnd = rng(seedOf("bc-feed-" + day));
+      const cards = d.cards.slice().sort((a, b) => (a.kind === "new" ? 0 : 1) - (b.kind === "new" ? 0 : 1) || String(b.date || "").localeCompare(String(a.date || "")));
+      const pools = {
+        new: {items: cards, firstInOrder: true},
+        path: {items: d.paths},
+        prayer: {items: d.prayers},
+        verse: {items: verseItems(d.prayers, r => BCPaths.parseRef(r))}
+      };
+      stream = makeStream(pools, rnd);
+      host.addEventListener("click", act);
+      more();
+      if("IntersectionObserver" in window){
+        obs = new IntersectionObserver(es => { if(es.some(x => x.isIntersecting)) more(); }, {root: host, rootMargin: "0px 600px 0px 600px"});
+        obs.observe(sentinel);
+      }else{ while(!finished && count < MAX_CARDS) more(); }
+    }).catch(() => { started = false; });
+  }
+  return {mount, ready, nudge, excerpt, makeStream, seedOf, rng, shuffle, verseItems, PATTERN, MAX_CARDS, BATCH};
+})();
+if(typeof module !== "undefined") module.exports = BCFeed;
