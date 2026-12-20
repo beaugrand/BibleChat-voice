@@ -443,7 +443,7 @@ const BCPrayers = (() => {
   }
   async function sysShare(){
     const p = S.shareP;
-    try{ await navigator.share({title: p ? p.title : "BibleChat " + T("Prayers"), text: inviteText(p), url: S.shareUrl}); }catch(e){ if(!(e && e.name === "AbortError")) copy(inviteText(p) + "\n" + S.shareUrl); }
+    try{ await navigator.share({title: p ? p.title : "BibleChat " + T("Prayers"), url: S.shareUrl}); /* link only, so AirDrop sends a real link */ }catch(e){ if(!(e && e.name === "AbortError")) copy(inviteText(p) + "\n" + S.shareUrl); }
   }
   function copy(text){
     const done = () => toast(T("Copied"));
