@@ -1536,7 +1536,7 @@ What I want: `;
     if(t.closest(".pv-backlist")){ if(S.view === "share" && S.shareFrom === "series" && S.series) showFolder(S.folderKind || "series", S.series); else showList(); return; }
     if(t.closest(".pv-backpath")){ showPath(S.path.id, S.step); return; }
     if(t.closest(".pv-copy")){ const i = root.querySelector(".pv-url"); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => A.toast("Link copied"), () => { document.execCommand("copy"); A.toast("Link copied"); }); return; }
-    if(t.closest(".pv-sys")){ const p = S.shareP || target("path", S.path); navigator.share({title: p.title, text: shareText(p), url: root.querySelector(".pv-url").value}).catch(() => {}); return; }
+    if(t.closest(".pv-sys")){ const p = S.shareP || target("path", S.path); navigator.share({title: p.title, url: root.querySelector(".pv-url").value}).catch(() => {}); return; } /* link only: with text as well, AirDrop sends a file that opens nothing (Hans, 20 December) */
     const c = t.closest(".pv-card"); if(c){ if(c.classList.contains("pv-quoted")) showQuoted(); else open(c.dataset.id); return; }
     const chip = t.closest(".pv-chip"); if(chip){ S.filter = chip.dataset.f; showList(); return; }
     const jq = t.closest(".pv-jumpquiz"); if(jq){ loadPath(jq.dataset.id).then(p => { S.path = p; S.step = p.steps.length - 1; S.quiz = null; showReflect(); }).catch(() => open(jq.dataset.id)); return; }

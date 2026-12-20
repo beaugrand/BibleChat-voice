@@ -211,5 +211,17 @@ class SharePagesTest(unittest.TestCase):
         self.assertIn("build_study.py site", read(".github", "workflows", "pages.yml"))
 
 
+class SendToSomeoneTest(unittest.TestCase):
+    """"📤 Send to someone" passes the phone only a title and the link. With a sentence as well, AirDrop sends a file
+    that opens nothing (Hans, 20 December)."""
+
+    def test_paths_and_prayers_share_only_the_link(self):
+        paths, prayers = read("web", "paths.js"), read("web", "prayers.js")
+        self.assertIn('navigator.share({title: p.title, url: root.querySelector(".pv-url").value})', paths)
+        self.assertIn('navigator.share({title: p ? p.title : "BibleChat " + T("Prayers"), url: S.shareUrl})', prayers)
+        self.assertNotIn('navigator.share({title: p.title, text: shareText(p), url: root.querySelector(".pv-url").value})', paths)
+        self.assertNotIn("text: inviteText(p), url: S.shareUrl", prayers)
+
+
 if __name__ == "__main__":
     unittest.main()
