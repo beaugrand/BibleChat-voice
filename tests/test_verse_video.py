@@ -96,6 +96,48 @@ class VerseVideoBrowserTest(unittest.TestCase):
             b.close()
         self.assertEqual(errors, [])
 
+    def test_prayer_video_pages_and_words(self):
+        import json
+        errors = []
+        out = os.environ.get("TMPDIR", tempfile.gettempdir())
+        prayers = json.load(open(os.path.join(ROOT, "web", "prayers.json"), encoding="utf-8"))
+        prayers = prayers if isinstance(prayers, list) else prayers["prayers"]
+        written = [x for x in prayers if x.get("text")]
+        longest = max(written, key=lambda x: len(" ".join(x["text"])))
+        picks = [next(x for x in written if x["id"] == "fruit-of-the-spirit"), longest]
+        with base.sync_playwright() as p:
+            b = p.chromium.launch(executable_path=base.CHROME, args=["--no-sandbox"])
+            for n, pr in enumerate(picks):
+                pg = b.new_page(viewport={"width": 390, "height": 780})
+                pg.on("pageerror", lambda e: errors.append(str(e)))
+                pg.add_init_script("try{localStorage.setItem('bc:place', JSON.stringify({bible:%r, book:'Genesis', ch:1}))}catch(e){}" % self.bid)
+                pg.goto("http://127.0.0.1:%d/#/prayers/%s" % (self.port, pr["id"]), wait_until="domcontentloaded")
+                pg.wait_for_selector(".pr-share", state="visible", timeout=20000)
+                pg.click(".pr-share"); pg.wait_for_selector(".pr-vid", state="visible", timeout=10000)
+                pg.click(".pr-vid"); pg.wait_for_selector("#vvDlg:not([hidden]) #vvCanvas", state="visible", timeout=10000)
+                pg.evaluate("cancelAnimationFrame(vv.raf)")
+                sc = pg.evaluate("({dur: vv.scene.dur, pages: vv.scene.pages.length, words: vv.scene.pages.map(x => x.lines.map(l => l.l).join(' ')).join(' '), title: vv.scene.title, link: vv.scene.link})")
+                self.assertEqual(sc["title"], pr["title"])
+                want, got = " ".join(pr["text"]).split(), sc["words"].split()
+                if got[-1] == "\u2026":   # a very long prayer stops after about a minute and points to the link for the rest
+                    self.assertEqual(got[:-2], want[:len(got) - 2], "the words on the video are not the prayer's words")
+                else:
+                    self.assertEqual(got, want, "the words on the video are not the prayer's words")
+                self.assertGreater(sc["dur"], 15, "a whole prayer needs time to be read")
+                self.assertLessEqual(sc["dur"], 62)
+                self.assertTrue(sc["link"])
+                if n == 0:
+                    self.assertGreaterEqual(sc["pages"], 2)
+                    first = pg.evaluate("vv.scene.pages[0].t0 + 3"); last = pg.evaluate("vv.scene.tEnd - 0.2")
+                    sigs = []
+                    for t in (0, first, last):
+                        sigs.append(pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'); vvFrame(c.getContext('2d'), vv.scene, t); return c.toDataURL('image/jpeg', .5); }", t))
+                        pg.query_selector("#vvCanvas").screenshot(path=os.path.join(out, "prayer_video_%d.png" % len(sigs)))
+                    self.assertEqual(len(set(sigs)), 3, "the pictures do not change over the video")
+                pg.close()
+            b.close()
+        self.assertEqual(errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()
