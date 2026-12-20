@@ -1,0 +1,2189 @@
+{
+ "id": "watch-and-be-ready",
+ "title": "Watch and be ready: Matthew 24 and 25",
+ "category": "Prophecy",
+ "red_letters": true,
+ "anim": {
+  "kind": "fire",
+  "x": 58,
+  "y": 56,
+  "s": 12
+ },
+ "share": "Matthew 24 and 25 read whole: the signs, enduring to the end, and four pictures of being ready when He comes.",
+ "opening_question": "When the disciples asked Yeshua for the sign of His coming, He answered with two whole chapters, Matthew 24 and 25. Read them step by step: what He said would come, how to endure, and four pictures of being ready: the servant, the ten virgins, the talents, and the sheep and the goats. Where Christians read a verse in different ways, each reading is named and no verdict is given.",
+ "required_refs": [
+  "Matthew 24:1-51",
+  "Matthew 25:1-46",
+  "Daniel 12:11",
+  "Luke 21:20-24",
+  "Luke 21:34-36"
+ ],
+ "words": [
+  "G4105",
+  "G5278",
+  "G3952",
+  "G1127",
+  "G2092",
+  "G5429",
+  "G4103",
+  "G166"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "The disciples asked, \"what shall be the sign of thy coming, and of the end of the world?\" What is the first thing Yeshua told them, and what does He call wars, famines and earthquakes?",
+   "apply": "Where am I most easily led astray: by a voice that comes in His name, or by fear when I hear of wars?",
+   "refs": [
+    "Matthew 24:1-8"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G4105",
+     "G5604",
+     "G3952"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"deceive\" is planao. Strong's: \"roam (from safety, truth, or virtue)\". The King James also translates it \"go astray\", \"err\" and \"wander\".",
+     "refs": [
+      "Matthew 24:4"
+     ],
+     "strongs": [
+      "G4105"
+     ]
+    },
+    {
+     "text": "\"sorrows\" is odin, \"a pang or throe, especially of childbirth\". Wars, famines and earthquakes are \"the beginning\" of these pains, and \"the end is not yet\".",
+     "refs": [
+      "Matthew 24:6-8"
+     ],
+     "strongs": [
+      "G5604"
+     ]
+    },
+    {
+     "text": "\"coming\" in verse 3 is parousia, \"a being near, i.e. advent\". Yeshua uses the same word for His coming in verses 27, 37 and 39.",
+     "refs": [
+      "Matthew 24:3",
+      "Matthew 24:27",
+      "Matthew 24:37",
+      "Matthew 24:39"
+     ],
+     "strongs": [
+      "G3952"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What will be done to His disciples, what happens to \"the love of many\", and who \"shall be saved\"? What must happen before the end comes?",
+   "apply": "What is cooling my love right now, and what would help me endure to the end?",
+   "refs": [
+    "Matthew 24:9-14"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G5278",
+     "G4624",
+     "G5594"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"endure\" is hypomeno, \"to stay under (behind), i.e. remain\". Strong's adds: \"bear (trials), have fortitude, persevere\".",
+     "refs": [
+      "Matthew 24:13"
+     ],
+     "strongs": [
+      "G5278"
+     ]
+    },
+    {
+     "text": "\"offended\" in verse 10 is skandalizo, \"to entrap, i.e. trip up\". Then they \"betray one another\" and \"hate one another\".",
+     "refs": [
+      "Matthew 24:10"
+     ],
+     "strongs": [
+      "G4624"
+     ]
+    },
+    {
+     "text": "\"wax cold\" is psucho, \"to breathe\", and so \"to chill\". The love that grows cold is agape.",
+     "refs": [
+      "Matthew 24:12"
+     ],
+     "strongs": [
+      "G5594",
+      "G26"
+     ]
+    },
+    {
+     "text": "Before the end, \"this gospel of the kingdom shall be preached in all the world for a witness unto all nations\".",
+     "refs": [
+      "Matthew 24:14"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What will they see \"stand in the holy place\", what must those in Judaea do, and how is the coming of the Son of man different from a Christ in \"the desert\" or in \"the secret chambers\"?",
+   "apply": "If someone told me Christ is here or there, do I know His words well enough to \"believe it not\"?",
+   "refs": [
+    "Matthew 24:15-28",
+    "Daniel 12:11",
+    "Luke 21:20-24"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G946",
+     "G2050",
+     "G2347"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"the abomination of desolation\" is bdelygma and eremosis: \"a detestation\" and \"despoliation\". Yeshua says it was \"spoken of by Daniel the prophet\". Daniel 12:11 speaks of \"the abomination that maketh desolate\".",
+     "refs": [
+      "Matthew 24:15",
+      "Daniel 12:11"
+     ],
+     "strongs": [
+      "G946",
+      "G2050"
+     ]
+    },
+    {
+     "text": "Where Matthew says \"the abomination of desolation\", Luke says \"Jerusalem compassed with armies\". Some read these verses as fulfilled when Rome destroyed Jerusalem and the temple in AD 70; others as still to come before His return; others as both.",
+     "refs": [
+      "Matthew 24:15",
+      "Luke 21:20"
+     ]
+    },
+    {
+     "text": "\"tribulation\" in verse 21 is thlipsis, \"pressure\". The King James also gives \"anguish\" and \"persecution\".",
+     "refs": [
+      "Matthew 24:21"
+     ],
+     "strongs": [
+      "G2347"
+     ]
+    },
+    {
+     "text": "Against those who say \"he is in the desert\", Yeshua says: \"as the lightning cometh out of the east, and shineth even unto the west; so shall also the coming of the Son of man be\".",
+     "refs": [
+      "Matthew 24:26-27"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What happens \"Immediately after the tribulation of those days\"? What does the fig tree teach, and what did Yeshua say \"shall not pass away\"?",
+   "apply": "When I read the news, am I trying to guess a date, or learning that \"it is near, even at the doors\" and getting ready?",
+   "refs": [
+    "Matthew 24:29-35"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G1588",
+     "G1074"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"elect\" is eklektos, \"select\"; the King James also says \"chosen\". The same word is in verses 22, 24 and 31: the days are shortened \"for the elect's sake\", and the angels \"gather together his elect\".",
+     "refs": [
+      "Matthew 24:22",
+      "Matthew 24:24",
+      "Matthew 24:31"
+     ],
+     "strongs": [
+      "G1588"
+     ]
+    },
+    {
+     "text": "\"generation\" in verse 34 is genea, \"a generation; by implication, an age\". Christians read \"This generation\" in different ways: the people living when Yeshua spoke, the generation that sees these signs, or the Jewish people as a whole.",
+     "refs": [
+      "Matthew 24:34"
+     ],
+     "strongs": [
+      "G1074"
+     ]
+    },
+    {
+     "text": "The fig tree shows that summer is near; Yeshua's words are surer still: \"Heaven and earth shall pass away\", but His words \"shall not pass away\".",
+     "refs": [
+      "Matthew 24:32",
+      "Matthew 24:35"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who knows \"that day and hour\"? What were people doing \"in the days that were before the flood\", and what does Yeshua tell us to do?",
+   "apply": "If He came this very hour, what would I want to have done differently today?",
+   "refs": [
+    "Matthew 24:36-44",
+    "Luke 21:34-36"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G1127",
+     "G2092"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"Watch\" is gregoreuo, \"to keep awake\". The King James words for it are \"be vigilant, wake\" and \"watch\".",
+     "refs": [
+      "Matthew 24:42"
+     ],
+     "strongs": [
+      "G1127"
+     ]
+    },
+    {
+     "text": "\"ready\" in verse 44 is hetoimos, \"adjusted, i.e. ready\"; the King James also translates it \"prepared\".",
+     "refs": [
+      "Matthew 24:44"
+     ],
+     "strongs": [
+      "G2092"
+     ]
+    },
+    {
+     "text": "Before the flood they were \"eating and drinking, marrying and giving in marriage\", and \"knew not until the flood came\".",
+     "refs": [
+      "Matthew 24:38-39"
+     ]
+    },
+    {
+     "text": "Luke adds: \"take heed to yourselves, lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life\", and \"Watch ye therefore, and pray always\".",
+     "refs": [
+      "Luke 21:34",
+      "Luke 21:36"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What is the \"faithful and wise servant\" doing when his lord comes, and what does the \"evil servant\" say in his heart?",
+   "apply": "Who has He given me to feed and care for while I wait, and am I doing it?",
+   "refs": [
+    "Matthew 24:45-51"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G4103",
+     "G5429"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"faithful\" is pistos, \"trustworthy\"; \"wise\" is phronimos, \"thoughtful\" or \"discreet\". The same word \"wise\" is used for the five wise virgins in Matthew 25:2.",
+     "refs": [
+      "Matthew 24:45",
+      "Matthew 25:2"
+     ],
+     "strongs": [
+      "G4103",
+      "G5429"
+     ]
+    },
+    {
+     "text": "The evil servant does not say his lord will never come. He says \"My lord delayeth his coming\", and then begins \"to smite his fellowservants, and to eat and drink with the drunken\".",
+     "refs": [
+      "Matthew 24:48-49"
+     ]
+    },
+    {
+     "text": "The servant is not blessed for guessing the hour, but for what his lord finds: \"Blessed is that servant\" whom he \"shall find so doing\".",
+     "refs": [
+      "Matthew 24:46"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did the wise virgins take that the foolish did not, what happened \"at midnight\", and what did the bridegroom say to those who came afterward?",
+   "apply": "What is the oil in my life that no one can lend me at the last moment, and am I keeping it full?",
+   "refs": [
+    "Matthew 25:1-13"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G5429",
+     "G3474",
+     "G2092"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"foolish\" is moros, \"heedless\"; \"wise\" is phronimos, the same word as for the faithful servant in Matthew 24:45.",
+     "refs": [
+      "Matthew 25:2",
+      "Matthew 24:45"
+     ],
+     "strongs": [
+      "G3474",
+      "G5429"
+     ]
+    },
+    {
+     "text": "All ten \"slumbered and slept\". What set them apart was that \"the wise took oil in their vessels with their lamps\".",
+     "refs": [
+      "Matthew 25:4-5"
+     ]
+    },
+    {
+     "text": "\"they that were ready went in with him to the marriage\". Ready is hetoimos, the same word as \"be ye also ready\" in Matthew 24:44.",
+     "refs": [
+      "Matthew 25:10",
+      "Matthew 24:44"
+     ],
+     "strongs": [
+      "G2092"
+     ]
+    },
+    {
+     "text": "Christians read the oil in different ways: the Holy Spirit, faith, good works, or a life truly prepared. The parable itself ends: \"Watch therefore, for ye know neither the day nor the hour\".",
+     "refs": [
+      "Matthew 25:13"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did each servant do with the talents he was given? What did the lord say to the two who gained more, and to the one who hid his talent?",
+   "apply": "What has He put in my hands, and am I hiding any of it in the earth because I am afraid?",
+   "refs": [
+    "Matthew 25:14-30"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G5007",
+     "G4103"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "A talent, talanton, was \"a certain weight\", a sum of money. Each servant got \"according to his several ability\".",
+     "refs": [
+      "Matthew 25:15"
+     ],
+     "strongs": [
+      "G5007"
+     ]
+    },
+    {
+     "text": "The servant with five and the servant with two hear the same words: \"Well done, good and faithful servant\".",
+     "refs": [
+      "Matthew 25:21",
+      "Matthew 25:23"
+     ]
+    },
+    {
+     "text": "The third servant says \"I was afraid\". His lord calls him \"wicked and slothful\".",
+     "refs": [
+      "Matthew 25:25-26"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "When the Son of man sits \"upon the throne of his glory\", what does He name when He separates the sheep from the goats, and what did neither group know?",
+   "apply": "Who near me is hungry, a stranger, sick or in prison, and what will I do for them this week?",
+   "refs": [
+    "Matthew 25:31-46"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G1247",
+     "G166",
+     "G80"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Both groups ask the same question: \"Lord, when saw we thee\".",
+     "refs": [
+      "Matthew 25:37",
+      "Matthew 25:44"
+     ]
+    },
+    {
+     "text": "\"minister\" in verse 44 is diakoneo, \"to be an attendant, i.e. wait upon\".",
+     "refs": [
+      "Matthew 25:44"
+     ],
+     "strongs": [
+      "G1247"
+     ]
+    },
+    {
+     "text": "\"everlasting punishment\" and \"life eternal\" in verse 46 use the same Greek word, aionios, \"perpetual\".",
+     "refs": [
+      "Matthew 25:46"
+     ],
+     "strongs": [
+      "G166"
+     ]
+    },
+    {
+     "text": "Christians read \"the least of these my brethren\" in different ways: His disciples (in Matthew 12:49-50 He calls them \"my brethren\"), the Jewish people, or anyone in need.",
+     "refs": [
+      "Matthew 25:40",
+      "Matthew 12:49-50"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"Take heed that no man deceive you\"",
+   "refs": [
+    "Matthew 24:4"
+   ]
+  },
+  {
+   "text": "\"he that shall endure unto the end, the same shall be saved\"",
+   "refs": [
+    "Matthew 24:13"
+   ]
+  },
+  {
+   "text": "\"Heaven and earth shall pass away, but my words shall not pass away\"",
+   "refs": [
+    "Matthew 24:35"
+   ]
+  },
+  {
+   "text": "\"Watch therefore: for ye know not what hour your Lord doth come\" ... \"Therefore be ye also ready\"",
+   "refs": [
+    "Matthew 24:42",
+    "Matthew 24:44"
+   ]
+  },
+  {
+   "text": "\"Blessed is that servant, whom his lord when he cometh shall find so doing\"",
+   "refs": [
+    "Matthew 24:46"
+   ]
+  },
+  {
+   "text": "\"Well done, good and faithful servant\"",
+   "refs": [
+    "Matthew 25:23"
+   ]
+  },
+  {
+   "text": "\"Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me\"",
+   "refs": [
+    "Matthew 25:40"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verse says \"Take heed that no man deceive you\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Matthew 24:4"
+   ],
+   "signals": {
+    "xref": 17,
+    "votes": 186,
+    "word": "G4105",
+    "word_count": 4,
+    "differ": 0.663,
+    "quoted": null
+   },
+   "why": [
+    "17 cross-references point here",
+    "The Greek word planáō (G4105) is in 4 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.6751
+  },
+  {
+   "q": "What does Yeshua call wars, famines, pestilences and earthquakes?",
+   "type": "multiple_choice",
+   "options": [
+    "The beginning of sorrows",
+    "The end of the world",
+    "The sign of His coming",
+    "The great tribulation"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 24:8"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "beginning"
+   },
+   "signals": {
+    "xref": 4,
+    "votes": 24,
+    "word": "G5604",
+    "word_count": 1,
+    "differ": 0.329,
+    "quoted": null
+   },
+   "why": [
+    "4 cross-references point here"
+   ],
+   "score": 0.3531
+  },
+  {
+   "q": "Fill in the word: \"But he that shall ___ unto the end, the same shall be saved.\"",
+   "type": "fill_word",
+   "ref": "Matthew 24:13",
+   "bible": "KJV",
+   "word": "endure",
+   "answer_refs": [
+    "Matthew 24:13"
+   ],
+   "signals": {
+    "xref": 25,
+    "votes": 348,
+    "word": "G5278",
+    "word_count": 1,
+    "differ": 0.535,
+    "quoted": null
+   },
+   "why": [
+    "25 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.6025
+  },
+  {
+   "q": "Because iniquity shall abound, what shall wax cold?",
+   "type": "multiple_choice",
+   "options": [
+    "The love of many",
+    "The faith of the elect",
+    "The hearts of kings",
+    "The waters of the sea"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 24:12"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "love"
+   },
+   "signals": {
+    "xref": 9,
+    "votes": 111,
+    "word": "G5594",
+    "word_count": 1,
+    "differ": 0.574,
+    "quoted": null
+   },
+   "why": [
+    "9 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5269
+  },
+  {
+   "q": "Which verse says the gospel of the kingdom shall be preached \"for a witness unto all nations\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Matthew 24:14"
+   ],
+   "signals": {
+    "xref": 18,
+    "votes": 146,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.323,
+    "quoted": null
+   },
+   "why": [
+    "18 cross-references point here"
+   ],
+   "score": 0.4554
+  },
+  {
+   "q": "How will the coming of the Son of man be, according to Matthew 24:27?",
+   "type": "multiple_choice",
+   "options": [
+    "As the lightning from the east to the west",
+    "In the secret chambers",
+    "In the desert",
+    "As a whisper in the night"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 24:27"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "lightning"
+   },
+   "signals": {
+    "xref": 13,
+    "votes": 79,
+    "word": "G3952",
+    "word_count": 5,
+    "differ": 0.422,
+    "quoted": null
+   },
+   "why": [
+    "13 cross-references point here",
+    "The Greek word parousía (G3952) is in 5 verses of this path"
+   ],
+   "score": 0.5803
+  },
+  {
+   "q": "Which verse says \"Heaven and earth shall pass away, but my words shall not pass away\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Matthew 24:35"
+   ],
+   "signals": {
+    "xref": 56,
+    "votes": 764,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.232,
+    "quoted": null
+   },
+   "why": [
+    "56 cross-references point here"
+   ],
+   "score": 0.508
+  },
+  {
+   "q": "Fill in the word: \"___ therefore: for ye know not what hour your Lord doth come.\"",
+   "type": "fill_word",
+   "ref": "Matthew 24:42",
+   "bible": "KJV",
+   "word": "Watch",
+   "answer_refs": [
+    "Matthew 24:42"
+   ],
+   "signals": {
+    "xref": 26,
+    "votes": 371,
+    "word": "G1127",
+    "word_count": 3,
+    "differ": 0.631,
+    "quoted": null
+   },
+   "why": [
+    "26 cross-references point here",
+    "The Greek word grēgoreúō (G1127) is in 3 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.6896
+  },
+  {
+   "q": "What does the evil servant say in his heart?",
+   "type": "multiple_choice",
+   "options": [
+    "My lord delayeth his coming",
+    "My lord is a hard man",
+    "My lord will never come",
+    "I know not my lord"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 24:48"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "delayeth"
+   },
+   "signals": {
+    "xref": 22,
+    "votes": 128,
+    "word": null,
+    "word_count": 0,
+    "differ": 0.622,
+    "quoted": null
+   },
+   "why": [
+    "22 cross-references point here",
+    "Translations differ here"
+   ],
+   "score": 0.5204
+  },
+  {
+   "q": "What did the wise virgins take that the foolish did not?",
+   "type": "multiple_choice",
+   "options": [
+    "Oil in their vessels",
+    "Extra lamps",
+    "Bread for the night",
+    "A gift for the bridegroom"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 25:4"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "oil"
+   },
+   "signals": {
+    "xref": 15,
+    "votes": 86,
+    "word": "G5429",
+    "word_count": 5,
+    "differ": 0.205,
+    "quoted": null
+   },
+   "why": [
+    "15 cross-references point here",
+    "The Greek word phrónimos (G5429) is in 5 verses of this path"
+   ],
+   "score": 0.5324
+  },
+  {
+   "q": "Fill in the word: \"and they that were ___ went in with him to the marriage: and the door was shut.\"",
+   "type": "fill_word",
+   "ref": "Matthew 25:10",
+   "bible": "KJV",
+   "word": "ready",
+   "answer_refs": [
+    "Matthew 25:10"
+   ],
+   "signals": {
+    "xref": 24,
+    "votes": 158,
+    "word": "G2092",
+    "word_count": 2,
+    "differ": 0.355,
+    "quoted": null
+   },
+   "why": [
+    "24 cross-references point here",
+    "The Greek word hétoimos (G2092) is in 2 verses of this path"
+   ],
+   "score": 0.5276
+  },
+  {
+   "q": "Why did the servant with one talent hide it in the earth?",
+   "type": "multiple_choice",
+   "options": [
+    "He was afraid",
+    "He lost it",
+    "His lord told him to",
+    "He wanted to keep it safe for the poor"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 25:25"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "afraid"
+   },
+   "signals": {
+    "xref": 11,
+    "votes": 88,
+    "word": "G5007",
+    "word_count": 15,
+    "differ": 0.569,
+    "quoted": null
+   },
+   "why": [
+    "11 cross-references point here",
+    "The Greek word tálanton (G5007) is in 15 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.8292
+  },
+  {
+   "q": "Which verse says \"Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Matthew 25:40"
+   ],
+   "signals": {
+    "xref": 81,
+    "votes": 828,
+    "word": "G80",
+    "word_count": 2,
+    "differ": 0.604,
+    "quoted": null
+   },
+   "why": [
+    "81 cross-references point here",
+    "The Greek word adelphós (G80) is in 2 verses of this path",
+    "Translations differ here"
+   ],
+   "score": 0.6593
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "Strong's",
+  "OpenBible cross-references",
+  "Scofield (1917)",
+  "Matthew Henry"
+ ],
+ "verse_count": 106,
+ "image": "img/watch-and-be-ready.jpg",
+ "labels": {
+  "scofield": "Commentary (Scofield, 1917)",
+  "henry": "Commentary (Matthew Henry, Concise)"
+ },
+ "built_from": {
+  "file": "packaging/paths/watch-and-be-ready.json",
+  "sha": "48c084637262b883",
+  "checked_in": [
+   "KJV",
+   "ETH",
+   "BSB"
+  ]
+ },
+ "red": {
+  "Luke 21:20": [
+   {
+    "n": 101,
+    "h": 3080071322,
+    "s": [
+     [
+      0,
+      101
+     ]
+    ]
+   }
+  ],
+  "Luke 21:21": [
+   {
+    "n": 170,
+    "h": 4028358101,
+    "s": [
+     [
+      0,
+      170
+     ]
+    ]
+   }
+  ],
+  "Luke 21:22": [
+   {
+    "n": 87,
+    "h": 2696705953,
+    "s": [
+     [
+      0,
+      87
+     ]
+    ]
+   }
+  ],
+  "Luke 21:23": [
+   {
+    "n": 156,
+    "h": 1951440779,
+    "s": [
+     [
+      0,
+      156
+     ]
+    ]
+   }
+  ],
+  "Luke 21:24": [
+   {
+    "n": 192,
+    "h": 4211132416,
+    "s": [
+     [
+      0,
+      192
+     ]
+    ]
+   }
+  ],
+  "Luke 21:34": [
+   {
+    "n": 170,
+    "h": 708398010,
+    "s": [
+     [
+      0,
+      170
+     ]
+    ]
+   }
+  ],
+  "Luke 21:35": [
+   {
+    "n": 83,
+    "h": 116957242,
+    "s": [
+     [
+      0,
+      83
+     ]
+    ]
+   }
+  ],
+  "Luke 21:36": [
+   {
+    "n": 156,
+    "h": 692704941,
+    "s": [
+     [
+      0,
+      156
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:1": [
+   {
+    "n": 124,
+    "h": 361121042,
+    "s": [
+     [
+      0,
+      124
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:2": [
+   {
+    "n": 161,
+    "h": 1410625851,
+    "s": [
+     [
+      0,
+      161
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:4": [
+   {
+    "n": 73,
+    "h": 1602665832,
+    "s": [
+     [
+      39,
+      73
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:5": [
+   {
+    "n": 76,
+    "h": 7162740,
+    "s": [
+     [
+      0,
+      76
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:6": [
+   {
+    "n": 139,
+    "h": 2424423512,
+    "s": [
+     [
+      0,
+      139
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:7": [
+   {
+    "n": 146,
+    "h": 1975025554,
+    "s": [
+     [
+      0,
+      146
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:8": [
+   {
+    "n": 39,
+    "h": 2035429815,
+    "s": [
+     [
+      0,
+      39
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:9": [
+   {
+    "n": 124,
+    "h": 4250962267,
+    "s": [
+     [
+      0,
+      124
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:10": [
+   {
+    "n": 90,
+    "h": 3838513575,
+    "s": [
+     [
+      0,
+      90
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:11": [
+   {
+    "n": 59,
+    "h": 2637624735,
+    "s": [
+     [
+      0,
+      59
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:12": [
+   {
+    "n": 67,
+    "h": 2451941246,
+    "s": [
+     [
+      0,
+      67
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:13": [
+   {
+    "n": 63,
+    "h": 1348892032,
+    "s": [
+     [
+      0,
+      63
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:14": [
+   {
+    "n": 126,
+    "h": 371857550,
+    "s": [
+     [
+      0,
+      126
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:15": [
+   {
+    "n": 153,
+    "h": 3702107593,
+    "s": [
+     [
+      0,
+      153
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:16": [
+   {
+    "n": 57,
+    "h": 3527231627,
+    "s": [
+     [
+      0,
+      57
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:17": [
+   {
+    "n": 82,
+    "h": 302729616,
+    "s": [
+     [
+      0,
+      82
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:18": [
+   {
+    "n": 70,
+    "h": 2125154495,
+    "s": [
+     [
+      0,
+      70
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:19": [
+   {
+    "n": 80,
+    "h": 2683566948,
+    "s": [
+     [
+      0,
+      80
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:20": [
+   {
+    "n": 78,
+    "h": 1750180639,
+    "s": [
+     [
+      0,
+      78
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:21": [
+   {
+    "n": 122,
+    "h": 291197038,
+    "s": [
+     [
+      0,
+      122
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:22": [
+   {
+    "n": 130,
+    "h": 3114821134,
+    "s": [
+     [
+      0,
+      130
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:23": [
+   {
+    "n": 81,
+    "h": 1658623545,
+    "s": [
+     [
+      0,
+      81
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:24": [
+   {
+    "n": 167,
+    "h": 707641357,
+    "s": [
+     [
+      0,
+      167
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:25": [
+   {
+    "n": 31,
+    "h": 2883600395,
+    "s": [
+     [
+      0,
+      31
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:26": [
+   {
+    "n": 134,
+    "h": 4154984653,
+    "s": [
+     [
+      0,
+      134
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:27": [
+   {
+    "n": 123,
+    "h": 139968624,
+    "s": [
+     [
+      0,
+      123
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:28": [
+   {
+    "n": 75,
+    "h": 869632411,
+    "s": [
+     [
+      0,
+      75
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:29": [
+   {
+    "n": 198,
+    "h": 1259172856,
+    "s": [
+     [
+      0,
+      198
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:30": [
+   {
+    "n": 202,
+    "h": 1993591656,
+    "s": [
+     [
+      0,
+      202
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:31": [
+   {
+    "n": 160,
+    "h": 1329086253,
+    "s": [
+     [
+      0,
+      160
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:32": [
+   {
+    "n": 122,
+    "h": 2677631447,
+    "s": [
+     [
+      0,
+      122
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:33": [
+   {
+    "n": 92,
+    "h": 207075644,
+    "s": [
+     [
+      0,
+      92
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:34": [
+   {
+    "n": 90,
+    "h": 3031586263,
+    "s": [
+     [
+      0,
+      90
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:35": [
+   {
+    "n": 67,
+    "h": 176640390,
+    "s": [
+     [
+      0,
+      67
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:36": [
+   {
+    "n": 90,
+    "h": 3801586576,
+    "s": [
+     [
+      0,
+      90
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:37": [
+   {
+    "n": 75,
+    "h": 3485609723,
+    "s": [
+     [
+      0,
+      75
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:38": [
+   {
+    "n": 154,
+    "h": 3039032984,
+    "s": [
+     [
+      0,
+      154
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:39": [
+   {
+    "n": 105,
+    "h": 2832302266,
+    "s": [
+     [
+      0,
+      105
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:40": [
+   {
+    "n": 75,
+    "h": 88502748,
+    "s": [
+     [
+      0,
+      75
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:41": [
+   {
+    "n": 84,
+    "h": 1213887079,
+    "s": [
+     [
+      0,
+      84
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:42": [
+   {
+    "n": 63,
+    "h": 2689314946,
+    "s": [
+     [
+      0,
+      63
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:43": [
+   {
+    "n": 171,
+    "h": 548517788,
+    "s": [
+     [
+      0,
+      171
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:44": [
+   {
+    "n": 86,
+    "h": 2489388749,
+    "s": [
+     [
+      0,
+      86
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:45": [
+   {
+    "n": 123,
+    "h": 1275584813,
+    "s": [
+     [
+      0,
+      123
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:46": [
+   {
+    "n": 74,
+    "h": 1848975758,
+    "s": [
+     [
+      0,
+      74
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:47": [
+   {
+    "n": 71,
+    "h": 2813665238,
+    "s": [
+     [
+      0,
+      71
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:48": [
+   {
+    "n": 81,
+    "h": 403488713,
+    "s": [
+     [
+      0,
+      81
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:49": [
+   {
+    "n": 83,
+    "h": 1472133631,
+    "s": [
+     [
+      0,
+      83
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:50": [
+   {
+    "n": 113,
+    "h": 569990778,
+    "s": [
+     [
+      0,
+      113
+     ]
+    ]
+   }
+  ],
+  "Matthew 24:51": [
+   {
+    "n": 121,
+    "h": 3569816623,
+    "s": [
+     [
+      0,
+      121
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:1": [
+   {
+    "n": 124,
+    "h": 1788768730,
+    "s": [
+     [
+      0,
+      124
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:2": [
+   {
+    "n": 50,
+    "h": 4177393370,
+    "s": [
+     [
+      0,
+      50
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:3": [
+   {
+    "n": 67,
+    "h": 2363315666,
+    "s": [
+     [
+      0,
+      67
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:4": [
+   {
+    "n": 56,
+    "h": 1381565607,
+    "s": [
+     [
+      0,
+      56
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:5": [
+   {
+    "n": 59,
+    "h": 2757735315,
+    "s": [
+     [
+      0,
+      59
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:6": [
+   {
+    "n": 91,
+    "h": 1215467212,
+    "s": [
+     [
+      0,
+      91
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:7": [
+   {
+    "n": 54,
+    "h": 1922892896,
+    "s": [
+     [
+      0,
+      54
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:8": [
+   {
+    "n": 84,
+    "h": 3479692910,
+    "s": [
+     [
+      0,
+      84
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:9": [
+   {
+    "n": 139,
+    "h": 1239486922,
+    "s": [
+     [
+      0,
+      139
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:10": [
+   {
+    "n": 130,
+    "h": 794847498,
+    "s": [
+     [
+      0,
+      130
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:11": [
+   {
+    "n": 70,
+    "h": 2179481479,
+    "s": [
+     [
+      0,
+      70
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:12": [
+   {
+    "n": 64,
+    "h": 1534619966,
+    "s": [
+     [
+      0,
+      64
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:13": [
+   {
+    "n": 88,
+    "h": 550355868,
+    "s": [
+     [
+      0,
+      88
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:14": [
+   {
+    "n": 132,
+    "h": 3407353175,
+    "s": [
+     [
+      0,
+      132
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:15": [
+   {
+    "n": 151,
+    "h": 2591721624,
+    "s": [
+     [
+      0,
+      151
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:16": [
+   {
+    "n": 107,
+    "h": 2785682661,
+    "s": [
+     [
+      0,
+      107
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:17": [
+   {
+    "n": 64,
+    "h": 1123154349,
+    "s": [
+     [
+      0,
+      64
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:18": [
+   {
+    "n": 84,
+    "h": 1470179906,
+    "s": [
+     [
+      0,
+      84
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:19": [
+   {
+    "n": 77,
+    "h": 2089242893,
+    "s": [
+     [
+      0,
+      77
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:20": [
+   {
+    "n": 183,
+    "h": 3244362669,
+    "s": [
+     [
+      0,
+      183
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:21": [
+   {
+    "n": 187,
+    "h": 2482049645,
+    "s": [
+     [
+      0,
+      187
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:22": [
+   {
+    "n": 149,
+    "h": 1583225270,
+    "s": [
+     [
+      0,
+      149
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:23": [
+   {
+    "n": 182,
+    "h": 2279156298,
+    "s": [
+     [
+      0,
+      182
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:24": [
+   {
+    "n": 178,
+    "h": 3841250339,
+    "s": [
+     [
+      0,
+      178
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:25": [
+   {
+    "n": 94,
+    "h": 3690442931,
+    "s": [
+     [
+      0,
+      94
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:26": [
+   {
+    "n": 151,
+    "h": 90103880,
+    "s": [
+     [
+      0,
+      151
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:27": [
+   {
+    "n": 129,
+    "h": 4203536432,
+    "s": [
+     [
+      0,
+      129
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:28": [
+   {
+    "n": 80,
+    "h": 3038826086,
+    "s": [
+     [
+      0,
+      80
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:29": [
+   {
+    "n": 145,
+    "h": 1148554346,
+    "s": [
+     [
+      0,
+      145
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:30": [
+   {
+    "n": 103,
+    "h": 4109890887,
+    "s": [
+     [
+      0,
+      103
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:31": [
+   {
+    "n": 126,
+    "h": 257917875,
+    "s": [
+     [
+      0,
+      126
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:32": [
+   {
+    "n": 139,
+    "h": 1135437418,
+    "s": [
+     [
+      0,
+      139
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:33": [
+   {
+    "n": 72,
+    "h": 4198894308,
+    "s": [
+     [
+      0,
+      72
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:34": [
+   {
+    "n": 154,
+    "h": 1762509708,
+    "s": [
+     [
+      0,
+      154
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:35": [
+   {
+    "n": 116,
+    "h": 3769959944,
+    "s": [
+     [
+      0,
+      116
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:36": [
+   {
+    "n": 94,
+    "h": 4187374670,
+    "s": [
+     [
+      0,
+      94
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:37": [
+   {
+    "n": 126,
+    "h": 1028643892,
+    "s": [
+     [
+      0,
+      126
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:38": [
+   {
+    "n": 74,
+    "h": 1925267292,
+    "s": [
+     [
+      0,
+      74
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:39": [
+   {
+    "n": 59,
+    "h": 1163567978,
+    "s": [
+     [
+      0,
+      59
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:40": [
+   {
+    "n": 164,
+    "h": 3695678801,
+    "s": [
+     [
+      0,
+      164
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:41": [
+   {
+    "n": 139,
+    "h": 1040929961,
+    "s": [
+     [
+      0,
+      139
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:42": [
+   {
+    "n": 85,
+    "h": 1370703190,
+    "s": [
+     [
+      0,
+      85
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:43": [
+   {
+    "n": 114,
+    "h": 2397544713,
+    "s": [
+     [
+      0,
+      114
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:44": [
+   {
+    "n": 167,
+    "h": 3988198129,
+    "s": [
+     [
+      0,
+      167
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:45": [
+   {
+    "n": 134,
+    "h": 3579545911,
+    "s": [
+     [
+      0,
+      134
+     ]
+    ]
+   }
+  ],
+  "Matthew 25:46": [
+   {
+    "n": 89,
+    "h": 2695969817,
+    "s": [
+     [
+      0,
+      89
+     ]
+    ]
+   }
+  ]
+ }
+}

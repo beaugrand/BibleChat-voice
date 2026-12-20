@@ -3707,6 +3707,40 @@
   }
  },
  {
+  "id": "watch-and-be-ready",
+  "title": "Watch and be ready: Matthew 24 and 25",
+  "category": "Prophecy",
+  "image": "img/watch-and-be-ready.jpg",
+  "opening_question": "When the disciples asked Yeshua for the sign of His coming, He answered with two whole chapters, Matthew 24 and 25. Read them step by step: what He said would come, how to endure, and four pictures of being ready: the servant, the ten virgins, the talents, and the sheep and the goats. Where Christians read a verse in different ways, each reading is named and no verdict is given.",
+  "share": "Matthew 24 and 25 read whole: the signs, enduring to the end, and four pictures of being ready when He comes.",
+  "steps": 9,
+  "step_questions": [
+   "The disciples asked, \"what shall be the sign of thy coming, and of the end of the world?\" What is the first thing Yeshua told them, and what does He call wars, famines and earthquakes?",
+   "What will be done to His disciples, what happens to \"the love of many\", and who \"shall be saved\"? What must happen before the end comes?",
+   "What will they see \"stand in the holy place\", what must those in Judaea do, and how is the coming of the Son of man different from a Christ in \"the desert\" or in \"the secret chambers\"?",
+   "What happens \"Immediately after the tribulation of those days\"? What does the fig tree teach, and what did Yeshua say \"shall not pass away\"?",
+   "Who knows \"that day and hour\"? What were people doing \"in the days that were before the flood\", and what does Yeshua tell us to do?",
+   "What is the \"faithful and wise servant\" doing when his lord comes, and what does the \"evil servant\" say in his heart?",
+   "What did the wise virgins take that the foolish did not, what happened \"at midnight\", and what did the bridegroom say to those who came afterward?",
+   "What did each servant do with the talents he was given? What did the lord say to the two who gained more, and to the one who hid his talent?",
+   "When the Son of man sits \"upon the throne of his glory\", what does He name when He separates the sheep from the goats, and what did neither group know?"
+  ],
+  "books": [
+   "Daniel",
+   "Luke",
+   "Matthew"
+  ],
+  "show": 8,
+  "verses": 106,
+  "minutes": 60,
+  "anim": {
+   "kind": "fire",
+   "x": 58,
+   "y": 56,
+   "s": 12
+  }
+ },
+ {
   "id": "wheat-and-tares",
   "title": "The wheat and the tares: who is gathered first?",
   "category": "Prophecy",
