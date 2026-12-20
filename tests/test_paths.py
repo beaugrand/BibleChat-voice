@@ -205,6 +205,11 @@ class PathRulesTest(unittest.TestCase):
         for r in ("Matthew 13:24-30", "Matthew 13:36-43", "Matthew 24:36-42", "John 14:3", "2 Thessalonians 2:3-12", "Matthew 24:23-27"):
             self.assertIn(r, wt["required_refs"])
         self.assertEqual(gs["category"], "Creation"); self.assertEqual(wt["category"], "Prophecy")
+        oc = load(os.path.join(bp.SRC_DIR, "to-him-that-overcometh.json"))      # the seven letters: what to do and avoid until He comes
+        for r in ("Revelation 1:9-20", "Revelation 2:1-7", "Revelation 2:8-11", "Revelation 2:12-17", "Revelation 2:18-29",
+                  "Revelation 3:1-6", "Revelation 3:7-13", "Revelation 3:14-22", "Revelation 12:11", "1 John 5:4-5"):
+            self.assertIn(r, oc["required_refs"])
+        self.assertEqual(oc["category"], "Prophecy"); self.assertTrue(oc["red_letters"])
         fb = load(os.path.join(bp.SRC_DIR, "freedom-from-bondage.json"))
         for r in ("John 8:34", "John 8:36", "Psalms 107:13-14", "Romans 6:14", "1 Corinthians 10:13", "Galatians 5:1", "1 John 1:9"):
             self.assertIn(r, fb["required_refs"])

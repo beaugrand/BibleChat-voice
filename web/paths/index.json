@@ -3666,6 +3666,47 @@
   }
  },
  {
+  "id": "to-him-that-overcometh",
+  "title": "To him that overcometh: the letters to the seven churches",
+  "category": "Prophecy",
+  "image": "img/to-him-that-overcometh.jpg",
+  "opening_question": "Before the seals, the trumpets and the beast, Yeshua sends seven letters to His people. Each one says \"I know thy works\" and ends with a promise \"to him that overcometh\". What does He praise, what does He warn against, and what does He tell His people to do until He comes?",
+  "share": "Yeshua's seven letters in Revelation 2 and 3: what He tells His people to do, and to avoid, until He comes.",
+  "steps": 9,
+  "step_questions": [
+   "Who speaks to the seven churches, how does John see Him, and what are the seven stars and the seven golden candlesticks?",
+   "Ephesus: what did they do well, what had they left, and what three things did He tell them to do?",
+   "Smyrna: what did they lack, what did they have, and what did He tell them to do in the face of prison and tribulation?",
+   "Pergamos: where did they live, what did they hold fast, and what teaching did He say they had among them?",
+   "Thyatira: what was growing there, what did they put up with, and what did He tell the rest to do until He comes?",
+   "Sardis: what name did they have, what did He find, and what happens if they do not watch?",
+   "Philadelphia: what door did He set before them, what had they kept with little strength, and what did He promise them?",
+   "Laodicea: what did they say about themselves, what did Yeshua see, and what did He counsel them to buy?",
+   "Living it out: what does every letter begin and end with, how do His people overcome, and what does He tell them to do and to avoid until He comes?"
+  ],
+  "books": [
+   "1 John",
+   "1 Kings",
+   "1 Thessalonians",
+   "Colossians",
+   "Genesis",
+   "John",
+   "Matthew",
+   "Numbers",
+   "Revelation"
+  ],
+  "show": 8,
+  "verses": 88,
+  "minutes": 55,
+  "read_along": {
+   "label": "TS2009",
+   "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+  },
+  "anim": {
+   "kind": "stars"
+  }
+ },
+ {
   "id": "wheat-and-tares",
   "title": "The wheat and the tares: who is gathered first?",
   "category": "Prophecy",
