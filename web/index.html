@@ -1983,6 +1983,19 @@ BCPrayers.mount({
   onClose: () => document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab))
 });
 $("#prayChap").onclick = () => { sayStop(); BCPrayers.openChapter(place.book, place.ch); };
+/* The iPhone's Speak Screen (the floating arrow) reads the page text it finds, also what sits hidden under an open Study Paths or
+   Prayers page: it read the Bible page behind the path instead of the path (Hans, 20 December). While one of those pages is
+   open, the Bible page behind it is marked inert and aria-hidden, so only the open page is read. */
+(function(){
+  const back = [document.getElementById("top"), document.querySelector("main")].filter(Boolean);
+  const views = ["pathsView", "prayView"].map(id => document.getElementById(id)).filter(Boolean);
+  function sync(){
+    const open = views.some(v => !v.hidden);
+    back.forEach(el => { el.inert = open; if(open) el.setAttribute("aria-hidden", "true"); else el.removeAttribute("aria-hidden"); });
+  }
+  views.forEach(v => new MutationObserver(sync).observe(v, {attributes: true, attributeFilter: ["hidden"]}));
+  sync();
+})();
 
 /* Verse of the day: one well-known verse per day, the same for everyone on that date */
 const VOTD = ["John 3:16","Psalms 23:1","Philippians 4:13","Jeremiah 29:11","Romans 8:28","Isaiah 40:31","Proverbs 3:5","Joshua 1:9","Matthew 11:28","Psalms 46:1",
