@@ -780,18 +780,18 @@ body.has-church #top .brand{display:none}
   <div id="viSizes"></div>
   <div class="virow"><button class="btn" id="viSmall" title="Smaller text">A−</button><button class="btn" id="viBig" title="Larger text">A+</button><button class="btn" id="viFont">Aa Classic</button><button class="btn" id="viQr" title="A small QR code on the picture opens this verse in BibleChat">▦ QR code</button></div>
   <div class="virow"><button class="btn primary" id="viShare">↗ Share</button><button class="btn" id="viSave">⬇ Save image</button><button class="btn" id="viCopy">📋 Copy caption</button></div>
-  <div class="virow"><button class="btn primary" id="viVideo">🎬 Make a 10-second video</button></div>
+  <div class="virow"><button class="btn primary" id="viVideo">🎬 Make a video</button></div>
   <p class="vinote">Pick a background or 📷 one of your photos (it stays on this device). The link to the verse goes along with the picture, and the ▦ QR code on it opens the verse too. Share sends it to Facebook, Instagram, WhatsApp, Messages and more; on a phone, Share → Save Image puts it in your photos.</p>
   </div>
 </div></div>
 
 <div class="sheet" id="vvDlg" hidden><div class="card">
-  <header><h2 id="vvTitle">🎬 10-second video</h2><button class="iconbtn" id="vvClose" aria-label="Close">✕</button></header>
+  <header><h2 id="vvTitle">🎬 Verse video</h2><button class="iconbtn" id="vvClose" aria-label="Close">✕</button></header>
   <div class="body">
   <div class="vihead"><b id="vvRef"></b></div>
   <canvas id="vvCanvas" width="720" height="1280" aria-label="Preview of the verse video"></canvas>
   <div class="virow" id="vvBtns"><button class="btn primary" id="vvShare">↗ Share video</button><button class="btn" id="vvSave">⬇ Save video</button></div>
-  <p class="vinote" id="vvNote">The video uses the background, text size and QR code you picked in 🖼 Verse image. The words come straight from the Bible, and the video is made on this phone: nothing is sent anywhere. Keep the screen on while it is made (10 seconds).</p>
+  <p class="vinote" id="vvNote">The video uses the background, text size and QR code you picked in 🖼 Verse image. The words come straight from the Bible, and the video is made on this phone: nothing is sent anywhere. Keep the screen on while it is made. The last picture stays on screen at the end.</p>
   </div>
 </div></div>
 
@@ -2478,7 +2478,8 @@ function vvScene(){
   const lh = size * 1.38, block = lines.length * lh + size * 1.9, top = (H - block) / 2 + size * .8;
   return {bgc, light, family, weight, size, lines, lh, top, y: top + (lines.length - 1) * lh + size * 1.5, ref: viRef(), label: d.label || "",
           ink: light ? "#2b2118" : "rgba(255,255,255,.96)", accent: light ? "#9a6b1f" : "#f3c77a", soft: light ? "rgba(43,33,24,.6)" : "rgba(255,255,255,.72)",
-          qr: vi.link && vi.qr ? qrCanvas(vi.link, Math.round(W * .15)) : null, photo: !!vi.photo, dur: VV_SEC, link: vi.link};
+          qr: vi.link && vi.qr ? qrCanvas(vi.link, Math.round(W * .15)) : null, photo: !!vi.photo, zoomT: VV_SEC, link: vi.link,
+          dur: VV_SEC + Math.min(60, Math.max(5, Math.round(d.text.split(/\s+/).length / 2.5)))};   // 10 seconds of animation, then the last picture stays up long enough to read it (about 2.5 words a second, at least 5 seconds)
 }
 function vvPrayerScene(spec){   // a prayer: its paragraphs on pages, each page held long enough to read, then its verses and a QR code
   const W = VV_W, H = VV_H, {bgc, light, photo} = vvBackground();
@@ -2503,7 +2504,7 @@ function vvPrayerScene(spec){   // a prayer: its paragraphs on pages, each page 
   if(cut){ const last = out[out.length - 1].lines, x = last[last.length - 1]; x.l = x.l.replace(/[\s.,;:!?]+$/, "") + " \u2026"; }
   out.forEach(pg => { let y = size, ys = []; pg.lines.forEach((x, i) => { if(x.gap) y += lh * .5; ys.push(y); y += lh; }); pg.ys = ys; pg.h = ys[ys.length - 1] + size * .3; });
   return {bgc, light, photo, pages: out, family, weight, size, lh, boxTop, boxH, title: spec.title, refs: spec.refs || "", label: spec.label || "", ref: spec.title, link: spec.link || null,
-          dur: Math.round((t + 4.5) * 10) / 10, tEnd: t,
+          dur: Math.round((t + 6) * 10) / 10, zoomT: Math.round((t + 6) * 10) / 10, tEnd: t,
           ink: light ? "#2b2118" : "rgba(255,255,255,.96)", accent: light ? "#9a6b1f" : "#f3c77a", soft: light ? "rgba(43,33,24,.6)" : "rgba(255,255,255,.72)",
           qr: spec.link ? qrCanvas(spec.link, Math.round(W * .15)) : null};
 }
@@ -2532,9 +2533,9 @@ function vvFramePrayer(g, s, t, f, out){
   }
   g.globalAlpha = 1;
 }
-function vvFrame(g, s, t){   // one picture of the video at second t (0 to 10); the first and last second match, so it loops without a jump
+function vvFrame(g, s, t){   // one picture of the video at second t; after the animation the last picture simply stays, with every line showing
   const W = VV_W, H = VV_H, ease = x => x * x * (3 - 2 * x), f = (t0, dur) => ease(Math.max(0, Math.min(1, (t - t0) / dur)));
-  const out = 1 - f(s.dur - .7, .7), zoom = 1 + .04 * (1 - Math.cos(2 * Math.PI * t / s.dur));
+  const out = 1, zoom = 1 + .04 * (1 - Math.cos(2 * Math.PI * Math.min(t, s.zoomT) / s.zoomT));   // no fade at the end: the last picture stays
   g.clearRect(0, 0, W, H);
   g.save(); g.translate(W / 2, H / 2); g.scale(zoom, zoom); g.drawImage(s.bgc, -W / 2, -H / 2); g.restore();
   for(let i = 0; i < 34; i++){   // soft golden lights drifting upward
@@ -2564,7 +2565,7 @@ const vvCanRecord = !!(window.MediaRecorder && HTMLCanvasElement.prototype.captu
 function vvMime(){ return ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(m => { try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } }) || ""; }
 function vvLoop(now){
   if($("#vvDlg").hidden){ vv.raf = 0; return; }
-  const cv = $("#vvCanvas"), el = (now - vv.t0) / 1000, D = vv.scene.dur, t = vv.recording ? Math.min(D, el) : el % D;
+  const cv = $("#vvCanvas"), el = (now - vv.t0) / 1000, D = vv.scene.dur, t = Math.min(D, el);   // plays once and stays on the last picture
   vvFrame(cv.getContext("2d"), vv.scene, t);
   if(vv.recording) $("#vvNote").textContent = "Making your video\u2026 " + Math.max(0, Math.ceil(D - el)) + " s. Keep this screen open.";
   vv.raf = requestAnimationFrame(vvLoop);
@@ -2572,7 +2573,7 @@ function vvLoop(now){
 function vvOpen(spec){   // no spec: the verse of the 🖼 Verse image screen; a spec: a prayer from the Prayers share screen
   vv.scene = spec ? vvPrayerScene(spec) : vvScene(); vv.blob = null; vv.recording = false; vv.t0 = performance.now();
   const secs = Math.round(vv.scene.dur);
-  $("#vvRef").textContent = vv.scene.ref; $("#vvBtns").hidden = !vvCanRecord; $("#vvTitle").textContent = spec ? "\uD83C\uDFAC Prayer video" : "\uD83C\uDFAC 10-second video";
+  $("#vvRef").textContent = vv.scene.ref; $("#vvBtns").hidden = !vvCanRecord; $("#vvTitle").textContent = spec ? "\uD83C\uDFAC Prayer video" : "\uD83C\uDFAC Verse video";
   $("#vvNote").textContent = vvCanRecord ? (spec ? "The prayer is shown exactly as written, a page at a time, long enough to read." : "The video uses the background, text size and QR code you picked in \uD83D\uDDBC Verse image. The words come straight from the Bible.") + " It is made on this phone: nothing is sent anywhere. Keep the screen on while it is made (" + secs + " seconds)."
     : "This browser cannot save videos. The preview plays here; use \uD83D\uDDBC Verse image to share a picture instead.";
   $("#vvDlg").hidden = false; if(!vv.raf) vv.raf = requestAnimationFrame(vvLoop);
@@ -2606,6 +2607,7 @@ async function vvDo(kind){
   finally{ vv.busy = false; $("#vvShare").disabled = $("#vvSave").disabled = false; }
 }
 $("#viVideo").onclick = () => vvOpen();
+$("#vvCanvas").onclick = () => { if(!vv.recording) vv.t0 = performance.now(); };   // tap the preview to play it again
 $("#vvShare").onclick = () => vvDo("share");
 $("#vvSave").onclick = () => vvDo("save");
 $("#vvClose").onclick = () => { if(!vv.busy) $("#vvDlg").hidden = true; };

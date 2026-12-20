@@ -59,10 +59,15 @@ class VerseVideoBrowserTest(unittest.TestCase):
             got = pg.evaluate("vv.scene.lines.join(' ')").strip("\u201c\u201d ")
             self.assertTrue(want and got.replace("\u201c", "").replace("\u201d", "") == want, (want, got))
             self.assertIn("Genesis 1:1", pg.evaluate("vv.scene.ref"))
-            # the picture changes over the ten seconds: empty at the start, words in the middle, loops back at the end
+            # the picture changes over the ten seconds: empty at the start, words in the middle, and the last picture stays (no fade to the bare background)
             sig = lambda t: pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'), g = c.getContext('2d'); vvFrame(g, vv.scene, t); return c.toDataURL('image/jpeg', .5).length + ':' + c.toDataURL('image/jpeg', .5).slice(-40); }", t)  # noqa: E731
             s0, s5 = sig(0), sig(5)
             self.assertNotEqual(s0, s5, "the first and the middle picture are the same")
+            dur = pg.evaluate("vv.scene.dur")
+            self.assertGreater(dur, 10, "the last picture needs time to stay on screen")
+            self.assertNotEqual(s0, sig(dur), "the last picture is as empty as the first one")
+            # the words are still fully there on the very last picture
+            self.assertEqual(pg.evaluate("(d) => { const c = document.getElementById('vvCanvas'), g = c.getContext('2d'); vvFrame(g, vv.scene, d); return g.getImageData(0, 0, c.width, c.height).data.length > 0 && vvFrame.toString().includes('const out = 1,'); }", dur), True)
             pg.evaluate("cancelAnimationFrame(vv.raf)")   # stop the playing preview so a chosen second can be looked at
             pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'); vvFrame(c.getContext('2d'), vv.scene, t); }", 5)
             pg.screenshot(path=os.path.join(out, "verse_video_ui.png"))

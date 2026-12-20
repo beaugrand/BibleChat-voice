@@ -2,7 +2,7 @@
   "about": "The cards of the Home feed that are written by hand: what is new in BibleChat, newest first, and a few 'try this' cards. Every line is a fact from the README status list. The verses, prayers and study paths in the feed come from the app's own files (prayers.json, paths/index.json and the open Bible); nothing is made up.",
   "cards": [
     {"id": "watch-and-be-ready", "kind": "new", "date": "2026-12-20", "icon": "🪔", "title": "New study path: Watch and be ready (Matthew 24 and 25)", "text": "Both chapters read whole, in nine steps. Tap 🎧 Start guided study and it reads each step aloud, asks the question and listens for your answer.", "action": {"label": "📜 Open the path", "type": "path", "target": "watch-and-be-ready"}},
-    {"id": "verse-video", "kind": "new", "date": "2026-12-19", "icon": "🎬", "title": "Make a 10-second video of any verse", "text": "Tap 🖼 Image on a verse, then 🎬 Make a 10-second video. It plays on your phone, and you can save it or share it. The words come straight from the Bible.", "action": {"label": "🎬 Try it on today's verse", "type": "video"}},
+    {"id": "verse-video", "kind": "new", "date": "2026-12-19", "icon": "🎬", "title": "Make a video of any verse", "text": "Tap 🖼 Image on a verse, then 🎬 Make a video. It plays on your phone, and you can save it or share it. The words come straight from the Bible.", "action": {"label": "🎬 Try it on today's verse", "type": "video"}},
     {"id": "community-search", "kind": "new", "date": "2026-12-19", "icon": "🔎", "title": "Community has a search bar",
      "text": "Type a word like Daniel and only the matching studies show. The Friday night Bible study is the first section.",
      "action": {"label": "👥 Open Community", "type": "paths"}},
