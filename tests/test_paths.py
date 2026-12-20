@@ -262,6 +262,24 @@ class PathPagesTest(unittest.TestCase):
             # Hans, 19 December: no dates. The group cannot know how many chapters it finishes in a night.
             self.assertNotIn("study_date", idx[pid], pid)
 
+    def test_enduring_until_he_comes(self):
+        """The study path on enduring: deception, persecution, the mark, "come out of her", and God's provision."""
+        idx = {x["id"]: x for x in load(os.path.join(bp.OUT_DIR, "index.json"))}
+        self.assertEqual(idx["enduring-until-he-comes"]["category"], "Prophecy")
+        p = load(os.path.join(bp.OUT_DIR, "enduring-until-he-comes.json"))
+        refs = [r for s in p["steps"] for r in s["refs"]]
+        for r in ("Matthew 24:9-14", "Matthew 24:4-5", "Revelation 13:11-18", "Revelation 18:1-8",
+                  "1 Kings 17:1-16", "Exodus 16:14-21", "Psalms 91:1-16"):
+            self.assertIn(r, refs)
+        # where readers differ, the path shows each reading and gives no verdict
+        facts = " ".join(f["text"] for s in p["steps"] for f in s["facts"])
+        self.assertGreaterEqual(facts.count("differ"), 7)
+        self.assertIn("Outside the Bible, not Scripture", facts)
+        ids = {x["id"] for x in json.loads(read("web", "prayers.json"))["prayers"]}
+        self.assertIn("path-enduring-until-he-comes", ids)
+        for lang in ("es", "de"):
+            self.assertIn("path-enduring-until-he-comes", json.loads(read("web", f"prayers.{lang}.json"))["prayers"])
+
     def test_undated_group_studies_run_in_chapter_order(self):
         js = read("web", "paths.js")
         self.assertIn("localeCompare(String(b.title), undefined, {numeric: true})", js[js.index("function groupOrder("):js.index("function groupOrder(") + 700])
