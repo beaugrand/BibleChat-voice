@@ -672,6 +672,61 @@
   }
  },
  {
+  "id": "enduring-until-he-comes",
+  "title": "Enduring until He comes",
+  "category": "Prophecy",
+  "image": "img/enduring-until-he-comes.jpg",
+  "opening_question": "Yeshua said \"he that shall endure unto the end, the same shall be saved.\" What does Scripture warn us of before He comes (deception, persecution, the mark of the beast, Babylon), and how did God provide for His people in hard times before?",
+  "share": "Enduring until He comes: deception, persecution, the mark, Babylon, and how God fed His people in hard times.",
+  "steps": 10,
+  "step_questions": [
+   "Yeshua said who \"shall be saved\". What comes before the end, what happens to the love of many, and what does He ask of us?",
+   "What were Yeshua's first words when the disciples asked about His coming? How do deceivers come, why do people believe a lie, and how did the Bereans test what they heard?",
+   "What did Yeshua say the world would do to His followers? What did Peter call the trial, and what was promised to the church in Smyrna and to Philadelphia?",
+   "What is the mark of the beast, who receives it, and what can a person not do without it? What does God put on the foreheads of His servants, and who are named over against the beast?",
+   "Who is Babylon the great, what is her sin, and why does a voice from heaven say \"Come out of her, my people\"? Where did the prophets say the same words before?",
+   "When Elijah stood against Ahab and the rain stopped, how did God feed him, first by the brook and then at Zarephath? What did God do when Elijah wanted to die?",
+   "How did God feed Israel in the wilderness, and what was manna meant to teach? What does Yeshua say about daily bread? And where does Scripture tell people to store up?",
+   "What does Psalm 91 promise the one who dwells in the secret place? How did Satan use this psalm, how did Yeshua answer, and what do Daniel's friends and Hebrews 11 add?",
+   "In the plagues on Egypt, where were God's people? What does Isaiah promise the one who walks righteously? And where is the woman of Revelation 12 kept and fed?",
+   "Living it out: what does Yeshua tell us to watch for in our own hearts? What should we hold fast, and what does God promise to those who suffer a while?"
+  ],
+  "books": [
+   "1 John",
+   "1 Kings",
+   "1 Peter",
+   "2 Corinthians",
+   "2 Thessalonians",
+   "2 Timothy",
+   "Acts",
+   "Daniel",
+   "Deuteronomy",
+   "Exodus",
+   "Genesis",
+   "Hebrews",
+   "Isaiah",
+   "Jeremiah",
+   "John",
+   "Luke",
+   "Mark",
+   "Matthew",
+   "Philippians",
+   "Proverbs",
+   "Psalms",
+   "Revelation"
+  ],
+  "show": 10,
+  "verses": 167,
+  "minutes": 80,
+  "read_along": {
+   "label": "TS2009",
+   "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+  },
+  "anim": {
+   "kind": "light"
+  }
+ },
+ {
   "id": "enoch-and-the-watchers",
   "title": "Enoch and the Watchers",
   "category": "Enoch",
