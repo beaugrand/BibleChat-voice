@@ -81,6 +81,21 @@ class VerseVideoBrowserTest(unittest.TestCase):
             b.close()
         self.assertEqual(errors, [])
 
+    def test_home_announcement_opens_the_verse_image_screen(self):
+        errors = []
+        with base.sync_playwright() as p:
+            b = p.chromium.launch(executable_path=base.CHROME, args=["--no-sandbox"])
+            pg = b.new_page(viewport={"width": 390, "height": 780})
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.add_init_script("try{localStorage.setItem('bc:place', JSON.stringify({bible:%r, book:'Genesis', ch:1}))}catch(e){}" % self.bid)
+            pg.goto("http://127.0.0.1:%d/" % self.port, wait_until="domcontentloaded")
+            pg.wait_for_timeout(3000)
+            pg.wait_for_selector("#homeFeed [data-act=video]", state="attached", timeout=15000)
+            pg.evaluate("document.querySelector('#homeFeed [data-act=video]').click()")
+            pg.wait_for_selector("#viDlg:not([hidden]) #viVideo", state="visible", timeout=10000)
+            b.close()
+        self.assertEqual(errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -933,6 +933,7 @@ BCFeed.mount({
   openPrayer: id => { sayStop(); BCPrayers.open(id); },
   openPrayers: () => { sayStop(); BCPrayers.open(); },
   lens: () => { const b = $("#lensBtn"); if(b) b.click(); },
+  video: () => { const b = $("#votdImg"); if(b) b.click(); else if(bible && bible.byName.John && bible.byName.John.map.get(3)) viOpen("John", 3, 16, 16); },   // opens the Verse image screen, where 🎬 makes the video
   link: u => { location.href = u; },
   top: () => { const b = $("#talkBtn"); if(b){ b.scrollIntoView({block: "center"}); b.focus(); } },
   read: (book, ch, v) => go(book, ch, v),
