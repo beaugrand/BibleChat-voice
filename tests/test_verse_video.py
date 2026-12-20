@@ -1,0 +1,86 @@
+"""🎬 10-second verse video (19 December 2026): from the 🖼 Verse image dialog, "Make a 10-second video" plays an animated
+verse on the phone and records it as a file (Share video / Save video). The words come from the Bible file, nothing is sent
+anywhere. Runs the real page in a browser (skipped if Playwright and Chrome are missing)."""
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import test_search_twice as base  # noqa: E402
+
+ROOT = base.ROOT
+
+
+def page_source():
+    with open(os.path.join(ROOT, "web", "index.html"), encoding="utf-8") as f:
+        return f.read()
+
+
+class VerseVideoSourceTest(unittest.TestCase):
+    def test_pieces_are_in_the_page(self):
+        s = page_source()
+        for need in ('id="viVideo"', 'id="vvDlg"', 'id="vvCanvas"', 'id="vvShare"', 'id="vvSave"', "const VV_SEC = 10", "captureStream", "MediaRecorder"):
+            self.assertIn(need, s, need)
+
+    def test_nothing_is_sent_anywhere(self):
+        s = page_source()
+        a, b = s.index("10-second verse video: made on this phone"), s.index("const SM_KEY")
+        part = s[a:b]
+        for bad in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket"):
+            self.assertNotIn(bad, part, bad)
+
+
+@unittest.skipUnless(base.sync_playwright and base.CHROME and os.path.exists(base.SRC), "Playwright, Chrome or the Yahweh Edition file is missing")
+class VerseVideoBrowserTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        base.SearchTwiceTest.setUpClass.__func__(cls)
+
+    @classmethod
+    def tearDownClass(cls):
+        base.SearchTwiceTest.tearDownClass.__func__(cls)
+
+    def test_preview_words_and_saved_file(self):
+        errors = []
+        out = os.environ.get("TMPDIR", tempfile.gettempdir())
+        with base.sync_playwright() as p:
+            b = p.chromium.launch(executable_path=base.CHROME, args=["--no-sandbox"])
+            pg = b.new_page(viewport={"width": 390, "height": 780}, accept_downloads=True)
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.add_init_script("try{localStorage.setItem('bc:place', JSON.stringify({bible:%r, book:'Genesis', ch:1}))}catch(e){}" % self.bid)
+            pg.goto("http://127.0.0.1:%d/#/%s/Genesis/1/1" % (self.port, self.bid), wait_until="domcontentloaded")
+            pg.wait_for_timeout(3000)
+            pg.wait_for_selector("#v1", state="visible", timeout=15000)
+            pg.click("#v1"); pg.click("#shareImg"); pg.wait_for_selector("#viVideo", state="visible", timeout=10000)
+            pg.click("#viVideo"); pg.wait_for_selector("#vvCanvas", state="visible", timeout=10000)
+            # the words on the video are the words of the Bible, nothing else
+            want = pg.evaluate("viGetVerses('Genesis', 1, 1, 1).text")
+            got = pg.evaluate("vv.scene.lines.join(' ')").strip("\u201c\u201d ")
+            self.assertTrue(want and got.replace("\u201c", "").replace("\u201d", "") == want, (want, got))
+            self.assertIn("Genesis 1:1", pg.evaluate("vv.scene.ref"))
+            # the picture changes over the ten seconds: empty at the start, words in the middle, loops back at the end
+            sig = lambda t: pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'), g = c.getContext('2d'); vvFrame(g, vv.scene, t); return c.toDataURL('image/jpeg', .5).length + ':' + c.toDataURL('image/jpeg', .5).slice(-40); }", t)  # noqa: E731
+            s0, s5 = sig(0), sig(5)
+            self.assertNotEqual(s0, s5, "the first and the middle picture are the same")
+            pg.evaluate("cancelAnimationFrame(vv.raf)")   # stop the playing preview so a chosen second can be looked at
+            pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'); vvFrame(c.getContext('2d'), vv.scene, t); }", 5)
+            pg.screenshot(path=os.path.join(out, "verse_video_ui.png"))
+            for t in (1.5, 4, 9.5):
+                pg.evaluate("(t) => { const c = document.getElementById('vvCanvas'); vvFrame(c.getContext('2d'), vv.scene, t); }", t)
+                pg.query_selector("#vvCanvas").screenshot(path=os.path.join(out, "verse_video_t%s.png" % t))
+            pg.evaluate("vv.t0 = performance.now(); vv.raf = requestAnimationFrame(vvLoop)")   # play again
+            # Save: records ten seconds on the phone and hands over a real video file
+            with pg.expect_download(timeout=40000) as dl:
+                pg.click("#vvSave")
+            path = dl.value.path()
+            data = open(path, "rb").read()
+            self.assertGreater(len(data), 20000, "the video file is too small")
+            self.assertTrue(data[:4] == b"\x1a\x45\xdf\xa3" or data[4:8] == b"ftyp", "not a video file (WebM or MP4)")
+            self.assertRegex(dl.value.suggested_filename, r"^BibleChat Genesis-1-1\.(webm|mp4)$")
+            b.close()
+        self.assertEqual(errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

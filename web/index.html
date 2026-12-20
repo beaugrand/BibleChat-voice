@@ -443,6 +443,7 @@ body.has-church #top .brand{display:none}
 #viSizes .btn{padding:5px 11px;font-size:14px}
 #viSizes .btn.on{border-color:var(--accent);color:var(--accent);font-weight:650}
 .vinote{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 0}
+#vvCanvas{display:block;max-width:100%;max-height:52vh;aspect-ratio:9/16;margin:0 auto 10px;border-radius:10px;box-shadow:var(--shadow);background:#111}
 #langBtn{font-size:21px}
 .vcRow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(128,128,128,.2)}
 .vcRow label{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.vcRow .vcPlay{flex:none;padding:6px 10px}
@@ -779,7 +780,18 @@ body.has-church #top .brand{display:none}
   <div id="viSizes"></div>
   <div class="virow"><button class="btn" id="viSmall" title="Smaller text">A−</button><button class="btn" id="viBig" title="Larger text">A+</button><button class="btn" id="viFont">Aa Classic</button><button class="btn" id="viQr" title="A small QR code on the picture opens this verse in BibleChat">▦ QR code</button></div>
   <div class="virow"><button class="btn primary" id="viShare">↗ Share</button><button class="btn" id="viSave">⬇ Save image</button><button class="btn" id="viCopy">📋 Copy caption</button></div>
+  <div class="virow"><button class="btn primary" id="viVideo">🎬 Make a 10-second video</button></div>
   <p class="vinote">Pick a background or 📷 one of your photos (it stays on this device). The link to the verse goes along with the picture, and the ▦ QR code on it opens the verse too. Share sends it to Facebook, Instagram, WhatsApp, Messages and more; on a phone, Share → Save Image puts it in your photos.</p>
+  </div>
+</div></div>
+
+<div class="sheet" id="vvDlg" hidden><div class="card">
+  <header><h2>🎬 10-second video</h2><button class="iconbtn" id="vvClose" aria-label="Close">✕</button></header>
+  <div class="body">
+  <div class="vihead"><b id="vvRef"></b></div>
+  <canvas id="vvCanvas" width="720" height="1280" aria-label="Preview of the verse video"></canvas>
+  <div class="virow" id="vvBtns"><button class="btn primary" id="vvShare">↗ Share video</button><button class="btn" id="vvSave">⬇ Save video</button></div>
+  <p class="vinote" id="vvNote">The video uses the background, text size and QR code you picked in 🖼 Verse image. The words come straight from the Bible, and the video is made on this phone: nothing is sent anywhere. Keep the screen on while it is made (10 seconds).</p>
   </div>
 </div></div>
 
@@ -2423,6 +2435,109 @@ $("#viShare").onclick = async () => {
 };
 $("#viClose").onclick = () => { $("#viDlg").hidden = true; };
 $("#viDlg").addEventListener("click", e => { if(e.target.id === "viDlg") $("#viDlg").hidden = true; });
+
+/* ---------- 10-second verse video: made on this phone from the 🖼 Verse image settings; nothing is sent anywhere ---------- */
+const VV_SEC = 10, VV_W = 720, VV_H = 1280;
+const vv = {scene: null, raf: 0, t0: 0, recording: false, busy: false, blob: null, wake: null};
+function vvRand(n){ const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }   // the same "random" numbers every time, so the embers move smoothly
+function vvScene(){
+  const d = vi.fixed || viGetVerses(vi.book, vi.ch, vi.v1, vi.v2), W = VV_W, H = VV_H;
+  const bgc = document.createElement("canvas"); bgc.width = W; bgc.height = H;
+  const g = bgc.getContext("2d"); let light = false;
+  if(vi.photo){
+    const p = vi.photo, k = Math.max(W / p.width, H / p.height), w = p.width * k, h = p.height * k;
+    g.drawImage(p, (W - w) / 2, (H - h) / 2, w, h);
+    const sh = g.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, "rgba(0,0,0,.30)"); sh.addColorStop(.5, "rgba(0,0,0,.48)"); sh.addColorStop(1, "rgba(0,0,0,.30)");
+    g.fillStyle = sh; g.fillRect(0, 0, W, H);
+  }else{
+    const b = VI_BGS[vi.bg] || VI_BGS[0], gr = g.createLinearGradient(0, 0, W * .35, H);
+    b[1].forEach((col, i) => gr.addColorStop(i / (b[1].length - 1), col)); g.fillStyle = gr; g.fillRect(0, 0, W, H); light = !!b[2];
+  }
+  const family = vi.serif ? 'Georgia, "Times New Roman", serif' : 'system-ui, "Segoe UI", Roboto, sans-serif', weight = vi.serif ? 500 : 600;
+  const m = document.createElement("canvas").getContext("2d");
+  let size = Math.round(W * .062 * vi.scale), lines;
+  for(;;){ m.font = `${weight} ${size}px ${family}`; lines = viLines(m, "\u201C" + d.text + "\u201D", W * .8); if(lines.length * size * 1.38 <= H * .52 || size <= 22) break; size -= 2; }
+  const lh = size * 1.38, block = lines.length * lh + size * 1.9, top = (H - block) / 2 + size * .8;
+  return {bgc, light, family, weight, size, lines, lh, top, y: top + (lines.length - 1) * lh + size * 1.5, ref: viRef(), label: d.label || "",
+          ink: light ? "#2b2118" : "rgba(255,255,255,.96)", accent: light ? "#9a6b1f" : "#f3c77a", soft: light ? "rgba(43,33,24,.6)" : "rgba(255,255,255,.72)",
+          qr: vi.link && vi.qr ? qrCanvas(vi.link, Math.round(W * .15)) : null, photo: !!vi.photo};
+}
+function vvFrame(g, s, t){   // one picture of the video at second t (0 to 10); the first and last second match, so it loops without a jump
+  const W = VV_W, H = VV_H, ease = x => x * x * (3 - 2 * x), f = (t0, dur) => ease(Math.max(0, Math.min(1, (t - t0) / dur)));
+  const out = 1 - f(VV_SEC - .7, .7), zoom = 1 + .04 * (1 - Math.cos(2 * Math.PI * t / VV_SEC));
+  g.clearRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H / 2); g.scale(zoom, zoom); g.drawImage(s.bgc, -W / 2, -H / 2); g.restore();
+  for(let i = 0; i < 34; i++){   // soft golden lights drifting upward
+    const r1 = vvRand(i * 3 + 1), r2 = vvRand(i * 3 + 2), r3 = vvRand(i * 3 + 3), speed = 28 + r2 * 40;
+    const x = r1 * W + Math.sin(t * .9 + i) * 16, y = H + 20 - ((t * speed + r3 * (H + 40)) % (H + 40)), a = (.12 + .38 * r3) * (s.light ? .8 : 1);
+    g.fillStyle = s.light ? `rgba(154,107,31,${a})` : `rgba(243,199,122,${a})`; g.beginPath(); g.arc(x, y, 1.5 + r2 * 3.2, 0, 7); g.fill();
+  }
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const n = s.lines.length, step = Math.min(.9, 4.2 / n);
+  if(s.photo){ g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = s.size * .35; }
+  g.font = `${s.weight} ${s.size}px ${s.family}`; g.fillStyle = s.ink;
+  s.lines.forEach((l, i) => { const a = f(.8 + i * step, .9) * out; if(a <= 0) return; g.globalAlpha = a; g.fillText(l, W / 2, s.top + i * s.lh + 14 * (1 - a)); });
+  g.shadowBlur = 0;
+  const tRef = .8 + n * step + .3, aRef = f(tRef, .8) * out;
+  if(aRef > 0){
+    g.globalAlpha = aRef; g.font = `600 ${Math.round(s.size * .7)}px system-ui, sans-serif`; g.fillStyle = s.accent; g.fillText(s.ref, W / 2, s.y);
+    if(s.label){ g.font = `400 ${Math.round(s.size * .48)}px system-ui, sans-serif`; g.fillStyle = s.soft; g.fillText(s.label, W / 2, s.y + s.size * .78); }
+  }
+  g.globalAlpha = f(tRef + .4, .8) * out; g.font = `600 ${Math.round(W * .024)}px system-ui, sans-serif`; g.fillStyle = s.soft; g.fillText("BibleChat \u00B7 free Bible app", W / 2, H - H * .045);
+  if(s.qr){ const qs = Math.round(W * .13), pad = Math.round(W * .03), x = W - qs - pad, y = H - qs - pad - Math.round(W * .03);
+    g.globalAlpha = .92 * f(7, .8) * out; g.drawImage(s.qr, x, y, qs, qs); g.globalAlpha = f(7, .8) * out;
+    g.font = `600 ${Math.round(W * .017)}px system-ui, sans-serif`; g.fillStyle = s.soft; g.fillText("Scan to read", x + qs / 2, y + qs + Math.round(W * .024)); }
+  g.globalAlpha = 1;
+}
+const vvCanRecord = !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream);
+function vvMime(){ return ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(m => { try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } }) || ""; }
+function vvLoop(now){
+  if($("#vvDlg").hidden){ vv.raf = 0; return; }
+  const cv = $("#vvCanvas"), el = (now - vv.t0) / 1000, t = vv.recording ? Math.min(VV_SEC, el) : el % VV_SEC;
+  vvFrame(cv.getContext("2d"), vv.scene, t);
+  if(vv.recording) $("#vvNote").textContent = "Making your video\u2026 " + Math.max(0, Math.ceil(VV_SEC - el)) + " s. Keep this screen open.";
+  vv.raf = requestAnimationFrame(vvLoop);
+}
+function vvOpen(){
+  vv.scene = vvScene(); vv.blob = null; vv.recording = false; vv.t0 = performance.now();
+  $("#vvRef").textContent = vv.scene.ref; $("#vvBtns").hidden = !vvCanRecord;
+  $("#vvNote").textContent = vvCanRecord ? "The video uses the background, text size and QR code you picked in \uD83D\uDDBC Verse image. The words come straight from the Bible, and the video is made on this phone: nothing is sent anywhere. Keep the screen on while it is made (10 seconds)."
+    : "This browser cannot save videos. The preview plays here; use \uD83D\uDDBC Verse image to share a picture instead.";
+  $("#vvDlg").hidden = false; if(!vv.raf) vv.raf = requestAnimationFrame(vvLoop);
+}
+function vvName(b){ return "BibleChat " + vv.scene.ref.replace(/[:\s]+/g, "-") + (/mp4/.test(b.type) ? ".mp4" : ".webm"); }
+function vvMake(){   // record one 10-second pass of the preview; the file is kept for Share and Save
+  if(vv.blob) return Promise.resolve(vv.blob);
+  return new Promise((resolve, reject) => {
+    const mime = vvMime(), opts = {videoBitsPerSecond: 2500000}; if(mime) opts.mimeType = mime;
+    const rec = new MediaRecorder($("#vvCanvas").captureStream(30), opts), parts = [];
+    rec.ondataavailable = e => { if(e.data && e.data.size) parts.push(e.data); };
+    rec.onerror = e => { vv.recording = false; reject(e.error || e); };
+    rec.onstop = () => { vv.recording = false; vv.t0 = performance.now(); vv.blob = parts.length ? new Blob(parts, {type: rec.mimeType || mime || "video/webm"}) : null; vv.blob ? resolve(vv.blob) : reject(new Error("empty")); };
+    try{ navigator.wakeLock && navigator.wakeLock.request("screen").then(w => { vv.wake = w; }).catch(() => {}); }catch(e){}
+    vv.t0 = performance.now(); vv.recording = true; rec.start(250);
+    setTimeout(() => { if(rec.state !== "inactive") rec.stop(); }, VV_SEC * 1000 + 150);
+  }).finally(() => { try{ vv.wake && vv.wake.release(); }catch(e){} vv.wake = null; });
+}
+async function vvDo(kind){
+  if(vv.busy) return; vv.busy = true; $("#vvShare").disabled = $("#vvSave").disabled = true;
+  try{
+    const blob = await vvMake(); $("#vvNote").textContent = "Your video is ready.";
+    if(kind === "share"){
+      const f = new File([blob], vvName(blob), {type: blob.type.split(";")[0]});
+      try{ if(navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], title: vv.scene.ref, text: vv.scene.ref + (vi.link ? "\n\nRead it in BibleChat: " + vi.link : " \u00B7 BibleChat")}); return; } }
+      catch(e){ if(e && e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = vvName(blob); document.body.appendChild(a); a.click(); a.remove();
+    chSay("Video saved");
+  }catch(e){ chSay("The video could not be made on this phone. Try \uD83D\uDDBC Share as a picture."); $("#vvNote").textContent = "The video could not be made here."; }
+  finally{ vv.busy = false; $("#vvShare").disabled = $("#vvSave").disabled = false; }
+}
+$("#viVideo").onclick = vvOpen;
+$("#vvShare").onclick = () => vvDo("share");
+$("#vvSave").onclick = () => vvDo("save");
+$("#vvClose").onclick = () => { if(!vv.busy) $("#vvDlg").hidden = true; };
+$("#vvDlg").addEventListener("click", e => { if(e.target.id === "vvDlg" && !vv.busy) $("#vvDlg").hidden = true; });
 
 const SM_KEY = "sermon", SM_SEEN = "sermonsSeen", SG_FROM = "sent from the BibleChat phone version";
 function smFind(it){
