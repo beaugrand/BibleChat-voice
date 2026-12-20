@@ -13,6 +13,7 @@
     {"id": "worship", "icon": "👑", "name": "Worship"},
     {"id": "daily", "icon": "🍞", "name": "Daily life"},
     {"id": "others", "icon": "🤲", "name": "For others"},
+    {"id": "watching", "icon": "🪔", "name": "Watching and waiting"},
     {"id": "bible", "icon": "📖", "name": "Prayers of the Bible"},
     {"id": "paths", "icon": "📜", "name": "After a Study Path"}
   ],
@@ -953,6 +954,102 @@
        "LORD, You are my God, who brought Your people out of the house of bondage before You gave them one commandment. Thank You that You first set me free, and then showed me how to live.",
        "Let me have no other gods before You, and let me not carry Your name in vain. Teach me to rest as You rested, to honour my father and my mother, and to guard life, marriage, what belongs to others and the truth. Search the desires of my heart, for I had not known sin but by Your law.",
        "Write Your law on my heart, as You promised. Let me love You with all my heart, soul and mind, and my neighbour as myself, for love is the fulfilling of the law. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-isaiah-53", "category": "watching", "title": "He came once, He will come again", "after": "isaiah-53-suffering-servant",
+     "refs": ["Isaiah 53:5", "Hebrews 9:28", "Acts 1:11"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord Yeshua, You were wounded for our transgressions and bruised for our iniquities, and with Your stripes we are healed. You came the first time just as the prophet said, down to the smallest word.",
+       "So I trust the words that are not yet fulfilled. Unto them that look for You shall You appear the second time without sin unto salvation. This same Yeshua, which is taken up into heaven, shall so come in like manner.",
+       "Make me one who looks for You. Keep my eyes up while I wait. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-1", "category": "watching", "title": "Kingdoms rise and fall: I will wait on You", "after": "mirror-1-four-beasts",
+     "refs": ["Daniel 7:28", "Psalms 46:1-2", "Psalms 27:14"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, after the vision of the four beasts Daniel said: my cogitations much troubled me, but I kept the matter in my heart. Teach me to keep Your word in my heart while I wait.",
+       "Kingdoms rise and fall in the news every day. You are our refuge and strength, a very present help in trouble; therefore will not we fear, though the earth be removed.",
+       "Wait on the LORD: be of good courage, and he shall strengthen thine heart. I will wait, Lord. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-2", "category": "watching", "title": "Do not let me be worn out", "after": "mirror-2-little-horn",
+     "refs": ["Daniel 7:25", "Ephesians 6:13", "Revelation 2:10"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, the little horn shall speak great words against the most High and shall wear out the saints. Do not let me be worn out while I wait for You.",
+       "Help me take unto me the whole armour of God, that I may be able to withstand in the evil day, and having done all, to stand.",
+       "You said: Be thou faithful unto death, and I will give thee a crown of life. Keep me faithful, Lord, one day at a time. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-3", "category": "watching", "title": "Watch: what I say unto you I say unto all", "after": "mirror-3-son-of-man",
+     "refs": ["Daniel 7:13", "Mark 13:33", "Mark 13:37"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord Yeshua, Daniel saw one like the Son of man come with the clouds of heaven to the Ancient of days. That is You, and You will come again.",
+       "You said: Take ye heed, watch and pray: for ye know not when the time is. And what I say unto you I say unto all, Watch.",
+       "I am one of the all. Keep me awake, Lord, and keep me praying. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-4", "category": "watching", "title": "Waiting before the throne", "after": "mirror-4-throne-room",
+     "refs": ["Revelation 4:8", "Isaiah 40:31", "Hebrews 4:16"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Holy, holy, holy, Lord God Almighty, which was, and is, and is to come. Around Your throne they rest not day and night. You are never anxious, and You are never late.",
+       "They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+       "While I wait, let me come boldly unto the throne of grace, to obtain mercy and find grace to help in time of need. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-5", "category": "watching", "title": "Oil in my lamp", "after": "mirror-5-stone-and-rider",
+     "refs": ["Revelation 19:7-8", "Matthew 25:4", "Matthew 25:10", "1 John 2:28"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, before the rider on the white horse comes, heaven says: the marriage of the Lamb is come, and his wife hath made herself ready. Make me ready, Lord. Clothe me in fine linen, clean and white.",
+       "The wise took oil in their vessels with their lamps, and they that were ready went in with him to the marriage, and the door was shut. Keep oil in my lamp.",
+       "Help me abide in You, so that when You appear I may have confidence and not be ashamed before You at Your coming. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-6", "category": "watching", "title": "Though it tarry, wait for it", "after": "mirror-6-the-times",
+     "refs": ["Habakkuk 2:3", "2 Peter 3:9", "Luke 21:19"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, the vision is yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry.",
+       "You are not slack concerning Your promise, as some men count slackness, but longsuffering, not willing that any should perish. While You wait, let me wait with You, and pray for those who do not know You yet.",
+       "In your patience possess ye your souls. Give me that patience. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-mirror-7", "category": "watching", "title": "Blessed is he that waiteth", "after": "mirror-7-sealed-book",
+     "refs": ["Daniel 12:12-13", "Revelation 22:7", "Revelation 22:12"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, You told Daniel: Blessed is he that waiteth. Go thou thy way till the end be: for thou shalt rest, and stand in thy lot at the end of the days.",
+       "Behold, You come quickly: blessed is he that keepeth the sayings of the prophecy of this book. Let me keep them, and not only study them.",
+       "Your reward is with You, to give every man according as his work shall be. Let me go my way faithfully until that day. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-signs-of-the-times", "category": "watching", "title": "Do not let my heart be weighed down", "after": "signs-of-the-times-october-2026",
+     "refs": ["Luke 21:34", "Matthew 24:12-13", "Romans 13:11-12"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, You warned us: take heed to yourselves, lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life, and so that day come upon you unawares. Do not let the news and the worries weigh my heart down.",
+       "Because iniquity shall abound, the love of many shall wax cold. Do not let my love grow cold. He that shall endure unto the end, the same shall be saved.",
+       "It is high time to awake out of sleep, for now is our salvation nearer than when we believed. The night is far spent, the day is at hand. Let me cast off the works of darkness and put on the armour of light. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-the-rapture", "category": "watching", "title": "Children of the day: let us watch", "after": "the-rapture",
+     "refs": ["1 Thessalonians 5:4-6", "Luke 12:35-37", "Philippians 3:20"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, we are not in darkness, that that day should overtake us as a thief. We are the children of light and the children of the day. Therefore let us not sleep, as do others; but let us watch and be sober.",
+       "Let my loins be girded about and my light burning, like a servant who waits for his lord, so that when he cometh and knocketh, I may open unto him immediately. Blessed are those servants, whom the lord when he cometh shall find watching.",
+       "My citizenship is in heaven, from whence also we look for the Saviour. While I wait, let me live here as a citizen of heaven. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-wheat-and-tares", "category": "watching", "title": "Patient until the harvest", "after": "wheat-and-tares",
+     "refs": ["James 5:7-8", "Galatians 6:9", "Matthew 24:45-46"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord of the harvest, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it. Make me patient too, and stablish my heart, for the coming of the Lord draweth nigh.",
+       "Let me not be weary in well doing, for in due season we shall reap, if we faint not.",
+       "Find me a faithful and wise servant, giving meat in due season to those in Your house. Blessed is that servant, whom his lord when he cometh shall find so doing. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-and-be-ready-prayer", "category": "watching", "title": "Be ye also ready", "after": "watch-and-be-ready",
+     "refs": ["Matthew 24:44", "Matthew 25:13", "Matthew 26:41"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord Yeshua, You said: Therefore be ye also ready: for in such an hour as ye think not the Son of man cometh. I do not know the hour, but I can be ready today.",
+       "Watch therefore, for ye know neither the day nor the hour. Keep me awake in a sleepy world, not counting days, but living each one as Yours.",
+       "Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak. Where my flesh is weak, be my strength, until You come. In Yeshua's name, Amen."
      ]}
   ],
   "books": {

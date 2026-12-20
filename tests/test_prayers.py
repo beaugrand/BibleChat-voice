@@ -78,6 +78,25 @@ class PrayerDataTest(unittest.TestCase):
                 have[x] = p["id"]
         self.assertEqual(sorted(paths - set(have)), [], "these Study Paths have no closing prayer")
 
+    def test_every_prophecy_path_has_a_watching_prayer(self):
+        """🪔 Watching and waiting: one prayer to keep watching after each Study Path in the Prophecy category."""
+        index = json.loads(read("web", "paths", "index.json"))
+        prophecy = {p["id"] for p in index if p.get("category") == "Prophecy"}
+        self.assertIn("the-rapture", prophecy)
+        self.assertIn("watching", {c["id"] for c in DATA["categories"]})
+        after = {}
+        for p in DATA["prayers"]:
+            if p["category"] != "watching":
+                self.assertNotIn("after", p, f"{p['id']}: only a watching prayer follows a path this way")
+                continue
+            with self.subTest(prayer=p["id"]):
+                self.assertNotIn("paths", p, "a watching prayer is not the path's closing prayer")
+                self.assertIn(p["after"], prophecy, "a watching prayer follows a prophecy path")
+                self.assertNotIn(p["after"], after, "two watching prayers follow the same path")
+                self.assertTrue(p.get("tags"))
+                after[p["after"]] = p["id"]
+        self.assertEqual(sorted(prophecy - set(after)), [], "these prophecy paths have no watching prayer")
+
     def test_every_book_has_a_prayer_for_read(self):
         ids = {p["id"] for p in DATA["prayers"]}
         for b in BOOKS66:
@@ -122,6 +141,8 @@ out.afraid = P.forAnswer("I am afraid", ["Isaiah 41:10"]).map(p => p.id);
 out.sick = P.forAnswer("pray for my sick mother", []).map(p => p.id);
 out.none = P.forAnswer("zzqx", []).length;
 out.path = P.forPath({{id: "freedom-from-bondage"}}).id;
+out.watch = P.watchFor({{id: "the-rapture"}}).id;
+out.noWatch = P.watchFor({{id: "freedom-from-bondage"}});
 out.mine = P.forPath({{id: "mine-1", title: "Not afraid", steps: [{{refs: ["Isaiah 41:10"]}}]}}).id;
 """)
         self.assertEqual(o["ps91"][0], "ring-of-fire")            # a written prayer from the chapter comes first
@@ -136,6 +157,8 @@ out.mine = P.forPath({{id: "mine-1", title: "Not afraid", steps: [{{refs: ["Isai
         self.assertIn("prayer-of-faith", o["sick"])
         self.assertEqual(o["none"], 0)
         self.assertEqual(o["path"], "path-freedom-from-bondage")
+        self.assertEqual(o["watch"], "watch-the-rapture")       # 🪔 the watching prayer under a prophecy path's closing prayer
+        self.assertIsNone(o["noWatch"])                          # other paths have none
         self.assertEqual(o["mine"], "fear-not")                  # a path someone made: the closest library prayer
 
     def test_copy_the_whole_prayer(self):
@@ -164,6 +187,7 @@ class PrayerPagesTest(unittest.TestCase):
             for part in parts:
                 self.assertIn(part, s, f"{part} missing in {p}")
             self.assertLess(s.index('paths.js"></script>'), s.index('prayers.js"></script>'), "prayers.js borrows the Study Paths adapter")
+        self.assertIn('class="pr-cl-watch', read("web", "prayers.js"))   # 🪔 Keep watching: link under the closing prayer
         self.assertIn("BCPrayers.closing(", read("web", "paths.js"))   # the closing prayer under Questions and answers
         sw = read("web", "sw.js")
         self.assertIn('"prayers.js"', sw); self.assertIn('"prayers.json"', sw)   # offline on the phone

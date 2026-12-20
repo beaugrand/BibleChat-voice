@@ -114,6 +114,8 @@ const BCPrayers = (() => {
     const refs = (path.steps || []).flatMap(s => s.refs || []);   // a path someone made: the library prayer closest to it
     return forAnswer(path.title, refs, 1)[0] || null;
   }
+  /* 🪔 Watching and waiting: the prayer written to follow a prophecy path (its "after" names the path) */
+  const watchFor = path => (data && path && data.prayers.find(p => p.category === "watching" && p.after === path.id)) || null;
   function search(q){
     const w = String(q || "").toLowerCase().trim(); if(!w) return data.prayers;
     return data.prayers.filter(p => (p.title + " " + (p.by || "") + " " + (p.tags || []).join(" ") + " " + p.refs.join(" ") + " " + (p.text || []).join(" ") + " " + cat(p.category).name).toLowerCase().includes(w));
@@ -239,8 +241,8 @@ const BCPrayers = (() => {
     S.view = "prayer"; S.id = id; if(opts && "back" in opts) S.back = opts.back;
     const arrived = S.arrived; S.arrived = false;
     const c = cat(p.category), more = (opts && opts.more) || d.prayers.filter(x => x.category === p.category && x !== p).slice(0, 6);
-    const pathTitle = p.paths && P.pathTitle ? P.pathTitle(p.paths[0]) : "";
-    frame(p.title, `<div class="pr-cat">${c.icon} ${esc(T(c.name))}${p.by ? ` · <span class="pvx">${esc(p.by)}</span>` : ""}${pathTitle ? ` · <a href="#" class="pr-path" data-path="${esc(p.paths[0])}">📜 <span class="pvx">${esc(pathTitle)}</span></a>` : ""}</div>
+    const pathId = p.paths ? p.paths[0] : p.after, pathTitle = pathId && P.pathTitle ? P.pathTitle(pathId) : "";   // a closing prayer, or a 🪔 watching prayer, links back to its path
+    frame(p.title, `<div class="pr-cat">${c.icon} ${esc(T(c.name))}${p.by ? ` · <span class="pvx">${esc(p.by)}</span>` : ""}${pathTitle ? ` · <a href="#" class="pr-path" data-path="${esc(pathId)}">📜 <span class="pvx">${esc(pathTitle)}</span></a>` : ""}</div>
       ${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared this prayer with you."))}</b> ${esc(T("Pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}
       ${opts && opts.intro ? `<p class="pv-lead">${esc(opts.intro)}</p>` : ""}
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
@@ -514,14 +516,17 @@ const BCPrayers = (() => {
     if(!el || !path) return;
     try{ await load(); }catch(e){ return; }
     const p = forPath(path); if(!p || !document.body.contains(el)) return;
+    const watch = watchFor(path);   // 🪔 after a prophecy path: a second, short prayer to keep watching and waiting
     el.innerHTML = `<div class="pr-close-box"><h3>🙏 ${esc(T("A closing prayer"))}</h3><b class="pvx">${esc(p.title)}</b>
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : `<p class="pv-small pvx">${esc(p.by || "")}</p>`}
       <p class="pv-small">${p.refs.map(r => { const q = parse(r); return `<a href="#" class="pv-go" data-b="${esc(q.book)}" data-c="${q.c1}" data-v="${q.v1 || ""}">${esc(A.bookName(q.book) + " " + label(r.slice(q.book.length + 1)))}</a>`; }).join(" · ")}</p>
       <p class="pr-note">${esc(T(noteFor(p)))}</p>
+      ${watch ? `<p class="pr-watch">${esc(T("🪔 Keep watching:"))} <a href="#" class="pr-cl-watch pvx">${esc(watch.title)}</a></p>` : ""}
       <p class="pr-note pr-love">♥ ${esc(T("BibleChat is free. If this study blessed you, you can help keep it free:"))} <a href="https://cash.app/$HansBeaugrand" target="_blank" rel="noopener">Cash App</a> · <a href="https://venmo.com/u/Hans-Beaugrand" target="_blank" rel="noopener">Venmo</a></p>
       <div class="pr-acts"><button class="pv-btn pr-cl-listen">🔊 ${esc(T("Listen to the prayer"))}</button><button class="pv-btn pr-cl-open">🙏 ${esc(T("Open in Prayers"))}</button><button class="pv-btn pr-cl-share">↗ ${esc(T("Share the prayer"))}</button></div></div>`;
     el.querySelector(".pr-cl-listen").onclick = ev => { ev.stopPropagation(); partsOf(p).then(parts => listen(parts, ev.target.closest("button"))); };
     el.querySelector(".pr-cl-open").onclick = ev => { ev.stopPropagation(); stopListen(); open(p.id, {back: null}); };
+    if(watch) el.querySelector(".pr-cl-watch").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); stopListen(); open(watch.id, {back: null}); };
     el.querySelector(".pr-cl-share").onclick = ev => { ev.stopPropagation(); stopListen(); shareFrom(p); };
   }
 
@@ -593,9 +598,9 @@ const BCPrayers = (() => {
 .pr-big .pr-vt{font-size:18.5px;line-height:1.65}.pr-vt sup{color:var(--muted);font-size:.65em;margin-right:2px}
 .pr-note{color:var(--muted);font-size:12.5px;font-style:italic;margin:6px 0 10px}
 .pr-ai{border:1px dashed var(--line);border-radius:14px;padding:8px 12px;margin:6px 0 10px}
-.pr-close-box{margin:22px 0 8px;border-top:1px solid var(--line);padding-top:12px}.pr-close-box h3{margin:0 0 4px;color:var(--accent)}.pr-close-box>b{display:block;margin:0 0 8px}`;
+.pr-close-box{margin:22px 0 8px;border-top:1px solid var(--line);padding-top:12px}.pr-close-box h3{margin:0 0 4px;color:var(--accent)}.pr-close-box>b{display:block;margin:0 0 8px}.pr-watch{margin:10px 0 4px}`;
   return {mount, refresh, openMine, open, close, openChapter, prayAbout, todayCard, closing, openHash, share: shareFrom, isOpen: () => !!root && !root.hidden,
     load, forChapter: (b, c) => data ? forChapter(b, c) : [], forAnswer: (q, r, n) => data ? forAnswer(q, r, n) : [], today: (v, d) => data ? today(v, d) : null,
-    forPath: p => forPath(p), _shareText: (p, vs) => shareText(p, vs), _data: () => data, _setData: d => { data = d; d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); } }};
+    forPath: p => forPath(p), watchFor: p => watchFor(p), _shareText: (p, vs) => shareText(p, vs), _data: () => data, _setData: d => { data = d; d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); } }};
 })();
 if(typeof module !== "undefined") module.exports = BCPrayers;
