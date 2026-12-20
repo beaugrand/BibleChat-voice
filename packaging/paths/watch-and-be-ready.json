@@ -1,0 +1,745 @@
+{
+  "id": "watch-and-be-ready",
+  "title": "Watch and be ready: Matthew 24 and 25",
+  "category": "Prophecy",
+  "red_letters": true,
+  "anim": {
+    "kind": "fire",
+    "x": 58,
+    "y": 56,
+    "s": 12
+  },
+  "share": "Matthew 24 and 25 read whole: the signs, enduring to the end, and four pictures of being ready when He comes.",
+  "opening_question": "When the disciples asked Yeshua for the sign of His coming, He answered with two whole chapters, Matthew 24 and 25. Read them step by step: what He said would come, how to endure, and four pictures of being ready: the servant, the ten virgins, the talents, and the sheep and the goats. Where Christians read a verse in different ways, each reading is named and no verdict is given.",
+  "required_refs": [
+    "Matthew 24:1-51",
+    "Matthew 25:1-46",
+    "Daniel 12:11",
+    "Luke 21:20-24",
+    "Luke 21:34-36"
+  ],
+  "words": [
+    "G4105",
+    "G5278",
+    "G3952",
+    "G1127",
+    "G2092",
+    "G5429",
+    "G4103",
+    "G166"
+  ],
+  "show": 8,
+  "steps": [
+    {
+      "question": "The disciples asked, \"what shall be the sign of thy coming, and of the end of the world?\" What is the first thing Yeshua told them, and what does He call wars, famines and earthquakes?",
+      "apply": "Where am I most easily led astray: by a voice that comes in His name, or by fear when I hear of wars?",
+      "refs": [
+        "Matthew 24:1-8"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G4105",
+          "G5604",
+          "G3952"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"deceive\" is planao. Strong's: \"roam (from safety, truth, or virtue)\". The King James also translates it \"go astray\", \"err\" and \"wander\".",
+          "refs": [
+            "Matthew 24:4"
+          ],
+          "strongs": [
+            "G4105"
+          ]
+        },
+        {
+          "text": "\"sorrows\" is odin, \"a pang or throe, especially of childbirth\". Wars, famines and earthquakes are \"the beginning\" of these pains, and \"the end is not yet\".",
+          "refs": [
+            "Matthew 24:6-8"
+          ],
+          "strongs": [
+            "G5604"
+          ]
+        },
+        {
+          "text": "\"coming\" in verse 3 is parousia, \"a being near, i.e. advent\". Yeshua uses the same word for His coming in verses 27, 37 and 39.",
+          "refs": [
+            "Matthew 24:3",
+            "Matthew 24:27",
+            "Matthew 24:37",
+            "Matthew 24:39"
+          ],
+          "strongs": [
+            "G3952"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What will be done to His disciples, what happens to \"the love of many\", and who \"shall be saved\"? What must happen before the end comes?",
+      "apply": "What is cooling my love right now, and what would help me endure to the end?",
+      "refs": [
+        "Matthew 24:9-14"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G5278",
+          "G4624",
+          "G5594"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"endure\" is hypomeno, \"to stay under (behind), i.e. remain\". Strong's adds: \"bear (trials), have fortitude, persevere\".",
+          "refs": [
+            "Matthew 24:13"
+          ],
+          "strongs": [
+            "G5278"
+          ]
+        },
+        {
+          "text": "\"offended\" in verse 10 is skandalizo, \"to entrap, i.e. trip up\". Then they \"betray one another\" and \"hate one another\".",
+          "refs": [
+            "Matthew 24:10"
+          ],
+          "strongs": [
+            "G4624"
+          ]
+        },
+        {
+          "text": "\"wax cold\" is psucho, \"to breathe\", and so \"to chill\". The love that grows cold is agape.",
+          "refs": [
+            "Matthew 24:12"
+          ],
+          "strongs": [
+            "G5594",
+            "G26"
+          ]
+        },
+        {
+          "text": "Before the end, \"this gospel of the kingdom shall be preached in all the world for a witness unto all nations\".",
+          "refs": [
+            "Matthew 24:14"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What will they see \"stand in the holy place\", what must those in Judaea do, and how is the coming of the Son of man different from a Christ in \"the desert\" or in \"the secret chambers\"?",
+      "apply": "If someone told me Christ is here or there, do I know His words well enough to \"believe it not\"?",
+      "refs": [
+        "Matthew 24:15-28",
+        "Daniel 12:11",
+        "Luke 21:20-24"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G946",
+          "G2050",
+          "G2347"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"the abomination of desolation\" is bdelygma and eremosis: \"a detestation\" and \"despoliation\". Yeshua says it was \"spoken of by Daniel the prophet\". Daniel 12:11 speaks of \"the abomination that maketh desolate\".",
+          "refs": [
+            "Matthew 24:15",
+            "Daniel 12:11"
+          ],
+          "strongs": [
+            "G946",
+            "G2050"
+          ]
+        },
+        {
+          "text": "Where Matthew says \"the abomination of desolation\", Luke says \"Jerusalem compassed with armies\". Some read these verses as fulfilled when Rome destroyed Jerusalem and the temple in AD 70; others as still to come before His return; others as both.",
+          "refs": [
+            "Matthew 24:15",
+            "Luke 21:20"
+          ]
+        },
+        {
+          "text": "\"tribulation\" in verse 21 is thlipsis, \"pressure\". The King James also gives \"anguish\" and \"persecution\".",
+          "refs": [
+            "Matthew 24:21"
+          ],
+          "strongs": [
+            "G2347"
+          ]
+        },
+        {
+          "text": "Against those who say \"he is in the desert\", Yeshua says: \"as the lightning cometh out of the east, and shineth even unto the west; so shall also the coming of the Son of man be\".",
+          "refs": [
+            "Matthew 24:26-27"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What happens \"Immediately after the tribulation of those days\"? What does the fig tree teach, and what did Yeshua say \"shall not pass away\"?",
+      "apply": "When I read the news, am I trying to guess a date, or learning that \"it is near, even at the doors\" and getting ready?",
+      "refs": [
+        "Matthew 24:29-35"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G1588",
+          "G1074"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"elect\" is eklektos, \"select\"; the King James also says \"chosen\". The same word is in verses 22, 24 and 31: the days are shortened \"for the elect's sake\", and the angels \"gather together his elect\".",
+          "refs": [
+            "Matthew 24:22",
+            "Matthew 24:24",
+            "Matthew 24:31"
+          ],
+          "strongs": [
+            "G1588"
+          ]
+        },
+        {
+          "text": "\"generation\" in verse 34 is genea, \"a generation; by implication, an age\". Christians read \"This generation\" in different ways: the people living when Yeshua spoke, the generation that sees these signs, or the Jewish people as a whole.",
+          "refs": [
+            "Matthew 24:34"
+          ],
+          "strongs": [
+            "G1074"
+          ]
+        },
+        {
+          "text": "The fig tree shows that summer is near; Yeshua's words are surer still: \"Heaven and earth shall pass away\", but His words \"shall not pass away\".",
+          "refs": [
+            "Matthew 24:32",
+            "Matthew 24:35"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Who knows \"that day and hour\"? What were people doing \"in the days that were before the flood\", and what does Yeshua tell us to do?",
+      "apply": "If He came this very hour, what would I want to have done differently today?",
+      "refs": [
+        "Matthew 24:36-44",
+        "Luke 21:34-36"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G1127",
+          "G2092"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"Watch\" is gregoreuo, \"to keep awake\". The King James words for it are \"be vigilant, wake\" and \"watch\".",
+          "refs": [
+            "Matthew 24:42"
+          ],
+          "strongs": [
+            "G1127"
+          ]
+        },
+        {
+          "text": "\"ready\" in verse 44 is hetoimos, \"adjusted, i.e. ready\"; the King James also translates it \"prepared\".",
+          "refs": [
+            "Matthew 24:44"
+          ],
+          "strongs": [
+            "G2092"
+          ]
+        },
+        {
+          "text": "Before the flood they were \"eating and drinking, marrying and giving in marriage\", and \"knew not until the flood came\".",
+          "refs": [
+            "Matthew 24:38-39"
+          ]
+        },
+        {
+          "text": "Luke adds: \"take heed to yourselves, lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life\", and \"Watch ye therefore, and pray always\".",
+          "refs": [
+            "Luke 21:34",
+            "Luke 21:36"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What is the \"faithful and wise servant\" doing when his lord comes, and what does the \"evil servant\" say in his heart?",
+      "apply": "Who has He given me to feed and care for while I wait, and am I doing it?",
+      "refs": [
+        "Matthew 24:45-51"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G4103",
+          "G5429"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"faithful\" is pistos, \"trustworthy\"; \"wise\" is phronimos, \"thoughtful\" or \"discreet\". The same word \"wise\" is used for the five wise virgins in Matthew 25:2.",
+          "refs": [
+            "Matthew 24:45",
+            "Matthew 25:2"
+          ],
+          "strongs": [
+            "G4103",
+            "G5429"
+          ]
+        },
+        {
+          "text": "The evil servant does not say his lord will never come. He says \"My lord delayeth his coming\", and then begins \"to smite his fellowservants, and to eat and drink with the drunken\".",
+          "refs": [
+            "Matthew 24:48-49"
+          ]
+        },
+        {
+          "text": "The servant is not blessed for guessing the hour, but for what his lord finds: \"Blessed is that servant\" whom he \"shall find so doing\".",
+          "refs": [
+            "Matthew 24:46"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What did the wise virgins take that the foolish did not, what happened \"at midnight\", and what did the bridegroom say to those who came afterward?",
+      "apply": "What is the oil in my life that no one can lend me at the last moment, and am I keeping it full?",
+      "refs": [
+        "Matthew 25:1-13"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G5429",
+          "G3474",
+          "G2092"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "\"foolish\" is moros, \"heedless\"; \"wise\" is phronimos, the same word as for the faithful servant in Matthew 24:45.",
+          "refs": [
+            "Matthew 25:2",
+            "Matthew 24:45"
+          ],
+          "strongs": [
+            "G3474",
+            "G5429"
+          ]
+        },
+        {
+          "text": "All ten \"slumbered and slept\". What set them apart was that \"the wise took oil in their vessels with their lamps\".",
+          "refs": [
+            "Matthew 25:4-5"
+          ]
+        },
+        {
+          "text": "\"they that were ready went in with him to the marriage\". Ready is hetoimos, the same word as \"be ye also ready\" in Matthew 24:44.",
+          "refs": [
+            "Matthew 25:10",
+            "Matthew 24:44"
+          ],
+          "strongs": [
+            "G2092"
+          ]
+        },
+        {
+          "text": "Christians read the oil in different ways: the Holy Spirit, faith, good works, or a life truly prepared. The parable itself ends: \"Watch therefore, for ye know neither the day nor the hour\".",
+          "refs": [
+            "Matthew 25:13"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "What did each servant do with the talents he was given? What did the lord say to the two who gained more, and to the one who hid his talent?",
+      "apply": "What has He put in my hands, and am I hiding any of it in the earth because I am afraid?",
+      "refs": [
+        "Matthew 25:14-30"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G5007",
+          "G4103"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "A talent, talanton, was \"a certain weight\", a sum of money. Each servant got \"according to his several ability\".",
+          "refs": [
+            "Matthew 25:15"
+          ],
+          "strongs": [
+            "G5007"
+          ]
+        },
+        {
+          "text": "The servant with five and the servant with two hear the same words: \"Well done, good and faithful servant\".",
+          "refs": [
+            "Matthew 25:21",
+            "Matthew 25:23"
+          ]
+        },
+        {
+          "text": "The third servant says \"I was afraid\". His lord calls him \"wicked and slothful\".",
+          "refs": [
+            "Matthew 25:25-26"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "When the Son of man sits \"upon the throne of his glory\", what does He name when He separates the sheep from the goats, and what did neither group know?",
+      "apply": "Who near me is hungry, a stranger, sick or in prison, and what will I do for them this week?",
+      "refs": [
+        "Matthew 25:31-46"
+      ],
+      "look_closer": {
+        "strongs": [
+          "G1247",
+          "G166",
+          "G80"
+        ],
+        "xref_top": 5
+      },
+      "compare": [
+        "KJV",
+        "ETH",
+        "BSB"
+      ],
+      "notes": [
+        "scofield",
+        "henry"
+      ],
+      "facts": [
+        {
+          "text": "Both groups ask the same question: \"Lord, when saw we thee\".",
+          "refs": [
+            "Matthew 25:37",
+            "Matthew 25:44"
+          ]
+        },
+        {
+          "text": "\"minister\" in verse 44 is diakoneo, \"to be an attendant, i.e. wait upon\".",
+          "refs": [
+            "Matthew 25:44"
+          ],
+          "strongs": [
+            "G1247"
+          ]
+        },
+        {
+          "text": "\"everlasting punishment\" and \"life eternal\" in verse 46 use the same Greek word, aionios, \"perpetual\".",
+          "refs": [
+            "Matthew 25:46"
+          ],
+          "strongs": [
+            "G166"
+          ]
+        },
+        {
+          "text": "Christians read \"the least of these my brethren\" in different ways: His disciples (in Matthew 12:49-50 He calls them \"my brethren\"), the Jewish people, or anyone in need.",
+          "refs": [
+            "Matthew 25:40",
+            "Matthew 12:49-50"
+          ]
+        }
+      ]
+    }
+  ],
+  "remember": [
+    {
+      "text": "\"Take heed that no man deceive you\"",
+      "refs": [
+        "Matthew 24:4"
+      ]
+    },
+    {
+      "text": "\"he that shall endure unto the end, the same shall be saved\"",
+      "refs": [
+        "Matthew 24:13"
+      ]
+    },
+    {
+      "text": "\"Heaven and earth shall pass away, but my words shall not pass away\"",
+      "refs": [
+        "Matthew 24:35"
+      ]
+    },
+    {
+      "text": "\"Watch therefore: for ye know not what hour your Lord doth come\" ... \"Therefore be ye also ready\"",
+      "refs": [
+        "Matthew 24:42",
+        "Matthew 24:44"
+      ]
+    },
+    {
+      "text": "\"Blessed is that servant, whom his lord when he cometh shall find so doing\"",
+      "refs": [
+        "Matthew 24:46"
+      ]
+    },
+    {
+      "text": "\"Well done, good and faithful servant\"",
+      "refs": [
+        "Matthew 25:23"
+      ]
+    },
+    {
+      "text": "\"Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me\"",
+      "refs": [
+        "Matthew 25:40"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which verse says \"Take heed that no man deceive you\"?",
+      "type": "find_the_verse",
+      "answer_refs": [
+        "Matthew 24:4"
+      ]
+    },
+    {
+      "q": "What does Yeshua call wars, famines, pestilences and earthquakes?",
+      "type": "multiple_choice",
+      "options": [
+        "The beginning of sorrows",
+        "The end of the world",
+        "The sign of His coming",
+        "The great tribulation"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 24:8"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "beginning"
+      }
+    },
+    {
+      "q": "Fill in the word: \"But he that shall ___ unto the end, the same shall be saved.\"",
+      "type": "fill_word",
+      "ref": "Matthew 24:13",
+      "bible": "KJV",
+      "word": "endure"
+    },
+    {
+      "q": "Because iniquity shall abound, what shall wax cold?",
+      "type": "multiple_choice",
+      "options": [
+        "The love of many",
+        "The faith of the elect",
+        "The hearts of kings",
+        "The waters of the sea"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 24:12"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "love"
+      }
+    },
+    {
+      "q": "Which verse says the gospel of the kingdom shall be preached \"for a witness unto all nations\"?",
+      "type": "find_the_verse",
+      "answer_refs": [
+        "Matthew 24:14"
+      ]
+    },
+    {
+      "q": "How will the coming of the Son of man be, according to Matthew 24:27?",
+      "type": "multiple_choice",
+      "options": [
+        "As the lightning from the east to the west",
+        "In the secret chambers",
+        "In the desert",
+        "As a whisper in the night"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 24:27"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "lightning"
+      }
+    },
+    {
+      "q": "Which verse says \"Heaven and earth shall pass away, but my words shall not pass away\"?",
+      "type": "find_the_verse",
+      "answer_refs": [
+        "Matthew 24:35"
+      ]
+    },
+    {
+      "q": "Fill in the word: \"___ therefore: for ye know not what hour your Lord doth come.\"",
+      "type": "fill_word",
+      "ref": "Matthew 24:42",
+      "bible": "KJV",
+      "word": "Watch"
+    },
+    {
+      "q": "What does the evil servant say in his heart?",
+      "type": "multiple_choice",
+      "options": [
+        "My lord delayeth his coming",
+        "My lord is a hard man",
+        "My lord will never come",
+        "I know not my lord"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 24:48"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "delayeth"
+      }
+    },
+    {
+      "q": "What did the wise virgins take that the foolish did not?",
+      "type": "multiple_choice",
+      "options": [
+        "Oil in their vessels",
+        "Extra lamps",
+        "Bread for the night",
+        "A gift for the bridegroom"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 25:4"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "oil"
+      }
+    },
+    {
+      "q": "Fill in the word: \"and they that were ___ went in with him to the marriage: and the door was shut.\"",
+      "type": "fill_word",
+      "ref": "Matthew 25:10",
+      "bible": "KJV",
+      "word": "ready"
+    },
+    {
+      "q": "Why did the servant with one talent hide it in the earth?",
+      "type": "multiple_choice",
+      "options": [
+        "He was afraid",
+        "He lost it",
+        "His lord told him to",
+        "He wanted to keep it safe for the poor"
+      ],
+      "answer": 0,
+      "answer_refs": [
+        "Matthew 25:25"
+      ],
+      "check": {
+        "bible": "KJV",
+        "word": "afraid"
+      }
+    },
+    {
+      "q": "Which verse says \"Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me\"?",
+      "type": "find_the_verse",
+      "answer_refs": [
+        "Matthew 25:40"
+      ]
+    }
+  ],
+  "sources": [
+    "KJV",
+    "ETH",
+    "BSB",
+    "Strong's",
+    "OpenBible cross-references",
+    "Scofield (1917)",
+    "Matthew Henry"
+  ]
+}
