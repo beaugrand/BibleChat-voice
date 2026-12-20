@@ -304,8 +304,9 @@ const BCPaths = (() => {
      8 seconds of silence = no answer this time, and it goes on. The step it is on is saved, so "Continue guided study"
      starts there again. Listening is the browser's (A.hear = web/voice.js on the phone); the computer has no A.hear,
      so no button there.
-     For now one path (Hans, 17 November 2026): Forgiveness. More are added to GUIDED once he approves. */
-  const GUIDED = new Set(["forgiveness"]);
+     Paths with guided study: Forgiveness (Hans, 17 November 2026) and Watch and be ready, Matthew 24 and 25 (20 December
+     2026). More are added to GUIDED once he approves. */
+  const GUIDED = new Set(["forgiveness", "watch-and-be-ready"]);
   const canGuide = p => !!(p && !p.mine && GUIDED.has(p.id) && A && A.hear);
   const GD = {on: false, paused: false, tok: 0, parts: [], part: 0, i: 0, ctl: null, hearing: null, moving: false, phase: "", heard: ""};
   const GD_CMD = {repeat: /^(repeat|again|say (that|it) again|once more|wiederholen|nochmal|noch einmal|repetir|repite|otra vez)$/i,

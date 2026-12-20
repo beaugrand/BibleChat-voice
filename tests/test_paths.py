@@ -138,6 +138,17 @@ class PathRulesTest(unittest.TestCase):
         self.assertNotIn("Jesus", text)   # Yeshua in our own words; verse text is never in the file
         self.assertTrue(os.path.exists(os.path.join(ROOT, "web", "paths", "img", "forgiveness.jpg")))
 
+    def test_watch_and_be_ready_path(self):
+        """Matthew 24 and 25 read whole (20 December 2026), in Prophecy: every verse of both chapters is in a step, and
+        every step has facts and a "For me" line, so guided study by voice can read, ask, reflect and apply."""
+        f = load(os.path.join(bp.SRC_DIR, "watch-and-be-ready.json"))
+        self.assertEqual(f["category"], "Prophecy"); self.assertNotIn("group", f); self.assertTrue(f["red_letters"])
+        for r in ("Matthew 24:1-51", "Matthew 25:1-46"):
+            self.assertIn(r, f["required_refs"])
+        self.assertTrue(all(s.get("apply") and s.get("facts") for s in f["steps"]))
+        self.assertNotIn("Jesus", json.dumps(f))   # Yeshua in our own words; verse text is never in the file
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "web", "paths", "img", "watch-and-be-ready.jpg")))
+
     def test_faith_path(self):
         """The second common topic: Faith, with Ephesians 2:8-9 and James 2:14-26 on the screen together."""
         f = load(os.path.join(bp.SRC_DIR, "faith.json"))
