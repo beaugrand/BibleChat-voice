@@ -106,7 +106,7 @@ class FeedFilesTest(unittest.TestCase):
             for k in ("title", "text", "icon"):
                 self.assertTrue(c.get(k), (c["id"], k))
             a = c["action"]
-            self.assertIn(a["type"], ("paths", "path", "prayers", "lens", "link"))
+            self.assertIn(a["type"], ("paths", "path", "prayers", "lens", "link", "video"))
             if a["type"] == "path":
                 self.assertIn(a["target"], paths)
             if a["type"] == "link":

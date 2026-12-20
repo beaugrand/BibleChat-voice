@@ -148,6 +148,7 @@ const BCFeed = (() => {
     if(a === "prayer") return A.openPrayer(t);
     if(a === "prayers") return A.openPrayers();
     if(a === "lens") return A.lens();
+    if(a === "video") return A.video();
     if(a === "link") return A.link(t);
     if(a === "top") return A.top();
     const v = verseKeys[b.dataset.i]; if(!v) return;
