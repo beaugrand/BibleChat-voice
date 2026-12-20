@@ -1,0 +1,835 @@
+{
+ "id": "to-him-that-overcometh",
+ "title": "To him that overcometh: the letters to the seven churches",
+ "category": "Prophecy",
+ "read_along": {
+  "label": "TS2009",
+  "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+ },
+ "anim": {
+  "kind": "stars"
+ },
+ "red_letters": true,
+ "opening_question": "Before the seals, the trumpets and the beast, Yeshua sends seven letters to His people. Each one says \"I know thy works\" and ends with a promise \"to him that overcometh\". What does He praise, what does He warn against, and what does He tell His people to do until He comes?",
+ "share": "Yeshua's seven letters in Revelation 2 and 3: what He tells His people to do, and to avoid, until He comes.",
+ "required_refs": [
+  "Revelation 1:9-20",
+  "Revelation 2:1-7",
+  "Genesis 3:24",
+  "Revelation 22:2",
+  "Revelation 2:8-11",
+  "John 16:33",
+  "Revelation 2:12-17",
+  "Numbers 31:16",
+  "Revelation 2:18-29",
+  "1 Kings 16:31",
+  "Revelation 22:16",
+  "Revelation 3:1-6",
+  "Matthew 24:42-44",
+  "1 Thessalonians 5:2-6",
+  "Matthew 10:32",
+  "Revelation 3:7-13",
+  "John 17:15",
+  "Revelation 3:14-22",
+  "Colossians 4:13-16",
+  "Revelation 12:11",
+  "1 John 5:4-5",
+  "Revelation 21:7",
+  "Matthew 24:13",
+  "Revelation 3:21"
+ ],
+ "words": [
+  "G3528",
+  "G2041",
+  "G3340",
+  "G2902",
+  "G5083",
+  "G1127",
+  "G5513",
+  "G4735",
+  "G26",
+  "G2347"
+ ],
+ "show": 8,
+ "steps": [
+  {
+   "question": "Who speaks to the seven churches, how does John see Him, and what are the seven stars and the seven golden candlesticks?",
+   "intro": "Background first: John on Patmos, and the vision that comes before the letters (Revelation 1).",
+   "apply": "When I picture Yeshua, do I see Him walking among His people, holding them in His right hand?",
+   "refs": [
+    "Revelation 1:9-20"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G3087",
+     "G792",
+     "G32",
+     "G1577"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"The seven stars are the angels of the seven churches: and the seven candlesticks which thou sawest are the seven churches.\" \"Angel\" is the Greek angelos, \"a messenger\"; \"candlestick\" is luchnia, \"a lamp-stand\".",
+     "refs": [
+      "Revelation 1:20"
+     ],
+     "strongs": [
+      "G32",
+      "G3087"
+     ]
+    },
+    {
+     "text": "The One who writes is the One John saw: \"Fear not; I am the first and the last\" ... \"I am he that liveth, and was dead\". Each letter opens with a part of this picture.",
+     "refs": [
+      "Revelation 1:17-18",
+      "Revelation 2:1",
+      "Revelation 2:8"
+     ]
+    },
+    {
+     "text": "Christians read the seven letters in more than one way: as letters to seven real churches in Asia, as words for every church in every age, as a word to each one \"that hath an ear\", and some (Scofield among them) also as seven stages of church history up to the end. The text fits each; BibleChat gives no verdict.",
+     "refs": [
+      "Revelation 1:11",
+      "Revelation 2:7"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Ephesus: what did they do well, what had they left, and what three things did He tell them to do?",
+   "apply": "Is my love for Yeshua as warm as it was at first, or have good works and right teaching taken its place?",
+   "refs": [
+    "Revelation 2:1-7",
+    "Genesis 3:24",
+    "Revelation 22:2"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G26",
+     "G4413",
+     "G3340",
+     "G3528"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "He praises their \"labour\" and \"patience\", and that they \"tried them which say they are apostles, and are not\". Then: \"I have somewhat against thee, because thou hast left thy first love\".",
+     "refs": [
+      "Revelation 2:2-4"
+     ],
+     "strongs": [
+      "G26"
+     ]
+    },
+    {
+     "text": "Three commands: \"Remember therefore from whence thou art fallen, and repent, and do the first works\". \"Repent\" is the Greek metanoeo, \"to think differently or afterwards\".",
+     "refs": [
+      "Revelation 2:5"
+     ],
+     "strongs": [
+      "G3340"
+     ]
+    },
+    {
+     "text": "\"Overcometh\" is the Greek nikao, \"to subdue\". Every one of the seven letters ends with a promise to the one who overcomes.",
+     "refs": [
+      "Revelation 2:7"
+     ],
+     "strongs": [
+      "G3528"
+     ]
+    },
+    {
+     "text": "The way to the tree of life was kept by Cherubim and \"a flaming sword\" in Genesis 3. Here it is promised again: \"To him that overcometh will I give to eat of the tree of life\", and it stands in the city in Revelation 22.",
+     "refs": [
+      "Genesis 3:24",
+      "Revelation 2:7",
+      "Revelation 22:2"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Smyrna: what did they lack, what did they have, and what did He tell them to do in the face of prison and tribulation?",
+   "apply": "If following Yeshua costs me something this year, what helps me to be faithful and not afraid?",
+   "refs": [
+    "Revelation 2:8-11",
+    "John 16:33"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G2347",
+     "G4735",
+     "G4103"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I know thy works, and tribulation, and poverty, (but thou art rich)\". \"Tribulation\" is the Greek thlipsis, \"pressure\".",
+     "refs": [
+      "Revelation 2:9"
+     ],
+     "strongs": [
+      "G2347"
+     ]
+    },
+    {
+     "text": "\"Fear none of those things which thou shalt suffer\" ... \"be thou faithful unto death, and I will give thee a crown of life.\" \"Crown\" is stephanos, \"a chaplet\", the victor's wreath.",
+     "refs": [
+      "Revelation 2:10"
+     ],
+     "strongs": [
+      "G4735"
+     ]
+    },
+    {
+     "text": "Smyrna and Philadelphia are the only two of the seven churches with no word against them. Both were poor or weak in the eyes of the world.",
+     "refs": [
+      "Revelation 2:9",
+      "Revelation 3:8"
+     ]
+    },
+    {
+     "text": "Yeshua had said it before: \"In the world ye shall have tribulation: but be of good cheer; I have overcome the world.\"",
+     "refs": [
+      "John 16:33"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Pergamos: where did they live, what did they hold fast, and what teaching did He say they had among them?",
+   "apply": "Is there a stumblingblock in my life that I would not have chosen if I had seen it plainly?",
+   "refs": [
+    "Revelation 2:12-17",
+    "Numbers 31:16"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G2362",
+     "G3131",
+     "G5586"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"Seat\" in \"where Satan's seat is\" is the Greek thronos; the Ethiopian Canon and the BSB read \"throne\". Even there: \"thou holdest fast my name, and hast not denied my faith\".",
+     "refs": [
+      "Revelation 2:13"
+     ],
+     "strongs": [
+      "G2362"
+     ]
+    },
+    {
+     "text": "Balaam's way: he \"taught Balac to cast a stumblingblock before the children of Israel, to eat things sacrificed unto idols, and to commit fornication\". Numbers names \"the counsel of Balaam\" behind the sin at Peor.",
+     "refs": [
+      "Revelation 2:14",
+      "Numbers 31:16"
+     ]
+    },
+    {
+     "text": "Who the Nicolaitanes were, Scripture does not say. It says only that Ephesus hated their deeds and that some in Pergamos held their teaching.",
+     "refs": [
+      "Revelation 2:6",
+      "Revelation 2:15"
+     ]
+    },
+    {
+     "text": "\"Repent; or else I will come unto thee quickly\". To him that overcometh: \"the hidden manna\" and \"a white stone\". \"Stone\" is psephos, \"a pebble\".",
+     "refs": [
+      "Revelation 2:16-17"
+     ],
+     "strongs": [
+      "G5586"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Thyatira: what was growing there, what did they put up with, and what did He tell the rest to do until He comes?",
+   "apply": "What am I putting up with, in my life or among my friends, that Yeshua plainly calls sin?",
+   "refs": [
+    "Revelation 2:18-29",
+    "1 Kings 16:31",
+    "Revelation 22:16"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G2902",
+     "G2041",
+     "G4202"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "He praises \"charity, and service, and faith, and thy patience\", \"and the last to be more than the first\".",
+     "refs": [
+      "Revelation 2:19"
+     ]
+    },
+    {
+     "text": "\"Thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants\". \"I gave her space to repent of her fornication; and she repented not.\"",
+     "refs": [
+      "Revelation 2:20-21"
+     ]
+    },
+    {
+     "text": "The first Jezebel was Ahab's wife: he \"took to wife Jezebel the daughter of Ethbaal\" and served Baal. Whether the woman of Thyatira bore that name or is called by it, readers differ.",
+     "refs": [
+      "1 Kings 16:31",
+      "Revelation 2:20"
+     ]
+    },
+    {
+     "text": "\"I am he which searcheth the reins and hearts: and I will give unto every one of you according to your works.\"",
+     "refs": [
+      "Revelation 2:23"
+     ],
+     "strongs": [
+      "G2041"
+     ]
+    },
+    {
+     "text": "To the rest: \"hold fast till I come\". \"Hold fast\" is krateo, \"to use strength\". The promise: \"I will give him the morning star\", and Yeshua says, \"I am the root and the offspring of David, and the bright and morning star\".",
+     "refs": [
+      "Revelation 2:25",
+      "Revelation 2:28",
+      "Revelation 22:16"
+     ],
+     "strongs": [
+      "G2902"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Sardis: what name did they have, what did He find, and what happens if they do not watch?",
+   "apply": "Is my faith alive, or only a name? What would \"Be watchful\" mean for me this week?",
+   "refs": [
+    "Revelation 3:1-6",
+    "Matthew 24:42-44",
+    "1 Thessalonians 5:2-6",
+    "Matthew 10:32"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G1127",
+     "G2198"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I know thy works, that thou hast a name that thou livest, and art dead.\" The BSB reads \"a reputation for being alive\".",
+     "refs": [
+      "Revelation 3:1"
+     ]
+    },
+    {
+     "text": "\"Be watchful, and strengthen the things which remain\". \"Watchful\" is gregoreuo, \"to keep awake\"; the Ethiopian Canon and the BSB read \"Wake up\".",
+     "refs": [
+      "Revelation 3:2"
+     ],
+     "strongs": [
+      "G1127"
+     ]
+    },
+    {
+     "text": "\"If therefore thou shalt not watch, I will come on thee as a thief\". The same picture as Matthew 24:43, and Paul: \"ye, brethren, are not in darkness, that that day should overtake you as a thief.\"",
+     "refs": [
+      "Revelation 3:3",
+      "Matthew 24:43",
+      "1 Thessalonians 5:4"
+     ]
+    },
+    {
+     "text": "\"A few names even in Sardis which have not defiled their garments\" shall walk with Him in white. \"I will confess his name before my Father\", as He said in Matthew 10:32.",
+     "refs": [
+      "Revelation 3:4-5",
+      "Matthew 10:32"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Philadelphia: what door did He set before them, what had they kept with little strength, and what did He promise them?",
+   "apply": "With only a little strength, what is the one thing He asks me to hold fast?",
+   "refs": [
+    "Revelation 3:7-13",
+    "John 17:15"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G5083",
+     "G3986"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word, and hast not denied my name.\"",
+     "refs": [
+      "Revelation 3:8"
+     ]
+    },
+    {
+     "text": "\"Because thou hast kept the word of my patience, I also will keep thee from the hour of temptation\". Both \"kept\" and \"keep\" are tereo, \"to guard\". \"Temptation\" is peirasmos, \"a putting to proof\"; the Ethiopian Canon and the BSB read \"the hour of testing\".",
+     "refs": [
+      "Revelation 3:10"
+     ],
+     "strongs": [
+      "G5083",
+      "G3986"
+     ]
+    },
+    {
+     "text": "Christians read \"keep thee from the hour\" in more than one way: kept out of that hour (taken away before it), or kept safe through it, as Yeshua prayed, \"not that thou shouldest take them out of the world, but that thou shouldest keep them from the evil.\" The path The rapture: what does the Bible say? sets these readings side by side. BibleChat gives no verdict.",
+     "refs": [
+      "Revelation 3:10",
+      "John 17:15"
+     ]
+    },
+    {
+     "text": "\"Behold, I come quickly: hold that fast which thou hast\". To him that overcometh: \"a pillar in the temple of my God\".",
+     "refs": [
+      "Revelation 3:11-12"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Laodicea: what did they say about themselves, what did Yeshua see, and what did He counsel them to buy?",
+   "apply": "Where do I say I \"have need of nothing\"? What would opening the door to Him look like today?",
+   "refs": [
+    "Revelation 3:14-22",
+    "Colossians 4:13-16"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G5513",
+     "G1650",
+     "G3809"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "scofield",
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I know thy works, that thou art neither cold nor hot\". \"Lukewarm\" is chliaros, \"tepid\". The KJV reads \"spue thee out\"; the Ethiopian Canon and the BSB read \"vomit\".",
+     "refs": [
+      "Revelation 3:15-16"
+     ],
+     "strongs": [
+      "G5513"
+     ]
+    },
+    {
+     "text": "They said, \"I am rich, and increased with goods, and have need of nothing\"; He saw \"wretched, and miserable, and poor, and blind, and naked\". His counsel: \"gold tried in the fire\", \"white raiment\" and \"eyesalve\".",
+     "refs": [
+      "Revelation 3:17-18"
+     ]
+    },
+    {
+     "text": "\"As many as I love, I rebuke and chasten: be zealous therefore, and repent\". Then: \"Behold, I stand at the door, and knock\". These words are written to a church.",
+     "refs": [
+      "Revelation 3:19-20"
+     ]
+    },
+    {
+     "text": "Outside the Bible, not Scripture: many historians note that Laodicea's water came by aqueduct and arrived lukewarm, unlike the hot springs of nearby Hierapolis and the cold water of Colossae. Paul names Laodicea and Hierapolis together.",
+     "refs": [
+      "Revelation 3:16",
+      "Colossians 4:13"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Living it out: what does every letter begin and end with, how do His people overcome, and what does He tell them to do and to avoid until He comes?",
+   "apply": "Of the seven letters, which one speaks most to me today, and what is the one thing He tells me to do?",
+   "refs": [
+    "Revelation 12:11",
+    "1 John 5:4-5",
+    "Revelation 21:7",
+    "Matthew 24:13",
+    "Revelation 3:21"
+   ],
+   "look_closer": {
+    "strongs": [
+     "G3528",
+     "G5281"
+    ],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Every letter says \"I know thy works\" or \"I know\" and ends \"He that hath an ear, let him hear what the Spirit saith unto the churches\". He knows each one, and each one is to listen.",
+     "refs": [
+      "Revelation 2:2",
+      "Revelation 2:29",
+      "Revelation 3:22"
+     ]
+    },
+    {
+     "text": "What He tells His people to do: remember, repent and do the first works; fear not and be faithful unto death; hold fast till He comes; be watchful and strengthen what remains; keep His word and deny not His name; be zealous, and open the door to Him.",
+     "refs": [
+      "Revelation 2:5",
+      "Revelation 2:10",
+      "Revelation 2:25",
+      "Revelation 3:2-3",
+      "Revelation 3:8",
+      "Revelation 3:11",
+      "Revelation 3:19-20"
+     ]
+    },
+    {
+     "text": "What He warns against: leaving the first love; the teaching of Balaam and of the Nicolaitanes; putting up with a false prophetess; a name that lives while it is dead; and being lukewarm, trusting in riches.",
+     "refs": [
+      "Revelation 2:4",
+      "Revelation 2:14-15",
+      "Revelation 2:20",
+      "Revelation 3:1",
+      "Revelation 3:16-17"
+     ]
+    },
+    {
+     "text": "How they overcome: \"this is the victory that overcometh the world, even our faith\"; \"they overcame him by the blood of the Lamb, and by the word of their testimony; and they loved not their lives unto the death.\" And He Himself: \"even as I also overcame\".",
+     "refs": [
+      "1 John 5:4",
+      "Revelation 12:11",
+      "Revelation 3:21"
+     ]
+    },
+    {
+     "text": "\"He that overcometh shall inherit all things\". \"He that shall endure unto the end, the same shall be saved.\"",
+     "refs": [
+      "Revelation 21:7",
+      "Matthew 24:13"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"To him that overcometh will I give to eat of the tree of life\"",
+   "refs": [
+    "Revelation 2:7"
+   ]
+  },
+  {
+   "text": "\"Remember therefore from whence thou art fallen, and repent, and do the first works\"",
+   "refs": [
+    "Revelation 2:5"
+   ]
+  },
+  {
+   "text": "\"be thou faithful unto death, and I will give thee a crown of life\"",
+   "refs": [
+    "Revelation 2:10"
+   ]
+  },
+  {
+   "text": "\"If therefore thou shalt not watch, I will come on thee as a thief\"",
+   "refs": [
+    "Revelation 3:3"
+   ]
+  },
+  {
+   "text": "\"Behold, I come quickly: hold that fast which thou hast, that no man take thy crown\"",
+   "refs": [
+    "Revelation 3:11"
+   ]
+  },
+  {
+   "text": "\"Behold, I stand at the door, and knock\"",
+   "refs": [
+    "Revelation 3:20"
+   ]
+  },
+  {
+   "text": "\"He that hath an ear, let him hear what the Spirit saith unto the churches\"",
+   "refs": [
+    "Revelation 3:22"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Fill in the word: \"thou hast left thy first ___\"",
+   "type": "fill_word",
+   "ref": "Revelation 2:4",
+   "bible": "KJV",
+   "word": "love"
+  },
+  {
+   "q": "Which verse says \"be thou faithful unto death, and I will give thee a crown of life\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 2:10"
+   ]
+  },
+  {
+   "q": "In Revelation 1:20, what are the seven golden candlesticks?",
+   "type": "multiple_choice",
+   "options": [
+    "The seven churches",
+    "The seven angels",
+    "The seven Spirits of God",
+    "Seven kings"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Revelation 1:20"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "seven churches"
+   }
+  },
+  {
+   "q": "Which translation says \"throne of Satan sits\" in Revelation 2:13?",
+   "type": "which_translation",
+   "ref": "Revelation 2:13",
+   "bible": "BSB",
+   "phrase": "throne of Satan sits"
+  },
+  {
+   "q": "Which verse says \"I know thy works, that thou art neither cold nor hot\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 3:15"
+   ]
+  },
+  {
+   "q": "Which translation says \"spue thee out\" in Revelation 3:16?",
+   "type": "which_translation",
+   "ref": "Revelation 3:16",
+   "bible": "KJV",
+   "phrase": "spue thee out"
+  },
+  {
+   "q": "Fill in the word: \"Behold, I stand at the door, and ___\"",
+   "type": "fill_word",
+   "ref": "Revelation 3:20",
+   "bible": "KJV",
+   "word": "knock"
+  },
+  {
+   "q": "In Revelation 3:18, what did Yeshua counsel Laodicea to buy of Him?",
+   "type": "multiple_choice",
+   "options": [
+    "Gold tried in the fire",
+    "Oil for their lamps",
+    "Fine linen and purple",
+    "Bread and wine"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Revelation 3:18"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "gold tried in the fire"
+   }
+  },
+  {
+   "q": "Which verse says \"Behold, I come quickly: hold that fast which thou hast\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 3:11"
+   ]
+  },
+  {
+   "q": "Which translation says \"the hour of temptation\" in Revelation 3:10?",
+   "type": "which_translation",
+   "ref": "Revelation 3:10",
+   "bible": "KJV",
+   "phrase": "hour of temptation"
+  },
+  {
+   "q": "In Revelation 2:11, he that overcometh shall not be hurt of what?",
+   "type": "multiple_choice",
+   "options": [
+    "The second death",
+    "The great tribulation",
+    "The beast",
+    "The sword"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Revelation 2:11"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "second death"
+   }
+  },
+  {
+   "q": "Which verse says \"thou hast a name that thou livest, and art dead\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 3:1"
+   ]
+  },
+  {
+   "q": "Fill in the word: \"But that which ye have already hold ___ till I come\"",
+   "type": "fill_word",
+   "ref": "Revelation 2:25",
+   "bible": "KJV",
+   "word": "fast"
+  },
+  {
+   "q": "Which translation says \"assembly\" for \"church\" in Revelation 2:1?",
+   "type": "which_translation",
+   "ref": "Revelation 2:1",
+   "bible": "ETH",
+   "phrase": "assembly in Ephesus"
+  },
+  {
+   "q": "Which verse says \"this is the victory that overcometh the world, even our faith\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "1 John 5:4"
+   ]
+  },
+  {
+   "q": "In Revelation 12:11, how did they overcome?",
+   "type": "multiple_choice",
+   "options": [
+    "By the blood of the Lamb and the word of their testimony",
+    "By their own strength",
+    "By their riches",
+    "By the sword"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Revelation 12:11"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "blood of the Lamb"
+   }
+  },
+  {
+   "q": "Which verse says \"I will come on thee as a thief\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Revelation 3:3"
+   ]
+  },
+  {
+   "q": "In Revelation 2:20, who taught and seduced His servants in Thyatira?",
+   "type": "multiple_choice",
+   "options": [
+    "Jezebel",
+    "Balaam",
+    "Antipas",
+    "Balac"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Revelation 2:20"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "Jezebel"
+   }
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "Strong's",
+  "OpenBible cross-references",
+  "Scofield (1917)",
+  "Matthew Henry",
+  "TS2009 (read-along link only)"
+ ]
+}
