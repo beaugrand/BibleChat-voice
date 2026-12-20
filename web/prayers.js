@@ -331,6 +331,7 @@ const BCPrayers = (() => {
       ${wide ? qr : ""}
       <div class="pr-picbox"><img class="pr-picprev" alt="${esc(T("The prayer as a picture"))}" hidden>
         <div class="pr-acts"><button class="pv-btn pv-primary pr-pic">🖼 ${esc(T(canFiles() ? "Share as a picture (Facebook, Instagram…)" : "Save the prayer as a picture"))}</button></div>
+        ${p && P.video ? `<div class="pr-acts"><button class="pv-btn pr-vid">🎬 ${esc(T("Make a video of this prayer"))}</button></div>` : ""}
         <div class="pr-acts pr-acts2"><button class="pv-btn pr-savepic">⬇ ${esc(T("Save image"))}</button><button class="pv-btn pr-copycap">📋 ${esc(T("Copy caption"))}</button></div>
         <p class="pv-small">${esc(T("For a Facebook group: Save image, then Copy caption. In the group, tap Write something, paste the caption and add the image."))}</p>
         <p class="pv-small">${esc(T("Facebook and Instagram don't take text from other apps, so the prayer goes as a picture: the whole prayer, its verses and the link. The prayer and its link are also copied, to paste into your post."))}</p></div>
@@ -415,6 +416,16 @@ const BCPrayers = (() => {
     }
     savePicture(pic);
   }
+  /* 🎬 the prayer as a video (phone only: the page gives P.video). The words are the prayer's own; for a prayer of the Bible, its verses from the reader's Bible. */
+  async function makeVideo(){
+    const p = S.shareP; if(!p || !P.video) return;
+    let paras = [];
+    if(written(p)) paras = p.text.slice();
+    else { const vs = versesCached(p) || await versesFor(p).then(v => { S.verses = v; S.versesId = p.id; return v; }).catch(() => []);
+      paras = vs.filter(x => x.vs && x.vs.length).map(x => x.vs.map(v => v[3]).join(" ")); }
+    if(!paras.length){ toast(T("This prayer has no words to show yet. Try again in a moment.")); return; }
+    P.video({title: p.title, paras, refs: p.refs.map(refName).join(" \u00B7 "), label: written(p) ? T("A prayer from these verses; the verses are Scripture.") : "", link: S.shareUrl});
+  }
   function savePicture(pic, msg){
     const a = document.createElement("a"); a.href = pic.src; a.download = pic.name; document.body.appendChild(a); a.click(); a.remove();
     toast(msg || T("Picture saved. The prayer and its link are copied: paste them into your post."));
@@ -459,6 +470,7 @@ const BCPrayers = (() => {
     const xb = t.closest(".pv-so-x"); if(xb && BCPaths.xPhone && BCPaths.xPhone(e, xb, root, toast)) return;   // X on a phone: copy, then open X and paste
     if(t.closest(".pr-savepic")){ if(!S.pic){ toast(T("The picture is still being made. Try again in a moment.")); return; } savePicture(S.pic, T("Image saved. Now press Copy caption.")); return; }
     if(t.closest(".pr-copycap")){ copy(captionText()); return; }
+    if(t.closest(".pr-vid")){ makeVideo(); return; }
     if(t.closest(".pr-pic")){ sharePicture(); return; }
     if(t.closest(".pr-picprev")){ sharePicture(); return; }
     if(t.closest(".pr-fb")){   // Facebook takes only the link from a website: on a phone the picture goes instead; always copy the prayer to paste
