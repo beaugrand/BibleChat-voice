@@ -6,7 +6,7 @@
      made for a person who cannot see well, so nothing here moves them or takes the focus.)
    - Newest first: today's verse and prayer, what is new in BibleChat, then a mix of study paths, verses and prayers.
      It keeps loading more as the person swipes, six cards at a time.
-   - The cards that were already on Home (verse of the day, today's prayer, the news, the Bible cover, the rainbow,
+   - The cards that were already on Home (verse of the day, today's prayer, the news, the Bible cover,
      the Bible Lens tips) are moved into the deck as they are; their own code still draws them.
    - Everything in a card is real: the "what is new" cards are written by hand in feed.json (each one from the
      README status list); the verses come from the Bible that is open, the prayers from prayers.json, the study
@@ -103,7 +103,7 @@ const BCFeed = (() => {
     add(q("votd")); add(q("prayToday"));
     anchor = add(q("newsCard"));
     const cover = add(q("homeCover"), document.querySelector("#v-home .homeHint"), q("homeWhere")); if(cover) cover.classList.add("cover-slide");
-    add(q("homeRainbow")); add(q("lensRow"));
+    add(q("lensRow"));
     if(!anchor) anchor = host.firstChild;
   }
   function put(el){
