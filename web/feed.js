@@ -4,10 +4,10 @@
    The rules:
    - The two big buttons stay at the top, big and in the same place. The deck only ever sits under them. (They were
      made for a person who cannot see well, so nothing here moves them or takes the focus.)
-   - Newest first: today's verse and prayer, what is new in BibleChat, then a mix of study paths, verses and prayers.
+   - The swipe row holds only verses, prayers and study paths (today's verse and prayer first, then a mix).
      It keeps loading more as the person swipes, six cards at a time.
-   - The cards that were already on Home (verse of the day, today's prayer, the news, the Bible cover,
-     the Bible Lens tips) are moved into the deck as they are; their own code still draws them.
+   - Everything else is under the row, found by scrolling down (#homeMore): what is new in BibleChat, newest first,
+     then the news, the Bible cover and Bible Lens, moved there as they are; their own code still draws them.
    - Everything in a card is real: the "what is new" cards are written by hand in feed.json (each one from the
      README status list); the verses come from the Bible that is open, the prayers from prayers.json, the study
      paths from paths/index.json. Nothing is made up and nothing is sent anywhere.
@@ -20,8 +20,9 @@
    index.html hands this file a small adapter (BCFeed.mount). tests/test_feed.py drives the pure parts in Node. */
 "use strict";
 const BCFeed = (() => {
-  const BATCH = 6, MAX_CARDS = 120, EARLY = 2;   // EARLY: the first 2 streamed cards go in before the news and the Bible cover
-  const PATTERN = ["new", "path", "verse", "prayer", "verse", "path"];
+  const BATCH = 6, MAX_CARDS = 120;
+  const PATTERN = ["path", "verse", "prayer", "verse"];   // the swipe row holds only verses, prayers and study paths
+  const NEWS_SHOWN = 3;   // "what is new" cards under the row before "Show more"
   let A = null, host = null, sentinel = null, obs = null, data = null, started = false, loading = null;
   let count = 0, finished = false;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -93,22 +94,39 @@ const BCFeed = (() => {
   }
 
   /* ---------- the deck on the page ---------- */
-  let stream = null, verseKeys = {}, anchor = null, early = EARLY;
+  let stream = null, verseKeys = {};
   const $ = id => document.getElementById(id);
   const slide = el => { el.classList.add("slide"); el.setAttribute("role", "group"); el.setAttribute("aria-roledescription", "card"); return el; };
   function wrap(...els){ const d = document.createElement("div"); for(const e of els) if(e) d.appendChild(e); return slide(d); }
-  /* the old Home blocks, moved into the deck: they keep their ids, so the code that draws them still finds them */
+  /* the verse of the day and today's prayer go into the row; every other old Home block goes under it (#homeMore).
+     They keep their ids, so the code that draws them still finds them. */
   function adopt(){
-    const q = id => $(id), add = (...els) => { const real = els.filter(Boolean); if(real.length) { const w = wrap(...real); w.dataset.adopted = "1"; host.appendChild(w); return w; } return null; };
-    add(q("votd")); add(q("prayToday"));
-    anchor = add(q("newsCard"));
-    const cover = add(q("homeCover"), document.querySelector("#v-home .homeHint"), q("homeWhere")); if(cover) cover.classList.add("cover-slide");
-    add(q("lensRow"));
-    if(!anchor) anchor = host.firstChild;
+    const q = id => $(id);
+    for(const id of ["votd", "prayToday"]) if(q(id)){ const w = wrap(q(id)); w.dataset.adopted = "1"; host.appendChild(w); }
+    if(!A.below) return;
+    for(const id of ["newsCard", "homeCover"]){
+      if(!q(id)) continue;
+      if(id === "homeCover"){ const d = document.createElement("div"); d.className = "cover-slide";
+        for(const e of [q("homeCover"), document.querySelector("#v-home .homeHint"), q("homeWhere")]) if(e) d.appendChild(e); A.below.appendChild(d); }
+      else A.below.appendChild(q(id));
+    }
+    if(q("lensRow")) A.below.appendChild(q("lensRow"));
+  }
+  /* "what is new" and "try this", newest first, as a list under the row: a few at first, the rest on "Show more" */
+  function announce(cards){
+    if(!A.below || !cards.length) return;
+    const list = document.createElement("div"); list.id = "newsList";
+    cards.forEach((c, i) => { const el = document.createElement("article"); el.className = "fd"; el.innerHTML = card({kind: "new", item: c}); el.hidden = i >= NEWS_SHOWN; list.appendChild(el); });
+    if(cards.length > NEWS_SHOWN){
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.id = "newsMore"; b.textContent = T("Show more");
+      b.onclick = () => { for(const el of list.querySelectorAll("article[hidden]")) el.hidden = false; b.remove(); };
+      list.appendChild(b);
+    }
+    list.addEventListener("click", act);
+    A.below.insertBefore(list, A.below.firstChild);
   }
   function put(el){
-    slide(el);
-    if(early > 0 && anchor){ host.insertBefore(el, anchor); early--; } else host.insertBefore(el, sentinel);
+    slide(el); host.insertBefore(el, sentinel);
     count++;
   }
   function more(){
@@ -141,7 +159,7 @@ const BCFeed = (() => {
   }
 
   function act(e){
-    const b = e.target.closest("[data-act]"); if(!b || !host.contains(b)) return;
+    const b = e.target.closest("[data-act]"); if(!b || !e.currentTarget.contains(b)) return;
     const a = b.dataset.act, t = b.dataset.target || "";
     if(a === "path") return A.openPath(t);
     if(a === "paths") return A.openPaths();
@@ -196,12 +214,12 @@ const BCFeed = (() => {
       const day = new Date().toLocaleDateString("en-CA"), rnd = rng(seedOf("bc-feed-" + day));
       const cards = d.cards.slice().sort((a, b) => (a.kind === "new" ? 0 : 1) - (b.kind === "new" ? 0 : 1) || String(b.date || "").localeCompare(String(a.date || "")));
       const pools = {
-        new: {items: cards, firstInOrder: true},
         path: {items: d.paths},
         prayer: {items: d.prayers},
         verse: {items: verseItems(d.prayers, r => BCPaths.parseRef(r))}
       };
       stream = makeStream(pools, rnd);
+      announce(cards);
       host.addEventListener("click", act);
       more();
       if("IntersectionObserver" in window){
