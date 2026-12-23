@@ -595,6 +595,7 @@ body.has-church #top .brand{display:none}
       <button data-sec="lvDonate" class="on">♥ Donate</button><button data-sec="lvAbout">ℹ About</button><button data-sec="lvChurch">⛪ Churches</button><button data-sec="lvIdeas">💡 Ideas</button>
     </nav>
     <div class="lovecard" id="lvDonate">
+    <button class="btn primary" id="shareApp" style="width:100%;margin:0 0 16px">↗ Share BibleChat with a friend</button>
     <div id="loveChurch" hidden></div>
     <div id="fundraiser" style="border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin:0 0 20px">
       <h2>🤝 Build BibleChat with us</h2>
@@ -906,6 +907,12 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { if(b.
   if(b.dataset.tab === "pray"){ document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); BCPrayers.open(); return; }   // 🙏 Prayers (web/prayers.js)
   show(b.dataset.tab); });
 $("#bibleChip").onclick = () => show("bibles");
+/* Love tab: ↗ Share BibleChat, the whole app: the phone's share sheet, else the link is copied */
+$("#shareApp").onclick = async () => {
+  const url = "https://beaugrand.github.io/BibleChat-voice/";
+  if(navigator.share){ try{ await navigator.share({title: "BibleChat", text: "BibleChat, a free Bible app", url}); return; } catch(e){ if(e.name === "AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); toast("Link copied"); }catch(e){ prompt(tr("Copy this link:"), url); }
+};
 /* Love tab: the fundraiser card (printed Bible, phone screen) */
 document.querySelectorAll("#fundraiser [data-fund]").forEach(b => b.onclick = async () => {
   const what = b.dataset.fund;

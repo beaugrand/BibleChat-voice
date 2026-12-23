@@ -125,6 +125,11 @@ console.log(JSON.stringify(out));"""
         # the computer keeps its own layout
         self.assertNotIn("#pathsView.pv,#prayView.pv", read(PAGES[1]))
 
+    def test_love_tab_shares_the_app(self):
+        page = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "index.html"), encoding="utf-8").read()
+        self.assertLess(page.index('id="shareApp"'), page.index('src="cashapp-qr.jpg"'))   # sharing comes before donations
+        self.assertIn('$("#shareApp").onclick', page)
+
     def test_love_tab_section_tabs(self):
         # the phone's Love tab starts with tabs (Donate, About, Churches, Ideas), so people see there is more below
         s = read(PAGES[0])
