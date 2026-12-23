@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest import mock
 
 from bibleask import mcp_server as m
 
@@ -58,6 +60,39 @@ class ConnectorTest(unittest.TestCase):
         self.assertIn(call("get_passage", reference="Matthew 18:22")[0].split("\n\n")[1], t)
         self.assertIn("No study path", call("get_study_path", id="../../etc/passwd")[0])
         self.assertIn("No study path", call("get_study_path", id="nope")[0])
+
+    def test_path_asks_for_the_ethiopian_canon(self):
+        # 1 Enoch and Jubilees are not in the built-in KJV: no text from memory, and the agent is told to ask the person
+        with mock.patch.object(m, "own_bibles", return_value=[]):
+            t, _ = call("get_study_path", id="enoch-and-the-watchers")
+        self.assertIn("(Not shown: 1 Enoch is not in the built-in King James Version.", t)
+        self.assertIn("Not shown: Jubilees", t)
+        self.assertIn("needs “ETH - Ethiopian Canon (public-domain English)”. Ask the person to add it in BibleChat "
+                      "(⬇ Get free Bibles", t)
+        self.assertNotIn("ten thousands of His holy ones", t)
+        # public web service: the person is sent to the path in the app instead
+        with mock.patch.object(m, "USE_OWN_BIBLES", False):
+            t, _ = call("get_study_path", id="enoch-and-the-watchers")
+        self.assertIn("Ask the person to open this study path in BibleChat (" + m.APP_URL + "p/enoch-and-the-watchers/)", t)
+        # a path that needs nothing extra asks for nothing
+        self.assertNotIn("Not shown", call("get_study_path", id="forgiveness")[0])
+
+    def test_path_uses_the_ethiopian_canon_once_added(self):
+        from bibleask import catalog, loaders, storage
+        eth = loaders.load_bible(os.path.join(m.ROOT, "bibles", "eng-ethiopian-canon.zefania.xml"))
+        eth.name = catalog.display_name("eng-ethiopian-canon.zefania.xml")
+        mine = [{"id": "eth-test", "name": eth.name}]
+        try:
+            with mock.patch.object(m, "own_bibles", return_value=mine), \
+                 mock.patch.object(storage, "open_bible", return_value=eth):
+                t, _ = call("get_study_path", id="enoch-and-the-watchers")
+        finally:
+            m._mine.pop("eth-test", None)
+        self.assertIn("(From ETH - Ethiopian Canon (public-domain English), not the King James Version. 1 Enoch is an "
+                      "ancient Jewish book", t)
+        self.assertIn("1 Enoch 1:9  And behold! He cometh with ten thousands of His holy ones", t)   # from the file
+        self.assertNotIn("Not shown", t)
+        self.assertNotIn("Ask the person", t)
 
     def test_get_prayer(self):
         t, err = call("get_prayer", id="ring-of-fire")

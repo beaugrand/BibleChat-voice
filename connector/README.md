@@ -26,6 +26,11 @@ Study paths come from `packaging/paths/` (English), prayers from `web/prayers.js
 Bible files through the same code as `get_passage` (King James Version); the questions, notes and written prayers are
 BibleChat's words and are labelled as not Scripture.
 
+Books the King James Version doesn't have (1 Enoch, Jubilees, Jasher): on the local computer the connector reads them
+from the person's added Bible (the Ethiopian Canon, or the Book of Jasher, from ⬇ Get free Bibles). If it isn't added,
+the verse is marked "Not shown" and the agent is asked to have the person add that Bible and try again. The public
+web service can't see a person's Bibles, so it asks the person to open the path in the app.
+
 ## On your own computer (Claude Desktop, Claude Code)
 
 Uses the built-in King James Version plus every Bible you added in BibleChat. Add this to Claude Desktop's
