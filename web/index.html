@@ -202,6 +202,10 @@ body.talking #player{display:none}
 #where{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 11px;font-family:Georgia,"Times New Roman",serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #where::after{content:" ▾";font-family:system-ui;font-size:13px;color:var(--muted)}
 #rbar .btn{padding:7px 11px}
+#mapChap{position:relative;display:block;flex:1 0 100%;height:76px;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#mapChap[hidden]{display:none}
+#mapChap svg{display:block;width:100%;height:100%}
+#mapChap b{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 14px;font-size:16px}
 #rtools{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0}
 #rtools .btn{font-size:14px;padding:6px 10px}
 #rtext{font-family:Georgia,"Times New Roman",serif;font-size:calc(19px * var(--rs));line-height:1.75;padding:14px 0 10px}
@@ -530,7 +534,7 @@ body.has-church #top .brand{display:none}
   <div id="newFeature">
     <small>✨ New feature</small>
     <h3>🗺 See the Bible lands in 3D</h3>
-    <p>Open a chapter and tap 🗺 3D map to see it on Bible Lands, a separate website. It is free and needs the internet.</p>
+    <p>Open a chapter and tap the 3D picture above the text to see it on Bible Lands, a separate website. It is free and needs the internet.</p>
     <button type="button" class="btn primary" id="nfTry">📖 Try it: Genesis 12</button>
   </div>
     <!-- 🌈 the Cross-Reference Rainbow: tap the picture to see which verses point at each other (web/crossrefs.html) -->
@@ -546,10 +550,10 @@ body.has-church #top .brand{display:none}
     </div><div class="wrap"><div id="rReturn" hidden></div></div></div>
     <div class="wrap">
       <div id="rtools">
+        <a id="mapChap" target="_blank" rel="noopener" title="See this chapter on the Bible Lands 3D map (another website, needs the internet)" hidden><svg viewBox="0 0 400 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14345c"/><stop offset="1" stop-color="#3f79a8"/></linearGradient></defs><rect width="400" height="76" fill="url(#mcSky)"/><path d="M0 52L55 24l45 24 60-34 70 40 55-26 50 26 65-32v54H0z" fill="#8a6a3d"/><path d="M0 66l80-20 90 18 100-22 130 24v10H0z" fill="#c09a5b"/><path d="M52 66C100 40 140 74 205 54S300 40 346 56" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><g fill="#e5483f" stroke="#fff" stroke-width="1.5"><path d="M52 66c-12-14-9-24 0-24s12 10 0 24z"/><path d="M205 54c-12-14-9-24 0-24s12 10 0 24z"/><path d="M346 56c-12-14-9-24 0-24s12 10 0 24z"/></g></svg><b>🗺 See this chapter in 3D</b></a>
         <button class="btn" id="closeBook" title="Close the book: back to the cover">🏠 Home</button>
         <button class="btn" id="say" hidden>🔊 Listen</button>
         <button class="btn" id="voiceChoose" title="Choose a voice" hidden>🗣 Voice</button>
-        <a class="btn" id="mapChap" target="_blank" rel="noopener" title="See this chapter on the Bible Lands 3D map (another website, needs the internet)" hidden>🗺 3D map</a>
         <button class="btn" id="share">↗ Share</button>
         <button class="btn" id="lines" title="One verse per line or flowing text">¶</button>
         <button class="btn" id="small" aria-label="Smaller text">A−</button>
