@@ -160,6 +160,10 @@ body.talking #player{display:none}
 .fd-end{text-align:center}
 .fd-sentinel{flex:0 0 1px}
 #homeDeck{position:relative;flex:1 1 0;min-height:150px;width:100%}
+#newFeature{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:14px auto 20px;padding:14px 16px;border:2px solid var(--accent);border-radius:14px;background:var(--card);text-align:center}
+#newFeature small{color:var(--muted);font-weight:700}
+#newFeature h3{margin:6px 0}
+#newFeature p{margin:0 0 10px}
 #homeDeckHint{margin:2px 0 4px;font-size:13.5px;color:var(--muted)}
 .deckArrow{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:38px;height:56px;border:1px solid var(--line);background:var(--panel);border-radius:12px;font-size:26px;line-height:1;padding:0;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #deckPrev{left:-6px}#deckNext{right:-6px}
@@ -520,6 +524,13 @@ body.has-church #top .brand{display:none}
     <!-- the feed: every study path as a post, scrolling on from Home -->
     <p id="homeDeckHint">↔ Swipe sideways for more</p>
     <div id="homeDeck"><button type="button" class="deckArrow" id="deckPrev" aria-label="Previous card">‹</button><div id="homeFeed"></div><button type="button" class="deckArrow" id="deckNext" aria-label="Next card">›</button></div>
+  </div>
+  <!-- ✨ New feature: below the first screen of Home, found by scrolling down -->
+  <div id="newFeature">
+    <small>✨ New feature</small>
+    <h3>🗺 See the Bible lands in 3D</h3>
+    <p>Open a chapter and tap 🗺 3D map to see it on Bible Lands, a separate website. It is free and needs the internet.</p>
+    <button type="button" class="btn primary" id="nfTry">📖 Try it: Genesis 12</button>
   </div></section>
 
   <!-- READ -->
@@ -1101,6 +1112,7 @@ async function showEastonEntry(term){
     sShow({title: e[0], html: `<h3>Easton's Bible Dictionary (1897)</h3><div class="scof">${sNoteHtml(e[1])}</div>`});
   }catch(err){ sFail(); }
 }
+$("#nfTry").onclick = () => go("Genesis", 12);
 function go(book, ch, verse){ sayStop(); place.book = book; place.ch = ch; show("read"); render(verse); }
 function step(which){ const n = neighbours()[which]; if(n) go(n[0], n[1]); }
 $("#prev").onclick = $("#prev2").onclick = () => step("prev");
