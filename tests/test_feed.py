@@ -69,8 +69,8 @@ class FeedLogicTest(unittest.TestCase):
         self.assertTrue(self.r["other"])
 
     def test_pattern_new_cards_first_and_no_repeats(self):
-        self.assertEqual(self.r["firstKinds"], ["new", "path", "verse", "prayer", "verse", "path"])
-        self.assertEqual(self.r["newFirst"], ["new:a", "new:b"])
+        self.assertEqual(self.r["firstKinds"], ["path", "verse", "prayer", "verse", "path", "verse"])
+        self.assertEqual(self.r["newFirst"], [])   # announcements are not in the swipe row
         self.assertTrue(self.r["noneTwice"])
         self.assertTrue(self.r["neverRunsDry"])
 
@@ -91,7 +91,7 @@ class FeedLogicTest(unittest.TestCase):
         self.assertEqual(self.r["verses"], [["Psalms", 91, 1, 3], ["John", 3, 16, 16]])
 
     def test_constants(self):
-        self.assertEqual(self.r["constants"], [6, 120, "new,path,verse,prayer,verse,path"])
+        self.assertEqual(self.r["constants"], [6, 120, "path,verse,prayer,verse"])
 
 
 class FeedFilesTest(unittest.TestCase):
@@ -178,7 +178,12 @@ class FeedPageTest(unittest.TestCase):
             # the verse of the day and today's prayer are the first cards, and the first new card is in the first few
             first = pg.evaluate("[...document.querySelectorAll('#homeFeed > .slide')].slice(0, 5).map(s => s.firstElementChild.id || s.firstElementChild.className)")
             self.assertEqual(first[:2], ["votd", "prayToday"])
-            self.assertIn("fd", first[2])
+            self.assertTrue(pg.evaluate("document.querySelectorAll('#homeFeed > .slide')[2].matches('.post') || !!document.querySelectorAll('#homeFeed > .slide')[2].querySelector('.post')"))   # then a study path
+            # only verses, prayers and study paths are swiped; everything else is under the row
+            for i in ("newsCard", "homeCover", "lensRow"):
+                self.assertTrue(pg.evaluate("!!document.querySelector('#homeMore #%s')" % i), i)
+            self.assertGreater(pg.evaluate("document.querySelectorAll('#newsList article').length"), 3)
+            self.assertEqual(pg.evaluate("document.querySelectorAll('#homeFeed [data-act=lens], #homeFeed [data-act=video]').length"), 0)
             b.close()
         self.assertEqual(self.errors, [])
 

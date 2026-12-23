@@ -20,6 +20,7 @@ const I18N = {
 "Next ›": ["Weiter ›", "Siguiente ›", "Suivant ›", "Próximo ›", "下一章 ›", "Далее ›", "다음 ›"],
 "🔊 Listen": ["🔊 Vorlesen", "🔊 Escuchar", "🔊 Écouter", "🔊 Ouvir", "🔊 朗读", "🔊 Слушать", "🔊 듣기"],
 "🗺 See this chapter in 3D": ["🗺 Dieses Kapitel in 3D sehen", "🗺 Ver este capítulo en 3D", "🗺 Voir ce chapitre en 3D", "🗺 Ver este capítulo em 3D", "🗺 用 3D 看本章", "🗺 Эта глава в 3D", "🗺 이 장을 3D로 보기"],
+"Show more": ["Mehr anzeigen", "Ver más", "Voir plus", "Ver mais", "显示更多", "Показать ещё", "더 보기"],
 "More below": ["Weiter unten mehr", "Más abajo", "La suite plus bas", "Mais abaixo", "下面还有", "Ниже есть ещё", "아래에 더 있음"],
 "✨ New feature": ["✨ Neue Funktion", "✨ Nueva función", "✨ Nouvelle fonction", "✨ Novidade", "✨ 新功能", "✨ Новая функция", "✨ 새 기능"],
 "🗺 See the Bible lands in 3D": ["🗺 Die Länder der Bibel in 3D sehen", "🗺 Ver las tierras de la Biblia en 3D", "🗺 Voir les pays de la Bible en 3D", "🗺 Ver as terras da Bíblia em 3D", "🗺 用 3D 看圣经之地", "🗺 Библейские земли в 3D", "🗺 성경의 땅을 3D로 보기"],
