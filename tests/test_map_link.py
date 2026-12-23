@@ -25,6 +25,17 @@ class MapLinkBrowserTest(unittest.TestCase):
             self.assertEqual(pg.get_attribute("#mapChap", "href"), "https://biblelands.app/app?read=genesis.13")
             b.close()
 
+    def test_home_announcement_opens_genesis_12(self):
+        with base.sync_playwright() as p:
+            b = p.chromium.launch(executable_path=base.CHROME, args=["--no-sandbox"])
+            pg = b.new_page(viewport={"width": 390, "height": 780})
+            pg.goto("http://127.0.0.1:%d/" % self.port, wait_until="domcontentloaded")
+            pg.wait_for_timeout(3000)
+            pg.click("#nfTry")
+            pg.wait_for_selector("#mapChap", state="visible", timeout=15000)
+            self.assertEqual(pg.get_attribute("#mapChap", "href"), "https://biblelands.app/app?read=genesis.12")
+            b.close()
+
 
 if __name__ == "__main__":
     unittest.main()
