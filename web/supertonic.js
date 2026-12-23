@@ -247,8 +247,10 @@ const BCNeural = (() => {
   const busy = () => queue.length > 0 || !!playing || [...sessions.values()].some(s => !s.done && !s.dead);
   function audioCtx(){
     const C = W.AudioContext || W.webkitAudioContext;
+    if(ctx && ctx.state === "closed") ctx = null;
     if(!ctx && C) ctx = new C();
-    if(ctx && ctx.state === "suspended") try{ ctx.resume(); }catch(e){}   // allowed inside the person's tap, the first time
+    // not only "suspended" (before the first tap): an iPhone marks it "interrupted" after a call or another app used the sound
+    if(ctx && ctx.state !== "running") try{ const p = ctx.resume(); if(p && p.catch) p.catch(() => {}); }catch(e){}
     return ctx;
   }
   function speak(u){
@@ -294,6 +296,8 @@ const BCNeural = (() => {
     tok++;
     for(const it of [playing].concat(queue)) if(it) for(const src of it.src) try{ src.onended = null; src.stop(); }catch(e){}
     queue = []; playing = null;
+    // an interrupted player may never wake again: drop it, so the next tap on Listen or Resume makes a fresh one
+    if(ctx && ctx.state === "interrupted"){ try{ const p = ctx.close(); if(p && p.catch) p.catch(() => {}); }catch(e){} ctx = null; }
     for(const [k, v] of sessions) if(!v.done){ v.dead = true; sessions.delete(k); }   // still being made: stop making it
   }
   /* a short test: says one sentence and reports how fast this phone made it */
