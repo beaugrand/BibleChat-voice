@@ -24,6 +24,29 @@ def node(script):
     return json.loads(r.stdout.strip().splitlines()[-1])
 
 
+WAKE = r"""
+globalThis.window = globalThis;
+globalThis.localStorage = { getItem: () => "1", setItem: () => {} };
+const made = [];
+class FakeCtx {
+  constructor(){ this.currentTime = 0; this.state = "running"; this.destination = {}; this.resumed = 0; this.closed = false; made.push(this); }
+  resume(){ this.resumed++; return Promise.resolve(); }
+  close(){ this.closed = true; this.state = "closed"; return Promise.resolve(); }
+  createBuffer(c, n, sr){ return { duration: n / sr, copyToChannel(){} }; }
+  createBufferSource(){ return { start(){}, stop(){}, connect(){}, onended: null }; }
+}
+globalThis.AudioContext = FakeCtx;
+const N = require(process.argv[1] + "/supertonic.js");
+N._setEngine({ sampleRate: 1000, synth: async (t, l, s, o) => { o.onChunk(new Float32Array(10), true); return {}; } });
+const say = () => N.speak({ text: "Amen.", lang: "en-US", rate: 1 });
+say();
+made[0].state = "interrupted"; say();
+const out = { resumed: made[0].resumed };
+N.cancel(); out.closed = made[0].closed;
+say(); out.players = made.length;
+console.log(JSON.stringify(out)); process.exit(0);
+"""
+
 ENGINE = r"""
 const N = require(process.argv[1] + "/supertonic.js");
 class Tensor { constructor(type, data, dims){ this.type = type; this.data = data; this.dims = dims; } }
@@ -182,6 +205,13 @@ class DownloadedVoiceTests(unittest.TestCase):
         self.assertNotIn("phonemizer", js.replace("no phonemizer", ""))   # the engine reads letters directly: no GPL tool
         self.assertNotIn("espeak", js.lower().replace("no espeak", ""))
         self.assertIn("aafc6e32416a594460b32413efc49d7fe4ce6d46", js)   # a fixed, never-changing version of the model
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node")
+class WakeAfterCall(unittest.TestCase):
+    def test_interrupted_player_is_woken_then_replaced(self):
+        out = node(WAKE)
+        self.assertEqual(out, {"resumed": 1, "closed": True, "players": 2})
 
 
 if __name__ == "__main__":
