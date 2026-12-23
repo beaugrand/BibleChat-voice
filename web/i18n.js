@@ -19,6 +19,8 @@ const I18N = {
 "‹ Previous": ["‹ Zurück", "‹ Anterior", "‹ Précédent", "‹ Anterior", "‹ 上一章", "‹ Назад", "‹ 이전"],
 "Next ›": ["Weiter ›", "Siguiente ›", "Suivant ›", "Próximo ›", "下一章 ›", "Далее ›", "다음 ›"],
 "🔊 Listen": ["🔊 Vorlesen", "🔊 Escuchar", "🔊 Écouter", "🔊 Ouvir", "🔊 朗读", "🔊 Слушать", "🔊 듣기"],
+"🗺 3D map": ["🗺 3D-Karte", "🗺 Mapa 3D", "🗺 Carte 3D", "🗺 Mapa 3D", "🗺 3D地图", "🗺 3D-карта", "🗺 3D 지도"],
+"See this chapter on the Bible Lands 3D map (another website, needs the internet)": ["Dieses Kapitel auf der 3D-Karte von Bible Lands ansehen (andere Website, braucht Internet)", "Ver este capítulo en el mapa 3D de Bible Lands (otro sitio web, necesita internet)", "Voir ce chapitre sur la carte 3D de Bible Lands (autre site, internet requis)", "Ver este capítulo no mapa 3D do Bible Lands (outro site, precisa de internet)", "在 Bible Lands 3D 地图上查看本章（其他网站，需要联网）", "Посмотреть эту главу на 3D-карте Bible Lands (другой сайт, нужен интернет)", "Bible Lands 3D 지도에서 이 장 보기(외부 웹사이트, 인터넷 필요)"],
 "⏸ Stop": ["⏸ Stopp", "⏸ Parar", "⏸ Arrêter", "⏸ Parar", "⏸ 停止", "⏸ Стоп", "⏸ 정지"],
 "↗ Share": ["↗ Teilen", "↗ Compartir", "↗ Partager", "↗ Compartilhar", "↗ 分享", "↗ Поделиться", "↗ 공유"],
 "Share": ["Teilen", "Compartir", "Partager", "Compartilhar", "分享", "Поделиться", "공유"],

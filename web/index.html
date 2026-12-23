@@ -535,6 +535,7 @@ body.has-church #top .brand{display:none}
         <button class="btn" id="closeBook" title="Close the book: back to the cover">🏠 Home</button>
         <button class="btn" id="say" hidden>🔊 Listen</button>
         <button class="btn" id="voiceChoose" title="Choose a voice" hidden>🗣 Voice</button>
+        <a class="btn" id="mapChap" target="_blank" rel="noopener" title="See this chapter on the Bible Lands 3D map (another website, needs the internet)" hidden>🗺 3D map</a>
         <button class="btn" id="share">↗ Share</button>
         <button class="btn" id="lines" title="One verse per line or flowing text">¶</button>
         <button class="btn" id="small" aria-label="Smaller text">A−</button>
@@ -999,10 +1000,19 @@ function neighbours(){
   const s = chapterSeq(), i = s.findIndex(x => x[0] === place.book && x[1] === place.ch);
   return {prev: i > 0 ? s[i - 1] : null, next: i >= 0 && i < s.length - 1 ? s[i + 1] : null};
 }
+/* 🗺 3D map: this chapter on the Bible Lands atlas (biblelands.app, another website). Only the books its book list has. */
+const MAP_BOOKS = new Set(("Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,"
+  + "Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Hebrews,1 Peter,2 Peter,Jude,Revelation").split(","));
+function mapLink(){
+  const a = $("#mapChap"), on = MAP_BOOKS.has(place.book);
+  a.hidden = !on;
+  if(on) a.href = "https://biblelands.app/app?read=" + place.book.toLowerCase().replace(/ /g, "-") + "." + place.ch;
+}
 function render(hitVerse){
   const bk = bible.byName[place.book]; let vs = bk && bk.map.get(place.ch);
   if(!vs){ place.book = bible.list[0]; place.ch = bible.books[0].c[0][0]; vs = bible.books[0].c[0][1]; }
   $("#where").textContent = bName(place.book) + " " + place.ch;
+  mapLink();
   retShow();
   if(!saying && $("#player")) sayBar(sayResumeIdx() != null && !$("#player").hidden ? "paused" : "off");   // Listen says where it goes on
   const t = $("#rtext"); t.className = rLines ? "lines" : ""; t.style.setProperty("--rs", rScale);
