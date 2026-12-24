@@ -582,6 +582,8 @@ const I18N = {
 "Daily life": ["Alltag", "Vida diaria", "Vie quotidienne", "Vida diária", "日常生活", "Повседневная жизнь", "일상생활"],
 "For others": ["Für andere", "Por los demás", "Pour les autres", "Pelos outros", "为他人", "За других", "다른 사람을 위해"],
 "Prayers of the Bible": ["Gebete der Bibel", "Oraciones de la Biblia", "Prières de la Bible", "Orações da Bíblia", "圣经中的祷告", "Молитвы Библии", "성경의 기도"],
+"Morning prayers": ["Morgengebete", "Oraciones de la mañana", "Prières du matin", "Orações da manhã", "晨祷", "Утренние молитвы", "아침 기도"],
+"Evening prayers": ["Abendgebete", "Oraciones de la noche", "Prières du soir", "Orações da noite", "晚祷", "Вечерние молитвы", "저녁 기도"],
 "After a Study Path": ["Nach einem Bibelpfad", "Después de una ruta de estudio", "Après un parcours d'étude", "Depois de uma trilha de estudo", "查经路径之后", "После пути изучения", "공부 길을 마친 후"],
 "Watching and waiting": ["Wachen und warten", "Velar y esperar", "Veiller et attendre", "Vigiar e esperar", "儆醒等候", "Бодрствовать и ждать", "깨어 기다림"],
 "🪔 Keep watching:": ["🪔 Wachsam bleiben:", "🪔 Sigue velando:", "🪔 Continuez à veiller :", "🪔 Continue vigiando:", "🪔 继续儆醒：", "🪔 Бодрствуйте:", "🪔 계속 깨어 있기:"],
