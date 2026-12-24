@@ -37,6 +37,9 @@ jobs:
     env:
       BIBLECHAT_COMPAT: ${{ matrix.compat }}
     steps:
+      - name: Keep files exactly as they are on Windows
+        run: git config --global core.autocrlf false   # otherwise Windows changes every line ending, and file sizes and checks differ
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5

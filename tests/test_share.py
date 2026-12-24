@@ -159,7 +159,7 @@ class SharePagesTest(unittest.TestCase):
         prayers = json.loads(read("web", "prayers.json"))["prayers"]
         series = {p["series"]["id"] for p in index if isinstance(p.get("series"), dict)}
         groups = {p["group"] for p in index if p.get("group")}                   # a Bible study group's folder has a page too
-        english = [f for f in self.files if not re.search(r"/(es|de)/index\.html$", f)]
+        english = [f for f in self.files if not re.search(r"/(es|de)/index\.html$", f.replace(os.sep, "/"))]
         self.assertEqual(len(english), 2 + len(index) + len(series) + len(groups) + len(prayers))
         for p in index:
             h = self.page("p", p["id"])
