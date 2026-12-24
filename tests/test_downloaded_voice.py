@@ -47,6 +47,23 @@ say(); out.players = made.length;
 console.log(JSON.stringify(out)); process.exit(0);
 """
 
+STALL = r"""
+let onHide; globalThis.document = { hidden: false, addEventListener: (n, f) => { onHide = f; } };
+""" + WAKE.split("const say")[0] + r"""
+let tick; globalThis.setInterval = f => { tick = f; return 1; }; globalThis.clearInterval = () => {};
+N._setEngine({ sampleRate: 1000, synth: async (t, l, s, o) => { o.onChunk(new Float32Array(5000), true); return {}; } });
+const errors = [];
+const say = () => N.speak({ text: "Amen.", lang: "en-US", rate: 1, onerror: e => errors.push(e.error) });
+(async () => {
+  say(); document.hidden = true; onHide(); document.hidden = false; N.cancel(); say();
+  const fresh = made.length;
+  await new Promise(r => setTimeout(r, 30));
+  for(let i = 0; i < 5; i++) tick();   // the clock of the pretend player never moves
+  N.rest();
+  console.log(JSON.stringify({ fresh, errors, closed: made[1].closed, active: N.active({ lang: "en-US" }) })); process.exit(0);
+})();
+"""
+
 ENGINE = r"""
 const N = require(process.argv[1] + "/supertonic.js");
 class Tensor { constructor(type, data, dims){ this.type = type; this.data = data; this.dims = dims; } }
@@ -212,6 +229,10 @@ class WakeAfterCall(unittest.TestCase):
     def test_interrupted_player_is_woken_then_replaced(self):
         out = node(WAKE)
         self.assertEqual(out, {"resumed": 1, "closed": True, "players": 2})
+
+    def test_silent_player_is_replaced_and_reported(self):
+        out = node(STALL)
+        self.assertEqual(out, {"fresh": 2, "errors": ["sound-stalled"], "closed": True, "active": False})
 
 
 if __name__ == "__main__":

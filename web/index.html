@@ -1263,10 +1263,17 @@ function sayFrom(i, tok){
   const lang = bibleLang(), voice = pickVoice(lang);
   const u = new SpeechSynthesisUtterance((i === 0 ? intro(lang) : "") + vs[i][1]);
   u.lang = voice ? voice.lang : lang; try{ if(voice) u.voice = voice; }catch(e){} u.rate = .95;
-  u.onend = () => sayFrom(i + 1, tok); u.onerror = () => { if(tok === sayTok) sayPause(); };
+  u.onend = () => { sayStalls = 0; sayFrom(i + 1, tok); };
+  u.onerror = e => { if(tok !== sayTok) return; sayPause(); if(e && e.error === "sound-stalled") saySilent(); };
   try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}   // route the sound like music: to Bluetooth/headphones, not the phone's own speaker
   speechSynthesis.speak(u);
   try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u) && i + 1 < vs.length) BCNeural.prefetch(vs[i + 1][1], u.lang, u.rate); }catch(e){}   // 🧠 the downloaded voice makes the next verse while this one plays
+}
+/* 🗣 the downloaded voice went silent (web/supertonic.js): the place is kept; the second time, offer the phone's own voice */
+let sayStalls = 0;
+function saySilent(){
+  if(++sayStalls > 1 && confirm(tr("The sound stopped again. Use the phone's regular voice for now?"))){ BCNeural.rest(); sayStalls = 0; }
+  toast(tr("The sound stopped. Tap Resume."));
 }
 function sayStart(i, until){
   sayUntil = until == null ? null : until;
