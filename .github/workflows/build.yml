@@ -126,6 +126,8 @@ jobs:
           cat > notes.md <<'NOTES'
           **BibleChat** is a free Bible reader and chat for your own computer. Nothing is uploaded anywhere.
 
+          **New in 2.0: ✨ Everything in BibleChat.** A button opens the whole phone app inside the computer app: the downloaded voice, the 3D map button, news, Bible Lens and more. Its Bibles download the first time you open them.
+
           **Download the file for your computer below**, under *Assets*:
 
           | Computer | File |

@@ -4,7 +4,9 @@ from PyInstaller.utils.hooks import collect_all
 
 import importlib.util
 
-datas = [("bibleask/web", "bibleask/web"), ("bibleask/data", "bibleask/data"), ("LICENSE", "."), ("NOTICE", "."), ("THIRD_PARTY_NOTICES.md", "."),
+# ✨ the whole phone app (served at /app/ by bibleask/phoneapp.py): every file of web/ except the build scripts
+phone = [("web/" + n, "web") for n in sorted(os.listdir("web")) if os.path.isfile("web/" + n) and not n.endswith(".py")]
+datas = phone + [("bibleask/web", "bibleask/web"), ("bibleask/data", "bibleask/data"), ("LICENSE", "."), ("NOTICE", "."), ("THIRD_PARTY_NOTICES.md", "."),
          ("web/paths.js", "web"), ("web/quoted.json", "web"), ("web/paths", "web/paths"),   # 📜 Study Paths, shared with the phone
          ("web/prayers.js", "web"), ("web/prayers.json", "web"), ("web/prayers.es.json", "web"), ("web/prayers.de.json", "web"), ("web/guide.js", "web"), ("web/guide.json", "web")]   # 🙏 Prayers; 📌 the search guide
 if os.environ.get("BIBLECHAT_COMPAT"):  # engine compiled without AVX2, for older processors

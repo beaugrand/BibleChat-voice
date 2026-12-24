@@ -12,6 +12,7 @@
 
 ## Status
 
+- 24 December, **version 2.0.0** (computer): **✨ Everything in BibleChat.** Hans asked for a 2.0 that brings everything since October to computers. A new button opens the whole phone app inside the computer app (at `/app/`), and **‹ Computer chat** leads back. The computer screen, its local AI and your own Bibles stay as they were. The phone app's Bibles, study data, page reader, voice engine and news download from the published site when first used and are kept on the computer. Bookmarks and highlights in the two screens are **separate**. Links you share from inside it point at the published app. **Tried in a browser on a test computer only: not yet on Windows, Mac or Linux, and the downloaded voice itself not yet tried there.** 340 tests.
 - 24 December, afternoon (phone once merged; computers with the next release): **🗣 The remove-voice question now warns about weak phones.** Hans's iPhone 11 closed the page with the downloaded voice. The question behind Remove from this phone says the phone may be too weak for it. Files: `web/index.html`, `web/i18n.js`, `web/sw.js`.
 - 24 December, afternoon (phone once merged; computers with the next release): **🗣 A Voice button in the listening bar.** Hans asked to change voices without leaving the reading. It pauses, opens Choose a voice (downloaded and phone voices), and Resume goes on from the same verse. Files: `web/index.html`, `web/sw.js`.
 - 24 December, 1 pm (phone once merged; computers with the next release; **not yet tried on an iPhone**): **🗣 The downloaded voice no longer loads when BibleChat opens.** Hans's phone showed "A problem repeatedly occurred" while scrolling Home and tapping Voice after he downloaded the voice; too much memory is the likely cause. It now loads only when something is read aloud (the phone's voice reads until it is ready), and if the page dies while it is running, it is turned off at the next start with a short notice. Files: `web/supertonic.js`, `web/index.html`, `web/i18n.js`, `web/sw.js`.
@@ -182,6 +183,7 @@
 | File or folder | What it does |
 |---|---|
 | `bibleask/server.py` | Local web server and all its addresses (chat, chapters, study, bookmarks, highlights, downloads, updates) |
+| `bibleask/phoneapp.py` | ✨ Serves the whole phone app inside the computer app at `/app/`; fetches and keeps its big files |
 | `bibleask/web/index.html` | The whole computer app screen (chat, Read mode, study panel) |
 | `bibleask/loaders.py` | Reads Bible files: PDF, Zefania/OSIS/USFX XML, TXT, SPB, TSV, MyBible, MySword |
 | `bibleask/library.py` | Keeps the Bibles and serves chapters to the reader |
@@ -235,6 +237,9 @@
 `bibleask/gui.py` is the older Tkinter window (BibleAsk), no longer built.
 
 ## 4. All features
+
+**✨ Everything in BibleChat (computer, from 2.0)**
+One button opens the whole phone app inside the computer app.
 
 **📂 Add from a file**
 You find it on Home (the announcement card), on the Love tab, under Study Paths → Community, and in Prayers.
