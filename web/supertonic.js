@@ -242,7 +242,28 @@ const BCNeural = (() => {
 
   /* ---------- playing (route.js hands speak() calls here) ---------- */
   /* active = turned on AND the model is loaded AND the language is one the model can speak; otherwise the phone's own voice is used */
-  const active = u => enabled() && !!engine && !!langOf(u && u.lang);
+  const active = u => !rested && enabled() && !!engine && !!langOf(u && u.lang);
+  let rested = false;   // the person chose the phone's own voice until the page is opened again
+  const rest = () => { cancel(); rested = true; };
+  /* Away from the app (another app, an AI call, the lock screen): an iPhone can leave the player silent while it still
+     says "running", so the next tap on Listen or Resume makes a fresh one. */
+  let away = false;
+  if(W.document && W.document.addEventListener) W.document.addEventListener("visibilitychange", () => { if(W.document.hidden) away = true; });
+  const inTap = () => { const a = W.navigator && W.navigator.userActivation; return !a || a.isActive; };   // a new player only starts inside a tap
+  function dropCtx(){ if(ctx) try{ const p = ctx.close(); if(p && p.catch) p.catch(() => {}); }catch(e){} ctx = null; away = false; }
+  /* Silence check: sound is waiting to be heard but the player's clock stands still for 3 seconds */
+  let watch = null, lastTime = -1, still = 0;
+  function check(){
+    const it = playing;
+    if(!it){ clearInterval(watch); watch = null; return; }
+    if((W.document && W.document.hidden) || !ctx || !it.src.length || it.at <= ctx.currentTime){ still = 0; lastTime = -1; return; }
+    still = ctx.currentTime === lastTime ? still + 1 : 0; lastTime = ctx.currentTime;
+    if(still >= 3) stalled(it);
+  }
+  function stalled(it){
+    cancel(); dropCtx();
+    try{ it.u.onerror && it.u.onerror({error: "sound-stalled"}); }catch(e){}
+  }
   let queue = [], playing = null;
   const busy = () => queue.length > 0 || !!playing || [...sessions.values()].some(s => !s.done && !s.dead);
   function audioCtx(){
@@ -256,6 +277,7 @@ const BCNeural = (() => {
   function speak(u){
     audioCtx();
     const lang = langOf(u.lang) || "en", rate = u.rate && u.rate > 0 ? u.rate : 1;
+    if(!watch){ still = 0; lastTime = -1; watch = setInterval(check, 1000); if(watch.unref) watch.unref(); }
     queue.push({u, s: session(String(u.text), lang, rate), i: 0, my: tok, src: [], at: 0, ended: false});
     if(!playing) next();
   }
@@ -297,7 +319,7 @@ const BCNeural = (() => {
     for(const it of [playing].concat(queue)) if(it) for(const src of it.src) try{ src.onended = null; src.stop(); }catch(e){}
     queue = []; playing = null;
     // an interrupted player may never wake again: drop it, so the next tap on Listen or Resume makes a fresh one
-    if(ctx && ctx.state === "interrupted"){ try{ const p = ctx.close(); if(p && p.catch) p.catch(() => {}); }catch(e){} ctx = null; }
+    if(ctx && (ctx.state === "interrupted" || (away && inTap()))) dropCtx();
     for(const [k, v] of sessions) if(!v.done){ v.dead = true; sessions.delete(k); }   // still being made: stop making it
   }
   /* a short test: says one sentence and reports how fast this phone made it */
@@ -315,7 +337,7 @@ const BCNeural = (() => {
     setTimeout(() => { isInstalled().then(ok => { if(ok) load().catch(() => {}); }); }, 4000);
   }
   return {STYLES, FILES, LANGS, REPO, REV, STEPS, FAST_STEPS, SPEED, preprocess, encode, chunk, langOf, createEngine, parseStyle, gaussian,
-    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, busy, speak, cancel, prefetch, test, autoload,
+    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, rest, busy, speak, cancel, prefetch, test, autoload,
     status: () => state, onStatus: f => listeners.push(f), ready: () => !!engine,
     _setEngine: e => { engine = e; }};   // _setEngine: for the tests only
 })();

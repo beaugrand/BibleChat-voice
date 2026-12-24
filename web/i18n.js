@@ -199,6 +199,8 @@ const I18N = {
 "💡 Ideas": ["💡 Ideen", "💡 Ideas", "💡 Idées", "💡 Ideias", "💡 建议", "💡 Идеи", "💡 아이디어"],
 "Sections of this page": ["Abschnitte dieser Seite", "Secciones de esta página", "Sections de cette page", "Seções desta página", "本页各部分", "Разделы страницы", "이 페이지의 구역"],
 "⏸ Pause": ["⏸ Pause", "⏸ Pausa", "⏸ Pause", "⏸ Pausar", "⏸ 暂停", "⏸ Пауза", "⏸ 일시정지"],
+"The sound stopped. Tap Resume.": ["Der Ton ist weg. Tippe auf Fortsetzen.", "Se cortó el sonido. Toca Reanudar.", "Le son s'est arrêté. Touchez Reprendre.", "O som parou. Toque em Retomar.", "声音停了。请点“继续”。", "Звук пропал. Нажмите «Продолжить».", "소리가 멈췄습니다. 다시 시작을 누르세요."],
+"The sound stopped again. Use the phone's regular voice for now?": ["Der Ton ist wieder weg. Vorerst die normale Stimme des Telefons verwenden?", "El sonido se cortó otra vez. ¿Usar por ahora la voz normal del teléfono?", "Le son s'est encore arrêté. Utiliser la voix habituelle du téléphone pour l'instant ?", "O som parou de novo. Usar por enquanto a voz normal do telefone?", "声音又停了。暂时改用手机自带的语音吗？", "Звук снова пропал. Пока использовать обычный голос телефона?", "소리가 또 멈췄습니다. 지금은 휴대전화 기본 음성을 사용할까요?"],
 "▶ Resume": ["▶ Weiter", "▶ Continuar", "▶ Reprendre", "▶ Continuar", "▶ 继续", "▶ Продолжить", "▶ 계속"],
 "■ Stop": ["■ Stopp", "■ Detener", "■ Arrêter", "■ Parar", "■ 停止", "■ Стоп", "■ 정지"],
 "🔊 Listen from here": ["🔊 Ab hier vorlesen", "🔊 Escuchar desde aquí", "🔊 Écouter à partir d'ici", "🔊 Ouvir a partir daqui", "🔊 从这里开始朗读", "🔊 Слушать отсюда", "🔊 여기서부터 듣기"],
