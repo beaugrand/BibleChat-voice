@@ -2,6 +2,7 @@
 
 **A free, open-source Bible reader, study tool and chat.** It runs privately on a phone (no install) and on Windows, Mac and Linux. Answers always show the real verses first; the optional AI only explains them and never supplies Scripture.
 
+- 24 December, later (phone once merged; the computer is unchanged): **✨ Home announces the new prayer in the swipe row.** A "New prayer" card for Freedom in Messiah sits right after today's prayer; its button opens the prayer. A card in `web/feed.json` with `"spot": "row"` goes there instead of under the row. Files: `web/feed.json`, `web/feed.js`, `web/sw.js` (`bc-shell-v73`), `tests/test_feed.py`.
 - 24 December (phone once merged; computers with the next release): **🙏 A new prayer, "Freedom in Messiah"** (Protection group). An original prayer on being redeemed from the curse (Galatians 3:13-14), in the four-step shape, ending "In Yeshua's name we pray". English, Spanish and German; the Spanish and German were drafted by an AI and not checked by a native speaker.
 - Phone and browser version: **[beaugrand.github.io/BibleChat-voice](https://beaugrand.github.io/BibleChat-voice/)**
 - Computer downloads: **[Releases page](https://github.com/beaugrand/BibleChat-voice/releases/latest)**

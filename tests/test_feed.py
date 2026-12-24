@@ -106,7 +106,7 @@ class FeedFilesTest(unittest.TestCase):
             for k in ("title", "text", "icon"):
                 self.assertTrue(c.get(k), (c["id"], k))
             a = c["action"]
-            self.assertIn(a["type"], ("paths", "path", "prayers", "lens", "link", "video"))
+            self.assertIn(a["type"], ("paths", "path", "prayers", "prayer", "lens", "link", "video"))
             if a["type"] == "path":
                 self.assertIn(a["target"], paths)
             if a["type"] == "link":
@@ -178,7 +178,10 @@ class FeedPageTest(unittest.TestCase):
             # the verse of the day and today's prayer are the first cards, and the first new card is in the first few
             first = pg.evaluate("[...document.querySelectorAll('#homeFeed > .slide')].slice(0, 5).map(s => s.firstElementChild.id || s.firstElementChild.className)")
             self.assertEqual(first[:2], ["votd", "prayToday"])
-            self.assertTrue(pg.evaluate("document.querySelectorAll('#homeFeed > .slide')[2].matches('.post') || !!document.querySelectorAll('#homeFeed > .slide')[2].querySelector('.post')"))   # then a study path
+            # then the new prayer's card, and after it a study path
+            self.assertIn("Freedom in Messiah", pg.evaluate("document.querySelectorAll('#homeFeed > .slide')[2].textContent"))
+            self.assertTrue(pg.evaluate("!!document.querySelectorAll('#homeFeed > .slide')[2].querySelector('[data-act=prayer]')"))
+            self.assertTrue(pg.evaluate("document.querySelectorAll('#homeFeed > .slide')[3].matches('.post') || !!document.querySelectorAll('#homeFeed > .slide')[3].querySelector('.post')"))
             # only verses, prayers and study paths are swiped; everything else is under the row
             for i in ("newsCard", "homeCover", "lensRow"):
                 self.assertTrue(pg.evaluate("!!document.querySelector('#homeMore #%s')" % i), i)
