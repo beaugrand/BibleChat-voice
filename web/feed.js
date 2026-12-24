@@ -1,5 +1,6 @@
 /* BibleChat 📱 The Home feed: Home in two halves. The top half is the two big buttons (Tap and talk, Bible Lens);
    the bottom half is a deck of cards you swipe sideways, like a feed turned on its side.
+   A new prayer's card ("spot": "row" in feed.json) sits in the row after today's prayer.
 
    The rules:
    - The two big buttons stay at the top, big and in the same place. The deck only ever sits under them. (They were
@@ -70,7 +71,7 @@ const BCFeed = (() => {
   function card(spec){
     const {kind, item} = spec;
     if(kind === "new"){
-      const label = item.kind === "new" ? `✨ ${T("New")}${item.date ? " · " + when(item.date) : ""}` : `💡 ${T("Try this")}`;
+      const label = item.kind === "new" ? `✨ ${T(item.spot === "row" ? "New prayer" : "New")}${item.date ? " · " + when(item.date) : ""}` : `💡 ${T("Try this")}`;
       return `<small class="fd-lab">${esc(label)}</small><h3>${esc(item.icon || "")} ${esc(T(item.title))}</h3><p>${esc(T(item.text))}</p>
         <div class="fd-btns"><button type="button" class="btn" data-act="${esc(item.action.type)}" data-target="${esc(item.action.target || "")}">${esc(T(item.action.label))}</button></div>`;
     }
@@ -219,8 +220,10 @@ const BCFeed = (() => {
         verse: {items: verseItems(d.prayers, r => BCPaths.parseRef(r))}
       };
       stream = makeStream(pools, rnd);
-      announce(cards);
+      announce(cards.filter(c => c.spot !== "row"));
       host.addEventListener("click", act);
+      /* a new prayer is announced in the swipe row itself, right after today's prayer */
+      for(const c of cards.filter(c => c.spot === "row")){ const el = document.createElement("article"); el.className = "fd"; el.innerHTML = card({kind: "new", item: c}); put(el); }
       more();
       if("IntersectionObserver" in window){
         obs = new IntersectionObserver(es => { if(es.some(x => x.isIntersecting)) more(); }, {root: host, rootMargin: "0px 600px 0px 600px"});
