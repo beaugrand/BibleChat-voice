@@ -1162,7 +1162,7 @@ $("#small").onclick = () => { rScale = Math.max(.75, +(rScale - .1).toFixed(2));
 $("#big").onclick = () => { rScale = Math.min(1.9, +(rScale + .1).toFixed(2)); store.set("rs", rScale); $("#rtext").style.setProperty("--rs", rScale); document.documentElement.style.setProperty("--rs", rScale); };
 document.documentElement.style.setProperty("--rs", rScale);
 $("#share").onclick = async () => {
-  const url = location.href, title = bName(place.book) + " " + place.ch;
+  const url = shareBase() + location.hash, title = bName(place.book) + " " + place.ch;
   try{ if(navigator.share){ await navigator.share({title, url}); return; } }catch(e){ return; }
   try{ await navigator.clipboard.writeText(url); toast("Link copied"); }catch(e){ prompt(tr("Copy this link:"), url); }
 };
@@ -1692,7 +1692,9 @@ $("#blist").addEventListener("click", async e => {
 let shareV = null;
 function openApp(url){ location.href = url; }   // hands the message to the phone's Messages or Mail app
 function verseLink(v){ return verseLinkAt(place.book, place.ch, v); }
-function verseLinkAt(book, ch, v){ return location.origin + location.pathname + "#/" + encodeURIComponent(place.bible) + "/" + encodeURIComponent(book) + "/" + ch + "/" + v + "/s"; }
+/* inside the computer app the page lives on this computer, so a link to send must point at the published app */
+function shareBase(){ return /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? PHONE_URL : location.origin + location.pathname; }
+function verseLinkAt(book, ch, v){ return shareBase() + "#/" + encodeURIComponent(place.bible) + "/" + encodeURIComponent(book) + "/" + ch + "/" + v + "/s"; }
 function bibleAbbr(){ const m = catalog.find(c => c.id === place.bible); return m ? (m.abbr || m.name) : bible.name; }
 function verseText(v){ const x = (bible.byName[place.book].map.get(place.ch) || []).find(e => e[0] === v); return x ? x[1] : ""; }
 function shareMessage(v){ return "\u201C" + verseText(v) + "\u201D \u2014 " + bName(place.book) + " " + place.ch + ":" + v + " (" + bibleAbbr() + ")\n\nRead it in BibleChat: " + verseLink(v); }

@@ -17,7 +17,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Optional
 
-from . import catalog, chat, llm, storage, study, stt, updates
+from . import catalog, chat, llm, phoneapp, storage, study, stt, updates
 from . import __version__
 from .library import Library
 
@@ -280,6 +280,14 @@ def make_handler(app: App, port: int):
                     page = f.read().replace(b"<title>BibleChat</title>", f"<title>BibleChat {__version__}</title>".encode(), 1)
                     page = page.replace(b"Loading BibleChat, please wait", f"Loading BibleChat {__version__}, please wait".encode(), 1)
                     self._send(200, page, "text/html; charset=utf-8")
+            elif path == "/app":
+                self._send(301, b"", "text/plain", {"Location": "/app/"})
+            elif path.startswith("/app/"):   # ✨ the whole phone app (bibleask/phoneapp.py)
+                hit = phoneapp.get(path[len("/app/"):], shared_web_dir())
+                if hit:
+                    self._send(200, hit[0], hit[1])
+                else:
+                    self._send(404, b"Not found", "text/plain")
             elif (path in ("/paths.js", "/quoted.json", "/prayers.js", "/prayers.json", "/prayers.es.json", "/prayers.de.json", "/guide.js", "/guide.json") or re.fullmatch(r"/paths/[a-z0-9-]+\.json", path)
                   or re.fullmatch(r"/paths/img/[a-z0-9-]+\.jpg", path)):   # a path's picture for its card
                 try:
