@@ -299,13 +299,63 @@ def _category_names(data: dict) -> dict:
     return {c["id"]: c.get("name", c["id"]) for c in data.get("categories", [])}
 
 
-def _verses(ref: str) -> str:
-    """Verse text for one reference, from the Bible files through get_passage (KJV), without the Bible's name line."""
+# Books the built-in King James Version doesn't have (1 Enoch, Jubilees, Jasher...): the Bible in ⬇ Get free Bibles
+# that has them. The connector uses it when the person has added it, and otherwise asks the agent to ask them.
+_EXTRA_BIBLES = {"jasher": ("eng-jasher-1840.zefania.xml", "jasher")}
+_ETHIOPIAN = ("eng-ethiopian-canon.zefania.xml", "ethiopian")
+
+
+def _book_of(ref: str) -> str:
+    m = re.match(r"^\s*(.+?)\s+\d", ref or "")
+    return m.group(1).strip() if m else (ref or "").strip()
+
+
+def _extra_bible(book: str) -> tuple[str, str]:
+    """(display name in ⬇ Get free Bibles, word that finds it among the person's Bibles) for a book not in the KJV."""
+    from . import guide
+    c = guide.canon(book) or {}
+    file, word = _EXTRA_BIBLES.get(c.get("group", ""), _ETHIOPIAN)
+    try:
+        from . import catalog
+        return catalog.display_name(file), word
+    except Exception:
+        return file, word
+
+
+def _about(book: str) -> str:
+    from . import guide
+    c = guide.canon(book) or {}
+    return c.get("long") or "It is not part of the 66-book Bible."
+
+
+def _verses(ref: str) -> tuple[str, Optional[str]]:
+    """Verse text for one reference, from the Bible files through get_passage, without the Bible's name line, and the
+    name of a Bible the person still needs to add (None when nothing is missing). The built-in KJV first; for a book it
+    lacks (1 Enoch, Jubilees), the matching Bible the person added in BibleChat."""
     text = t_get_passage({"reference": ref})
     if text.startswith(kjv()[0].name + "\n\n"):
-        return text.split("\n\n", 1)[1]
-    return ("(This book is not in the built-in King James Version, for example 1 Enoch or Jubilees from the Ethiopian "
-            "Canon. Its text is in the app, on the path's page.)")
+        return text.split("\n\n", 1)[1], None
+    book = _book_of(ref)
+    need, word = _extra_bible(book)
+    for b in own_bibles():
+        if word in (b["id"] + " " + b["name"]).lower():
+            text = t_get_passage({"reference": ref, "bible": b["id"]})
+            first, _, rest = text.partition("\n\n")
+            if rest and first == b["name"]:
+                return f"(From {b['name']}, not the King James Version. {_about(book)})\n" + rest, None
+    return f"(Not shown: {book} is not in the built-in King James Version. {_about(book)})", need
+
+
+def _ask_for(missing: set[str], what: str, link: str) -> list[str]:
+    """What the agent should tell the person when a book needs a Bible they haven't added."""
+    if not missing:
+        return []
+    names = " and ".join(f"“{n}”" for n in sorted(missing))
+    if USE_OWN_BIBLES:
+        return ["", f"To read the verses marked “Not shown”, this {what} needs {names}. Ask the person to add it in "
+                f"BibleChat (⬇ Get free Bibles, free), then call this tool again. Do not quote those books from memory."]
+    return ["", f"The verses marked “Not shown” come from {names}. Ask the person to open this {what} in BibleChat "
+            f"({link}), which shows them from that Bible. Do not quote those books from memory."]
 
 
 def t_list_content(_a: dict) -> str:
@@ -330,6 +380,7 @@ def t_get_study_path(a: dict) -> str:
            "", f"Opening question: {p.get('opening_question', '')}",
            "", "The questions and “For me” lines are BibleChat's words, not Scripture. The verses are the King James "
            "Version, from the Bible files."]
+    missing: set[str] = set()
     for i, s in enumerate(p.get("steps", []), 1):
         out += ["", f"Step {i}: {s.get('question', '')}"]
         if s.get("apply"):
@@ -337,8 +388,11 @@ def t_get_study_path(a: dict) -> str:
         refs = [r for r in s.get("refs", []) if isinstance(r, str)]
         out.append("Verses: " + "; ".join(refs))
         for r in refs:
-            out += [f"[{r}]", _verses(r)]
-    return "\n".join(out)
+            text, need = _verses(r)
+            out += [f"[{r}]", text]
+            if need:
+                missing.add(need)
+    return "\n".join(out + _ask_for(missing, "study path", f"{APP_URL}p/{p['id']}/"))
 
 
 def t_get_prayer(a: dict) -> str:
@@ -358,8 +412,13 @@ def t_get_prayer(a: dict) -> str:
         out += ["", "This prayer is recorded in the Bible itself: its words are the verses below."]
     refs = [r for r in p.get("refs", []) if isinstance(r, str)]
     out += ["", "Verses: " + "; ".join(refs)]
+    missing: set[str] = set()
     for r in refs:
-        out += [f"[{r}]", _verses(r)]
+        text, need = _verses(r)
+        out += [f"[{r}]", text]
+        if need:
+            missing.add(need)
+    out += _ask_for(missing, "prayer", f"{APP_URL}pray/{pid}/")
     return "\n".join(out)
 
 

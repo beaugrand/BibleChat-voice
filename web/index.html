@@ -69,6 +69,8 @@ a{color:var(--accent)}
 #player{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));z-index:29;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
 #player .wrap{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px}
 #plWhere{font-weight:650;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .btn{white-space:nowrap}
+@media (max-width:480px){#player .wrap{flex-wrap:wrap;gap:6px;padding:6px 8px}#plWhere{flex:1 0 100%;text-align:center;margin:0;font-size:14px}#player .btn{padding-left:10px;padding-right:10px}}
 body.playing{padding-bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom))}
 /* 🎙 Tap and talk (web/voice.js) */
 .talk{text-align:center;margin:14px auto 18px}
@@ -160,9 +162,26 @@ body.talking #player{display:none}
 .fd-end{text-align:center}
 .fd-sentinel{flex:0 0 1px}
 #homeDeck{position:relative;flex:1 1 0;min-height:150px;width:100%}
-#homeDeckHint{margin:2px 0 4px;font-size:13.5px;color:var(--muted)}
-.deckArrow{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:38px;height:56px;border:1px solid var(--line);background:var(--panel);border-radius:12px;font-size:26px;line-height:1;padding:0;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#deckPrev{left:-6px}#deckNext{right:-6px}
+#addFileNews{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:10px auto 12px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--card);text-align:center}
+#addFileNews h3{margin:2px 0;font-size:16px}
+#addFileNews p{margin:0 0 6px;font-size:14px}
+#addFileNews .btn{font-size:14px;padding:6px 12px;margin:2px;text-decoration:none;display:inline-block}
+#newFeature{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:10px auto 12px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--card);text-align:center}
+#newFeature small{color:var(--muted);font-weight:700;font-size:12px}
+#newFeature h3{margin:2px 0;font-size:16px}
+#newFeature p{margin:0 0 6px;font-size:14px}
+#newFeature .btn{font-size:14px;padding:6px 12px}
+#homeMore{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:0 auto 24px}
+#homeMore .fd{border-radius:14px;margin:0 0 10px}
+#homeMore .fd[hidden]{display:none}
+#homeMore #newsCard{margin:14px auto}
+#newsMore{display:block;margin:0 auto 12px}
+#homeDeckHint{min-height:32px;display:flex;align-items:center;justify-content:center;margin:0 0 2px;font-size:13.5px;color:var(--muted)}
+/* "More below": set both colors, or an iPhone shows pale dark-mode text on its own light button */
+#moreBelow{display:block;flex:none;margin:2px auto 0;min-height:36px;padding:6px 22px;border:1px solid var(--accent);border-radius:99px;background:var(--accent);color:var(--accent-text);font-size:15px;font-weight:700}
+#moreBelow[hidden]{display:none}
+.deckArrow{position:absolute;top:-34px;z-index:2;width:46px;height:32px;border:1px solid var(--line);background:var(--panel);border-radius:12px;font-size:26px;line-height:1;padding:0;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#deckPrev{left:6px}#deckNext{right:6px}
 .cover-slide{text-align:center}
 .cover-slide .cover{width:min(120px,36vw);margin-top:2px}
 .cover-slide .homeHint{margin:8px 0 2px}
@@ -196,6 +215,10 @@ body.talking #player{display:none}
 #where{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 11px;font-family:Georgia,"Times New Roman",serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #where::after{content:" ▾";font-family:system-ui;font-size:13px;color:var(--muted)}
 #rbar .btn{padding:7px 11px}
+#mapChap{position:relative;display:block;flex:1 0 100%;height:76px;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#mapChap[hidden]{display:none}
+#mapChap svg{display:block;width:100%;height:100%}
+#mapChap b{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 14px;font-size:16px}
 #rtools{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0}
 #rtools .btn{font-size:14px;padding:6px 10px}
 #rtext{font-family:Georgia,"Times New Roman",serif;font-size:calc(19px * var(--rs));line-height:1.75;padding:14px 0 10px}
@@ -295,6 +318,7 @@ body.talking #player{display:none}
 #penBar .hldot{width:30px;height:30px}
 #penBar small{flex-basis:100%;text-align:center;color:var(--muted);font-size:13px}
 body.playing #penBar{bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom))}
+@media (max-width:480px){body.playing{padding-bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom))}body.playing #penBar{bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom))}}
 body.pen{padding-bottom:calc(var(--tabh) + 92px + env(safe-area-inset-bottom))}
 #rtext .v.bm > sup:first-child::after{content:"🔖";font-size:.85em;margin-left:1px}
 #rtext mark.sc{background:rgba(255,214,90,.55);color:inherit;border-radius:3px;padding:0 1px}
@@ -384,7 +408,8 @@ body.pen{padding-bottom:calc(var(--tabh) + 92px + env(safe-area-inset-bottom))}
 #churchBtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px 3px 3px;font-size:14px;font-weight:600;min-width:0;max-width:46vw;flex:1 1 auto;cursor:pointer}
 #churchBtn img{height:30px;width:30px;object-fit:contain;border-radius:50%;background:#fff;flex:none}
 #churchBtn i{font-style:normal;font-size:18px;width:30px;text-align:center;flex:none}
-#churchBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#churchBtn span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;line-height:1.15;text-align:left;overflow-wrap:anywhere}
+@media (max-width:440px){body.has-church #top .wrap{gap:4px;padding:0 8px}body.has-church #top .nav{padding:6px 4px}body.has-church #top .chip{padding:5px 8px;font-size:13px}}
 body.has-church #top .brand{display:none}
 #top .chip{flex:none}
 #churchDlg .body p{color:var(--muted);font-size:14px}
@@ -503,8 +528,6 @@ body.has-church #top .brand{display:none}
     <div id="votd" hidden></div>
     <!-- 🙏 Today's prayer: tied to the verse of the day (web/prayers.js) -->
     <div id="prayToday" hidden></div>
-    <!-- 🌈 the Cross-Reference Rainbow: tap the picture to see which verses point at each other (web/crossrefs.html) -->
-    <a id="homeRainbow" href="crossrefs.html" style="display:block;margin:12px 0;text-align:center;text-decoration:none;color:inherit"><img src="rainbow.jpg" width="1170" height="675" alt="A rainbow of arcs joining Bible chapters that point at each other" style="display:block;width:100%;height:auto;border-radius:14px"><b style="display:block;margin-top:6px">🌈 See how the verses point at each other</b></a>
     <!-- 📰 In the news: today's headlines next to the prophecy passages they touch (web/news.js) -->
     <div id="newsCard" hidden></div>
     <button class="cover" id="homeCover" title="Open the Bible"><svg class="coverart" viewBox="0 0 300 440" role="img" aria-label="The Holy Bible: a black cover with a golden cross. KJV · ETHIOPIAN CANON · BSB"><defs><radialGradient id="cvLeather" cx="45%" cy="38%" r="75%"><stop offset="0" stop-color="#2b2a28"/><stop offset=".6" stop-color="#121110"/><stop offset="1" stop-color="#050505"/></radialGradient><linearGradient id="cvGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".28" stop-color="#e2bd4f"/><stop offset=".55" stop-color="#a87b1c"/><stop offset=".8" stop-color="#e9c860"/><stop offset="1" stop-color="#8f6514"/></linearGradient><linearGradient id="cvEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d77a"/><stop offset=".5" stop-color="#b8891f"/><stop offset="1" stop-color="#f0cf6a"/></linearGradient><linearGradient id="cvSpine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".7" stop-color="#3a3835" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><filter id="cvEmboss" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#000" flood-opacity=".85"/></filter></defs><path d="M231 404h16v34l-8-7-8 7z" fill="#8e1b26"/><rect x="16" y="10" width="280" height="404" rx="6" fill="url(#cvEdge)"/><path d="M286 22v382M291 26v374" stroke="#8a6414" stroke-width=".7" opacity=".6"/><rect x="4" y="4" width="284" height="408" rx="11" fill="url(#cvLeather)"/><rect x="4" y="4" width="30" height="408" rx="11" fill="url(#cvSpine)"/><path d="M33 8v400" stroke="#000" stroke-width="1.4" opacity=".7"/><path d="M35 8v400" stroke="#4a4743" stroke-width=".6" opacity=".5"/><g fill="none" stroke="url(#cvGold)"><rect x="46" y="20" width="228" height="376" rx="5" stroke-width="2"/><rect x="53" y="27" width="214" height="362" rx="3" stroke-width=".8"/></g><g filter="url(#cvEmboss)"><text text-anchor="middle" font-family="Georgia,'Times New Roman',serif" fill="url(#cvGold)"><tspan id="cvT1" x="160" y="82" font-size="19" letter-spacing="5">The</tspan><tspan id="cvT2" x="160" y="122" font-size="34" textLength="176" lengthAdjust="spacingAndGlyphs">Holy Bible</tspan></text><path d="M150 158h20v56h38v20h-38v104h-20V234h-38v-20h38z" fill="url(#cvGold)"/><text id="cvVer" x="160" y="372" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="8.5" letter-spacing="1.6" fill="url(#cvGold)" textLength="190" lengthAdjust="spacingAndGlyphs">KJV · ETHIOPIAN CANON · BSB</text></g><path d="M151 159h18v56" stroke="#fff6c8" stroke-width=".8" fill="none" opacity=".7"/></svg></button>
@@ -520,7 +543,24 @@ body.has-church #top .brand{display:none}
     <!-- the feed: every study path as a post, scrolling on from Home -->
     <p id="homeDeckHint">↔ Swipe sideways for more</p>
     <div id="homeDeck"><button type="button" class="deckArrow" id="deckPrev" aria-label="Previous card">‹</button><div id="homeFeed"></div><button type="button" class="deckArrow" id="deckNext" aria-label="Next card">›</button></div>
-  </div></section>
+    <button type="button" id="moreBelow">More below <span aria-hidden="true">▼</span></button>
+  </div>
+  <!-- 📂 the announcement: add a study path or prayers from a file (web/paths.js, #/import) -->
+  <div id="addFileNews">
+    <h3>📂 Add your own study path</h3>
+    <p>Have a BibleChat file from a friend or an AI? Add its study paths and prayers. They stay on your device.</p>
+    <a class="btn primary" href="#/import">📂 Add from a file</a> <a class="btn" href="format.html">🤖 How an AI writes one</a>
+  </div>
+  <!-- ✨ New feature: below the first screen of Home, found by scrolling down -->
+  <div id="newFeature">
+    <small>✨ New feature</small>
+    <h3>🗺 See the Bible lands in 3D</h3>
+    <p>Open a chapter and tap the 3D picture above the text to see it on Bible Lands, a separate website. It is free and needs the internet.</p>
+    <button type="button" class="btn primary" id="nfTry">📖 Try it: Genesis 12</button>
+  </div>
+    <!-- 🌈 the Cross-Reference Rainbow: tap the picture to see which verses point at each other (web/crossrefs.html) -->
+    <a id="rainbowBelow" href="crossrefs.html" style="display:block;max-width:560px;width:calc(100% - 28px);margin:0 auto 20px;text-align:center;text-decoration:none;color:inherit"><img src="rainbow.jpg" width="1170" height="675" alt="A rainbow of arcs joining Bible chapters that point at each other" style="display:block;width:100%;height:auto;border-radius:14px"><b style="display:block;margin-top:6px">🌈 See how the verses point at each other</b></a>
+  <div id="homeMore"></div></section>
 
   <!-- READ -->
   <section id="v-read">
@@ -532,6 +572,7 @@ body.has-church #top .brand{display:none}
     </div><div class="wrap"><div id="rReturn" hidden></div></div></div>
     <div class="wrap">
       <div id="rtools">
+        <a id="mapChap" target="_blank" rel="noopener" title="See this chapter on the Bible Lands 3D map (another website, needs the internet)" hidden><svg viewBox="0 0 400 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14345c"/><stop offset="1" stop-color="#3f79a8"/></linearGradient></defs><rect width="400" height="76" fill="url(#mcSky)"/><path d="M0 52L55 24l45 24 60-34 70 40 55-26 50 26 65-32v54H0z" fill="#8a6a3d"/><path d="M0 66l80-20 90 18 100-22 130 24v10H0z" fill="#c09a5b"/><path d="M52 66C100 40 140 74 205 54S300 40 346 56" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><g fill="#e5483f" stroke="#fff" stroke-width="1.5"><path d="M52 66c-12-14-9-24 0-24s12 10 0 24z"/><path d="M205 54c-12-14-9-24 0-24s12 10 0 24z"/><path d="M346 56c-12-14-9-24 0-24s12 10 0 24z"/></g></svg><b>🗺 See this chapter in 3D</b></a>
         <button class="btn" id="closeBook" title="Close the book: back to the cover">🏠 Home</button>
         <button class="btn" id="say" hidden>🔊 Listen</button>
         <button class="btn" id="voiceChoose" title="Choose a voice" hidden>🗣 Voice</button>
@@ -571,6 +612,8 @@ body.has-church #top .brand{display:none}
       <button data-sec="lvDonate" class="on">♥ Donate</button><button data-sec="lvAbout">ℹ About</button><button data-sec="lvChurch">⛪ Churches</button><button data-sec="lvIdeas">💡 Ideas</button>
     </nav>
     <div class="lovecard" id="lvDonate">
+    <button class="btn primary" id="shareApp" style="width:100%;margin:0 0 16px">↗ Share BibleChat with a friend</button>
+    <a class="btn" id="loveAddFile" href="#/import" style="display:block;text-align:center;text-decoration:none;margin:0 0 16px">📂 Add a study path from a file</a>
     <div id="loveChurch" hidden></div>
     <div id="fundraiser" style="border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin:0 0 20px">
       <h2>🤝 Build BibleChat with us</h2>
@@ -804,7 +847,7 @@ body.has-church #top .brand{display:none}
   <span class="tb-text"><b id="talkState"></b><span id="talkHeard"></span></span><button class="btn primary" id="talkStop">■ Stop listening</button>
 </div></div>
 <div id="player" hidden role="region" aria-label="Listening"><div class="wrap">
-  <span id="plWhere"></span><button class="btn primary" id="plPause">⏸ Pause</button><button class="btn" id="plStop">■ Stop</button><button class="btn" id="plStart" title="Read the chapter from verse 1">↺ 1</button>
+  <span id="plWhere"></span><button class="btn primary" id="plPause">⏸ Pause</button><button class="btn" id="plVoice" title="Change voice">🗣 Voice</button><button class="btn" id="plStop">■ Stop</button><button class="btn" id="plStart" title="Read the chapter from verse 1">↺ 1</button>
 </div></div>
 <div id="pathsView" hidden></div>
 <div id="prayView" hidden></div>
@@ -882,6 +925,12 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { if(b.
   if(b.dataset.tab === "pray"){ document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); BCPrayers.open(); return; }   // 🙏 Prayers (web/prayers.js)
   show(b.dataset.tab); });
 $("#bibleChip").onclick = () => show("bibles");
+/* Love tab: ↗ Share BibleChat, the whole app: the phone's share sheet, else the link is copied */
+$("#shareApp").onclick = async () => {
+  const url = "https://beaugrand.github.io/BibleChat-voice/";
+  if(navigator.share){ try{ await navigator.share({title: "BibleChat", text: "BibleChat, a free Bible app", url}); return; } catch(e){ if(e.name === "AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); toast("Link copied"); }catch(e){ prompt(tr("Copy this link:"), url); }
+};
 /* Love tab: the fundraiser card (printed Bible, phone screen) */
 document.querySelectorAll("#fundraiser [data-fund]").forEach(b => b.onclick = async () => {
   const what = b.dataset.fund;
@@ -928,6 +977,7 @@ function homeWhere(){
 /* the Home deck (web/feed.js): cards you swipe sideways under the two big buttons; the Bible's own verses, the prayers and the study paths come from the app's files */
 BCFeed.mount({
   host: document.getElementById("homeFeed"),
+  below: document.getElementById("homeMore"),
   openPath: id => { sayStop(); BCPaths.open(id); },
   openPaths: () => { sayStop(); BCPaths.open(); },
   openPrayer: id => { sayStop(); BCPrayers.open(id); },
@@ -999,10 +1049,19 @@ function neighbours(){
   const s = chapterSeq(), i = s.findIndex(x => x[0] === place.book && x[1] === place.ch);
   return {prev: i > 0 ? s[i - 1] : null, next: i >= 0 && i < s.length - 1 ? s[i + 1] : null};
 }
+/* 🗺 3D map: this chapter on the Bible Lands atlas (biblelands.app, another website). Only the books its book list has. */
+const MAP_BOOKS = new Set(("Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,"
+  + "Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Hebrews,1 Peter,2 Peter,Jude,Revelation").split(","));
+function mapLink(){
+  const a = $("#mapChap"), on = MAP_BOOKS.has(place.book);
+  a.hidden = !on;
+  if(on) a.href = "https://biblelands.app/app?read=" + place.book.toLowerCase().replace(/ /g, "-") + "." + place.ch;
+}
 function render(hitVerse){
   const bk = bible.byName[place.book]; let vs = bk && bk.map.get(place.ch);
   if(!vs){ place.book = bible.list[0]; place.ch = bible.books[0].c[0][0]; vs = bible.books[0].c[0][1]; }
   $("#where").textContent = bName(place.book) + " " + place.ch;
+  mapLink();
   retShow();
   if(!saying && $("#player")) sayBar(sayResumeIdx() != null && !$("#player").hidden ? "paused" : "off");   // Listen says where it goes on
   const t = $("#rtext"); t.className = rLines ? "lines" : ""; t.style.setProperty("--rs", rScale);
@@ -1091,6 +1150,9 @@ async function showEastonEntry(term){
     sShow({title: e[0], html: `<h3>Easton's Bible Dictionary (1897)</h3><div class="scof">${sNoteHtml(e[1])}</div>`});
   }catch(err){ sFail(); }
 }
+$("#moreBelow").onclick = () => $("#newFeature").scrollIntoView({block: "center", behavior: "smooth"});
+addEventListener("scroll", () => { $("#moreBelow").hidden = scrollY > 40; }, {passive: true});
+$("#nfTry").onclick = () => go("Genesis", 12);
 function go(book, ch, verse){ sayStop(); place.book = book; place.ch = ch; show("read"); render(verse); }
 function step(which){ const n = neighbours()[which]; if(n) go(n[0], n[1]); }
 $("#prev").onclick = $("#prev2").onclick = () => step("prev");
@@ -1204,10 +1266,17 @@ function sayFrom(i, tok){
   const lang = bibleLang(), voice = pickVoice(lang);
   const u = new SpeechSynthesisUtterance((i === 0 ? intro(lang) : "") + vs[i][1]);
   u.lang = voice ? voice.lang : lang; try{ if(voice) u.voice = voice; }catch(e){} u.rate = .95;
-  u.onend = () => sayFrom(i + 1, tok); u.onerror = () => { if(tok === sayTok) sayPause(); };
+  u.onend = () => { sayStalls = 0; sayFrom(i + 1, tok); };
+  u.onerror = e => { if(tok !== sayTok) return; sayPause(); if(e && e.error === "sound-stalled") saySilent(); };
   try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}   // route the sound like music: to Bluetooth/headphones, not the phone's own speaker
   speechSynthesis.speak(u);
   try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u) && i + 1 < vs.length) BCNeural.prefetch(vs[i + 1][1], u.lang, u.rate); }catch(e){}   // 🧠 the downloaded voice makes the next verse while this one plays
+}
+/* 🗣 the downloaded voice went silent (web/supertonic.js): the place is kept; the second time, offer the phone's own voice */
+let sayStalls = 0;
+function saySilent(){
+  if(++sayStalls > 1 && confirm(tr("The sound stopped again. Use the phone's regular voice for now?"))){ BCNeural.rest(); sayStalls = 0; }
+  toast(tr("The sound stopped. Tap Resume."));
 }
 function sayStart(i, until){
   sayUntil = until == null ? null : until;
@@ -1288,12 +1357,15 @@ $("#voiceChoose").onclick = () => BCVoices.open();
     paint();
   };
   $("#voiceChoose").addEventListener("click", paint);
-  paint(); BCNeural.autoload();
+  paint();
+  if(BCNeural.crashed()) setTimeout(() => toast(tr("The downloaded voice was turned off: the page closed while it was running. The phone's voice reads now.")), 1500);
 })();
 $("#voiceMore").onclick = () => { $("#voiceSheet").hidden = true; BCVoices.open(); };
 if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; $("#voiceChoose").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }
 $("#say").onclick = () => saying ? sayPause() : sayStart();
 $("#plPause").onclick = () => saying ? sayPause() : sayStart();
+/* 🗣 Voice in the listening bar: the same sheet as 🗣 Voice above the chapter. Reading pauses, the bar stays, Resume goes on. */
+$("#plVoice").onclick = () => { $("#voiceChoose").click(); sayBar("paused"); };
 $("#plStop").onclick = () => sayStop();
 $("#plStart").onclick = () => sayStart(0);
 $("#shareSay").onclick = () => { const v = shareV; closeShare(); const vs = bible.byName[place.book].map.get(place.ch);
