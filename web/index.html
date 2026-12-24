@@ -69,6 +69,8 @@ a{color:var(--accent)}
 #player{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));z-index:29;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.1)}
 #player .wrap{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px}
 #plWhere{font-weight:650;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .btn{white-space:nowrap}
+@media (max-width:480px){#player .wrap{flex-wrap:wrap;gap:6px;padding:6px 8px}#plWhere{flex:1 0 100%;text-align:center;margin:0;font-size:14px}#player .btn{padding-left:10px;padding-right:10px}}
 body.playing{padding-bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom))}
 /* 🎙 Tap and talk (web/voice.js) */
 .talk{text-align:center;margin:14px auto 18px}
@@ -316,6 +318,7 @@ body.talking #player{display:none}
 #penBar .hldot{width:30px;height:30px}
 #penBar small{flex-basis:100%;text-align:center;color:var(--muted);font-size:13px}
 body.playing #penBar{bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom))}
+@media (max-width:480px){body.playing{padding-bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom))}body.playing #penBar{bottom:calc(var(--tabh) + 90px + env(safe-area-inset-bottom))}}
 body.pen{padding-bottom:calc(var(--tabh) + 92px + env(safe-area-inset-bottom))}
 #rtext .v.bm > sup:first-child::after{content:"🔖";font-size:.85em;margin-left:1px}
 #rtext mark.sc{background:rgba(255,214,90,.55);color:inherit;border-radius:3px;padding:0 1px}
@@ -844,7 +847,7 @@ body.has-church #top .brand{display:none}
   <span class="tb-text"><b id="talkState"></b><span id="talkHeard"></span></span><button class="btn primary" id="talkStop">■ Stop listening</button>
 </div></div>
 <div id="player" hidden role="region" aria-label="Listening"><div class="wrap">
-  <span id="plWhere"></span><button class="btn primary" id="plPause">⏸ Pause</button><button class="btn" id="plStop">■ Stop</button><button class="btn" id="plStart" title="Read the chapter from verse 1">↺ 1</button>
+  <span id="plWhere"></span><button class="btn primary" id="plPause">⏸ Pause</button><button class="btn" id="plVoice" title="Change voice">🗣 Voice</button><button class="btn" id="plStop">■ Stop</button><button class="btn" id="plStart" title="Read the chapter from verse 1">↺ 1</button>
 </div></div>
 <div id="pathsView" hidden></div>
 <div id="prayView" hidden></div>
@@ -1361,6 +1364,8 @@ $("#voiceMore").onclick = () => { $("#voiceSheet").hidden = true; BCVoices.open(
 if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; $("#voiceChoose").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }
 $("#say").onclick = () => saying ? sayPause() : sayStart();
 $("#plPause").onclick = () => saying ? sayPause() : sayStart();
+/* 🗣 Voice in the listening bar: the same sheet as 🗣 Voice above the chapter. Reading pauses, the bar stays, Resume goes on. */
+$("#plVoice").onclick = () => { $("#voiceChoose").click(); sayBar("paused"); };
 $("#plStop").onclick = () => sayStop();
 $("#plStart").onclick = () => sayStart(0);
 $("#shareSay").onclick = () => { const v = shareV; closeShare(); const vs = bible.byName[place.book].map.get(place.ch);
