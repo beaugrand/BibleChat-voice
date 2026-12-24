@@ -12,6 +12,7 @@
 
 ## Status
 
+- 24 December (phone once merged; computers with the next release): **📂 Add from a file is easier to find.** Hans could hardly find it (it sat low on the Community screen). There is now an announcement card on Home with **📂 Add from a file** and **🤖 How an AI writes one**, a button on the Love tab under Share BibleChat, and an **Ask an AI to write one** section with words to copy on the file format page. Files: `web/index.html`, `web/format.html`, `web/i18n.js`, `web/sw.js` (`bc-shell-v63`), `tests/test_pages.py`. 334 tests. Not yet tried on a real phone.
 - 23 December (phone once merged; computers with the next release): **▼ The "More below" button on Home shows its words again, and two other Home fixes.** Hans saw an empty pale pill on his iPhone in dark mode. The button had no colors of its own. It now has a blue background with contrasting text in both light and dark. The ‹ › card arrows moved up beside "Swipe sideways for more", so they no longer cover the verse. A church's name in the top bar now wraps onto two small lines instead of being cut to "Cr...". Files: `web/index.html`, `web/sw.js` (`bc-shell-v62`). 333 tests.
 - 23 December (phone once merged; computers with the next release): **↗ Share BibleChat with a friend.** Hans noticed he could share a path or a prayer but not the app itself. A button at the top of the Love tab now opens the phone's share screen with BibleChat's link. Files: `web/index.html`, `web/i18n.js`, `web/sw.js` (`bc-shell-v61`), `tests/test_pages.py`. 333 tests.
 - 23 December (phone once merged; computers with the next release; **not yet tried in the car**): **🚗 Downloaded voice after a phone or voice call.** Hans heard nothing in the car while the car showed BibleChat as playing. A likely cause: the iPhone marks the app's sound player "interrupted" after a call, and the app only woke it when it was "suspended". It now wakes it in both cases, and Stop throws away an interrupted player so the next Listen starts fresh. Files: `web/supertonic.js`, `web/sw.js` (`bc-shell-v60`), `tests/test_downloaded_voice.py`. 332 tests.
@@ -229,6 +230,8 @@
 ## 4. All features
 
 **📂 Add from a file**
+You find it on Home (the announcement card), on the Love tab, under Study Paths → Community, and in Prayers.
+
 - Study paths and prayers from one BibleChat file ([format](https://beaugrand.github.io/BibleChat-voice/format.html)), chosen or pasted. References are checked against the Bibles; verse text always comes from BibleChat. Kept on the device only. A button copies instructions for an AI.
 
 **Bibles**
