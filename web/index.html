@@ -1341,7 +1341,7 @@ $("#voiceChoose").onclick = () => BCVoices.open();
     if(BCNeural.enabled() && installed) BCNeural.load().catch(() => {});
   };
   stop.onclick = () => { try{ ctl.abort(); }catch(e){} };
-  del.onclick = async () => { if(!confirm("Remove the downloaded voice (about 400 MB) from this phone?")) return; BCNeural.setEnabled(false); $("#ndOn").checked = false; await BCNeural.remove(); paint(); };
+  del.onclick = async () => { if(!confirm(tr("If BibleChat closes or restarts while this voice is on, this phone may be too weak for it. Remove the downloaded voice (about 400 MB) from this phone?"))) return; BCNeural.setEnabled(false); $("#ndOn").checked = false; await BCNeural.remove(); paint(); };
   $("#ndOn").onchange = e => { BCNeural.setEnabled(e.target.checked); if(e.target.checked) BCNeural.load().catch(() => {}); };
   $("#ndStyle").onchange = e => BCNeural.setStyle(e.target.value);
   $("#ndQ").onchange = e => BCNeural.setSteps(+e.target.value);
