@@ -1354,7 +1354,8 @@ $("#voiceChoose").onclick = () => BCVoices.open();
     paint();
   };
   $("#voiceChoose").addEventListener("click", paint);
-  paint(); BCNeural.autoload();
+  paint();
+  if(BCNeural.crashed()) setTimeout(() => toast(tr("The downloaded voice was turned off: the page closed while it was running. The phone's voice reads now.")), 1500);
 })();
 $("#voiceMore").onclick = () => { $("#voiceSheet").hidden = true; BCVoices.open(); };
 if("speechSynthesis" in window){ $("#say").hidden = false; $("#shareSay").hidden = false; $("#voiceChoose").hidden = false; loadVoices(); try{ speechSynthesis.addEventListener("voiceschanged", loadVoices); }catch(e){} }

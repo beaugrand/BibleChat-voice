@@ -48,7 +48,7 @@ console.log(JSON.stringify(out)); process.exit(0);
 """
 
 STALL = r"""
-let onHide; globalThis.document = { hidden: false, addEventListener: (n, f) => { onHide = f; } };
+let onHide; globalThis.document = { hidden: false, addEventListener: (n, f) => { const was = onHide; onHide = () => { if(was) was(); f(); }; } };
 """ + WAKE.split("const say")[0] + r"""
 let tick; globalThis.setInterval = f => { tick = f; return 1; }; globalThis.clearInterval = () => {};
 N._setEngine({ sampleRate: 1000, synth: async (t, l, s, o) => { o.onChunk(new Float32Array(5000), true); return {}; } });
@@ -233,6 +233,17 @@ class WakeAfterCall(unittest.TestCase):
     def test_silent_player_is_replaced_and_reported(self):
         out = node(STALL)
         self.assertEqual(out, {"fresh": 2, "errors": ["sound-stalled"], "closed": True, "active": False})
+
+    def test_not_loaded_at_start_and_turned_off_after_a_crash(self):
+        out = node(r"""
+globalThis.window = globalThis;
+const store = { bc_neuralOn: "true", bc_neuralLive: "true" };
+globalThis.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
+const N = require(process.argv[1] + "/supertonic.js");
+console.log(JSON.stringify({ crashed: N.crashed(), on: N.enabled(), live: store.bc_neuralLive })); process.exit(0);
+""")
+        self.assertEqual(out, {"crashed": True, "on": False, "live": "false"})
+        self.assertNotIn("autoload", read("web", "index.html"))
 
 
 if __name__ == "__main__":
