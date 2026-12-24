@@ -130,6 +130,13 @@ console.log(JSON.stringify(out));"""
         self.assertLess(page.index('id="shareApp"'), page.index('src="cashapp-qr.jpg"'))   # sharing comes before donations
         self.assertIn('$("#shareApp").onclick', page)
 
+    def test_add_from_a_file_is_easy_to_find(self):
+        page = read(PAGES[0])
+        for spot in ('id="addFileNews"', 'id="loveAddFile"'):
+            self.assertIn(spot, page)
+        self.assertEqual(page.count('href="#/import"'), 2)
+        self.assertIn("Ask an AI to write one", read(os.path.join(ROOT, "web", "format.html")))
+
     def test_love_tab_section_tabs(self):
         # the phone's Love tab starts with tabs (Donate, About, Churches, Ideas), so people see there is more below
         s = read(PAGES[0])
