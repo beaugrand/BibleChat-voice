@@ -25,7 +25,7 @@ const BCNeural = (() => {
   const W = typeof window !== "undefined" ? window : globalThis;
   const REPO = "supertone-oss-archive/supertonic-3", REV = "aafc6e32416a594460b32413efc49d7fe4ce6d46";   // a fixed version: it never changes
   const BASE = `https://huggingface.co/${REPO}/resolve/${REV}/`;
-  const CACHE = "bc-voice-v1", KEY_ON = "neuralOn", KEY_STYLE = "neuralStyle", KEY_STEPS = "neuralSteps";
+  const CACHE = "bc-voice-v1", KEY_ON = "neuralOn", KEY_STYLE = "neuralStyle", KEY_STEPS = "neuralSteps", KEY_LIVE = "neuralLive";
   const STYLES = ["M1", "M2", "M3", "M4", "M5", "F1", "F2", "F3", "F4", "F5"];
   // [path, approximate size in bytes]: the sizes only drive the progress bar
   const FILES = [["onnx/tts.json", 8250], ["onnx/unicode_indexer.json", 278000], ["onnx/duration_predictor.onnx", 3700000],
@@ -171,7 +171,7 @@ const BCNeural = (() => {
     note("downloaded", "");
     return true;
   }
-  async function remove(){ cancel(); engine = null; loading = null; try{ await W.caches.delete(CACHE); }catch(e){} note("idle", ""); }
+  async function remove(){ cancel(); engine = null; loading = null; live(false); try{ await W.caches.delete(CACHE); }catch(e){} note("idle", ""); }
   async function ortReady(){   // onnxruntime-web is part of the site (ort/), never from a CDN
     if(W.ort && W.ort.InferenceSession) return W.ort;
     await new Promise((res, rej) => { const s = W.document.createElement("script"); s.src = "ort/ort.wasm.min.js"; s.onload = res; s.onerror = () => rej(new Error("The voice engine files are missing from this copy of BibleChat.")); W.document.head.appendChild(s); });
@@ -185,7 +185,7 @@ const BCNeural = (() => {
     if(engine) return Promise.resolve(engine);
     if(loading) return loading;
     loading = (async () => {
-      note("loading", "");
+      note("loading", ""); live(true);
       const ort = await ortReady(), c = await cacheOpen();
       const cfg = await getJson(c, "onnx/tts.json"), indexer = await getJson(c, "onnx/unicode_indexer.json"), styles = {};
       for(const s of STYLES){ try{ styles[s] = parseStyle(await getJson(c, "voice_styles/" + s + ".json")); }catch(e){} }
@@ -196,17 +196,21 @@ const BCNeural = (() => {
       }
       engine = createEngine(ort, {cfg, indexer, sessions, styles}); note("ready", "");
       return engine;
-    })().catch(e => { loading = null; engine = null; note("error", String(e && e.message || e)); throw e; });
+    })().catch(e => { loading = null; engine = null; live(false); note("error", String(e && e.message || e)); throw e; });
     return loading;
   }
 
   /* ---------- settings ---------- */
+  /* Crash guard: the voice needs a lot of memory, and an iPhone that runs out closes the page. "live" stays set while the
+     voice is in memory and the page is in front; if it is still set when BibleChat opens, the page died, so the voice is
+     turned off until the person turns it on again. */
+  const live = on => store.set(KEY_LIVE, !!on);
   const enabled = () => store.get(KEY_ON, false) === true;
   const setEnabled = on => store.set(KEY_ON, !!on);
   const styleName = () => { const s = store.get(KEY_STYLE, "M1"); return STYLES.includes(s) ? s : "M1"; };
   const setStyle = s => { if(STYLES.includes(s)) store.set(KEY_STYLE, s); };
-  const steps = () => { const n = store.get(KEY_STEPS, FAST_STEPS); return n === STEPS ? STEPS : FAST_STEPS; };   // 3 = faster, 5 = better
-  const setSteps = n => store.set(KEY_STEPS, n === STEPS ? STEPS : FAST_STEPS);
+  const steps = () => { const n = store.get(KEY_STEPS, STEPS); return n === FAST_STEPS ? FAST_STEPS : STEPS; };   // 3 = faster, 5 = better, slower (the default)
+  const setSteps = n => store.set(KEY_STEPS, n === FAST_STEPS ? FAST_STEPS : STEPS);
 
   /* ---------- making sound ahead of time ----------
      A session makes the sound for one piece of text, one chunk after another, in a single line (the phone does one
@@ -242,7 +246,11 @@ const BCNeural = (() => {
 
   /* ---------- playing (route.js hands speak() calls here) ---------- */
   /* active = turned on AND the model is loaded AND the language is one the model can speak; otherwise the phone's own voice is used */
-  const active = u => !rested && enabled() && !!engine && !!langOf(u && u.lang);
+  const active = u => {
+    if(rested || !enabled() || !langOf(u && u.lang)) return false;
+    if(!engine){ wake(); return false; }
+    return true;
+  };
   let rested = false;   // the person chose the phone's own voice until the page is opened again
   const rest = () => { cancel(); rested = true; };
   /* Away from the app (another app, an AI call, the lock screen): an iPhone can leave the player silent while it still
@@ -331,13 +339,20 @@ const BCNeural = (() => {
     const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start();
     return {loadMs: t1 - t0, makeMs: t2 - t1, seconds: secs, speedX: secs / Math.max(0.001, (t2 - t1) / 1000)};   // speedX 1 = made exactly as fast as it plays
   }
-  /* when the person has turned the voice on and the files are kept, load it quietly soon after the app opens */
-  function autoload(){
-    if(!enabled() || !supported()) return;
-    setTimeout(() => { isInstalled().then(ok => { if(ok) load().catch(() => {}); }); }, 4000);
+  /* The voice is NOT loaded when the app opens (on an older iPhone that closed the page again and again). It is loaded the
+     first time something is read aloud; the phone's own voice reads until it is ready. */
+  let fetching = false;
+  function wake(){
+    if(engine || loading || fetching || !enabled() || !supported()) return;
+    fetching = true;
+    isInstalled().then(ok => ok ? load() : null).catch(() => {}).then(() => { fetching = false; });
   }
+  let crashed = false;
+  if(store.get(KEY_LIVE, false) === true){ crashed = true; setEnabled(false); live(false); }
+  if(W.addEventListener) W.addEventListener("pagehide", () => live(false));
+  if(W.document && W.document.addEventListener) W.document.addEventListener("visibilitychange", () => live(!W.document.hidden && !!(engine || loading)));
   return {STYLES, FILES, LANGS, REPO, REV, STEPS, FAST_STEPS, SPEED, preprocess, encode, chunk, langOf, createEngine, parseStyle, gaussian,
-    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, rest, busy, speak, cancel, prefetch, test, autoload,
+    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, rest, busy, speak, cancel, prefetch, test, crashed: () => crashed,
     status: () => state, onStatus: f => listeners.push(f), ready: () => !!engine,
     _setEngine: e => { engine = e; }};   // _setEngine: for the tests only
 })();
