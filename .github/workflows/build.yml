@@ -24,7 +24,7 @@ jobs:
           - os: windows-latest
             label: Windows
             wheel_index: https://abetlen.github.io/llama-cpp-python/whl/cpu
-          - os: macos-14            # Apple Silicon (M1/M2/M3/M4) Macs
+          - os: macos-15            # Apple Silicon (M1/M2/M3/M4) Macs
             label: Mac
             wheel_index: https://abetlen.github.io/llama-cpp-python/whl/metal
           - os: ubuntu-22.04        # older base = runs on Linux Mint 21 and newer
@@ -73,6 +73,8 @@ jobs:
 
       - name: Run tests
         shell: bash
+        env:
+          PYTHONUTF8: "1"   # Windows would otherwise read Hebrew, Greek and emoji as its old character set
         run: |
           python -W ignore -m unittest discover -s tests > tests.log 2>&1 && { tail -n 3 tests.log; exit 0; }
           cat tests.log
@@ -98,7 +100,7 @@ jobs:
           tar czf $D.tar.gz $D
 
       - name: Zip (Mac)
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-15'
         run: ditto -c -k --keepParent dist/BibleChat.app BibleChat-Mac.zip
 
       - uses: actions/upload-artifact@v4
