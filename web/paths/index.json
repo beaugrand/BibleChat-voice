@@ -3666,6 +3666,40 @@
   }
  },
  {
+  "id": "walking-on-the-water-i-am",
+  "title": "Walking on the water: It is I, or I AM",
+  "category": "Name & Word",
+  "image": "img/walking-on-the-water-i-am.jpg",
+  "opening_question": "Jesus came to His disciples walking on the sea and said it is I. The Greek words are ego eimi, and the Yahweh Edition notes another way to read them: or, I AM! On the water, what does He do that the Scriptures say God does, and what does He call Himself while doing it?",
+  "share": "He came walking on the sea and said ‘It is I’. The note in the Yahweh Edition says: or, I AM! Follow that through the verses.",
+  "steps": 6,
+  "step_questions": [
+   "Jesus came to them walking on the sea. What did they think they saw, and what did He say?",
+   "Who does Job say treads upon the waves of the sea?",
+   "In the psalm, whom do the sailors cry to, and what happens to the storm? What happens when Jesus gets into the ship?",
+   "What name did God give Moses, and what did Jesus say about Himself before Abraham?",
+   "Mark says He would have passed by them. Who else passes by in Job and in Exodus?",
+   "Peter walked, sank and was caught. What did those in the ship do and say at the end?"
+  ],
+  "books": [
+   "Exodus",
+   "Job",
+   "John",
+   "Mark",
+   "Matthew",
+   "Psalms"
+  ],
+  "show": 8,
+  "verses": 38,
+  "minutes": 35,
+  "anim": {
+   "kind": "light",
+   "x": 50,
+   "y": 34,
+   "s": 30
+  }
+ },
+ {
   "id": "watch-and-be-ready",
   "title": "Watch and be ready: Matthew 24 and 25",
   "category": "Prophecy",
