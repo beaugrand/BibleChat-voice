@@ -166,11 +166,11 @@ body.talking #player{display:none}
 #addFileNews h3{margin:2px 0;font-size:16px}
 #addFileNews p{margin:0 0 6px;font-size:14px}
 #addFileNews .btn{font-size:14px;padding:6px 12px;margin:2px;text-decoration:none;display:inline-block}
-#newFeature{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:10px auto 12px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--card);text-align:center}
-#newFeature small{color:var(--muted);font-weight:700;font-size:12px}
-#newFeature h3{margin:2px 0;font-size:16px}
-#newFeature p{margin:0 0 6px;font-size:14px}
-#newFeature .btn{font-size:14px;padding:6px 12px}
+#newFeature, #fmNews{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:10px auto 12px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--card);text-align:center}
+#newFeature small, #fmNews small{color:var(--muted);font-weight:700;font-size:12px}
+#newFeature h3, #fmNews h3{margin:2px 0;font-size:16px}
+#newFeature p, #fmNews p{margin:0 0 6px;font-size:14px}
+#newFeature .btn, #fmNews .btn{font-size:14px;padding:6px 12px}
 #homeMore{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:0 auto 24px}
 #homeMore .fd{border-radius:14px;margin:0 0 10px}
 #homeMore .fd[hidden]{display:none}
@@ -551,6 +551,14 @@ body.has-church #top .brand{display:none}
     <p>Have a BibleChat file from a friend or an AI? Add its study paths and prayers. They stay on your device.</p>
     <a class="btn primary" href="#/import">📂 Add from a file</a> <a class="btn" href="format.html">🤖 How an AI writes one</a>
   </div>
+  <!-- 🌌 announcement: The Firmament (firmamentmap.com), a separate website, beside the Book of Enoch -->
+  <div id="fmNews">
+    <small>✨ New link</small>
+    <h3>🌌 The Book of Enoch and The Firmament</h3>
+    <p>Read what Enoch says about the portals of heaven, then look at The Firmament, a separate website with a 3D model of the flat earth in old maps and texts. It calls itself a thought experiment. It needs the internet.</p>
+    <button type="button" class="btn primary" id="fmRead">📖 Read 1 Enoch 72</button>
+    <a class="btn" href="https://firmamentmap.com/" target="_blank" rel="noopener">🌌 Open The Firmament ↗</a>
+  </div>
   <!-- ✨ New feature: below the first screen of Home, found by scrolling down -->
   <div id="newFeature">
     <small>✨ New feature</small>
@@ -572,6 +580,7 @@ body.has-church #top .brand{display:none}
     </div><div class="wrap"><div id="rReturn" hidden></div></div></div>
     <div class="wrap">
       <div id="rtools">
+        <p id="fmChap" hidden style="flex-basis:100%;width:100%;margin:0 0 4px"><a class="btn" href="https://firmamentmap.com/" target="_blank" rel="noopener">🌌 Open The Firmament (another website) ↗</a><small id="fmHint" style="display:block"></small></p>
         <a id="mapChap" target="_blank" rel="noopener" title="See this chapter on the Bible Lands 3D map (another website, needs the internet)" hidden><svg viewBox="0 0 400 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14345c"/><stop offset="1" stop-color="#3f79a8"/></linearGradient></defs><rect width="400" height="76" fill="url(#mcSky)"/><path d="M0 52L55 24l45 24 60-34 70 40 55-26 50 26 65-32v54H0z" fill="#8a6a3d"/><path d="M0 66l80-20 90 18 100-22 130 24v10H0z" fill="#c09a5b"/><path d="M52 66C100 40 140 74 205 54S300 40 346 56" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><g fill="#e5483f" stroke="#fff" stroke-width="1.5"><path d="M52 66c-12-14-9-24 0-24s12 10 0 24z"/><path d="M205 54c-12-14-9-24 0-24s12 10 0 24z"/><path d="M346 56c-12-14-9-24 0-24s12 10 0 24z"/></g></svg><b>🗺 See this chapter in 3D</b></a>
         <button class="btn" id="closeBook" title="Close the book: back to the cover">🏠 Home</button>
         <button class="btn" id="say" hidden>🔊 Listen</button>
@@ -1057,11 +1066,23 @@ function mapLink(){
   a.hidden = !on;
   if(on) a.href = "https://biblelands.app/app?read=" + place.book.toLowerCase().replace(/ /g, "-") + "." + place.ch;
 }
+/* 🌌 1 Enoch only: a link to The Firmament above each chapter. The site has no links to single parts,
+   so the line under the button says which of its switches fits the chapter. */
+function fmLink(){
+  const on = place.book === "1 Enoch", c = place.ch;
+  $("#fmChap").hidden = !on;
+  if(on) $("#fmHint").textContent =
+    c === 18 ? "On the site, look for: The firmament, Pillars of the earth, The twelve winds."
+    : (c >= 33 && c <= 36) || c === 76 ? "On the site, turn on Enoch mode and look for: The twelve winds."
+    : (c >= 72 && c <= 75) || (c >= 78 && c <= 82) ? "On the site, turn on Enoch mode and look for: The sun's six paths."
+    : "On the site, turn on Enoch mode.";
+}
 function render(hitVerse){
   const bk = bible.byName[place.book]; let vs = bk && bk.map.get(place.ch);
   if(!vs){ place.book = bible.list[0]; place.ch = bible.books[0].c[0][0]; vs = bible.books[0].c[0][1]; }
   $("#where").textContent = bName(place.book) + " " + place.ch;
   mapLink();
+  fmLink();
   retShow();
   if(!saying && $("#player")) sayBar(sayResumeIdx() != null && !$("#player").hidden ? "paused" : "off");   // Listen says where it goes on
   const t = $("#rtext"); t.className = rLines ? "lines" : ""; t.style.setProperty("--rs", rScale);
@@ -1150,8 +1171,9 @@ async function showEastonEntry(term){
     sShow({title: e[0], html: `<h3>Easton's Bible Dictionary (1897)</h3><div class="scof">${sNoteHtml(e[1])}</div>`});
   }catch(err){ sFail(); }
 }
-$("#moreBelow").onclick = () => $("#newFeature").scrollIntoView({block: "center", behavior: "smooth"});
+$("#moreBelow").onclick = () => $("#fmNews").scrollIntoView({block: "center", behavior: "smooth"});
 addEventListener("scroll", () => { $("#moreBelow").hidden = scrollY > 40; }, {passive: true});
+$("#fmRead").onclick = () => openAnywhere("1 Enoch", 72, 0, false);
 $("#nfTry").onclick = () => go("Genesis", 12);
 function go(book, ch, verse){ sayStop(); place.book = book; place.ch = ch; show("read"); render(verse); }
 function step(which){ const n = neighbours()[which]; if(n) go(n[0], n[1]); }
