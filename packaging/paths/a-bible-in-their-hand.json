@@ -1,0 +1,298 @@
+{
+ "id": "a-bible-in-their-hand",
+ "title": "A Bible in their hand",
+ "category": "Foundations",
+ "anim": {
+  "kind": "light",
+  "x": 50,
+  "y": 40,
+  "s": 30
+ },
+ "share": "For those who hand out Bibles: five steps on what happens when God's word reaches someone's hand.",
+ "opening_question": "You put a Bible in someone's hand and they walk away. What do the Scriptures say your part is, and what is God's part?",
+ "required_refs": [
+  "Acts 8:26-39",
+  "2 Kings 22:8-13",
+  "2 Timothy 3:14-17",
+  "Isaiah 55:10-11",
+  "Romans 10:13-17"
+ ],
+ "show": 5,
+ "steps": [
+  {
+   "intro": "This path is for the one handing out the Bible.",
+   "question": "Philip asked, \"Understandest thou what thou readest?\" What did the man answer, and what did Philip do next?",
+   "apply": "Who will I walk up to, and will I stay when the questions start?",
+   "refs": [
+    "Acts 8:26-39"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "The man was reading the prophet Isaiah and asked how he could, \"except some man should guide me\".",
+     "refs": [
+      "Acts 8:30-31"
+     ]
+    },
+    {
+     "text": "Philip began at the same scripture and \"preached unto him Jesus\".",
+     "refs": [
+      "Acts 8:35"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "The book of the law was found and read to the king. What did he do when he heard it?",
+   "apply": "Can I give the word away without needing to see what it does?",
+   "refs": [
+    "2 Kings 22:8-13"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Hilkiah said, \"I have found the book of the law in the house of the LORD\".",
+     "refs": [
+      "2 Kings 22:8"
+     ]
+    },
+    {
+     "text": "When the king heard the words, \"he rent his clothes\".",
+     "refs": [
+      "2 Kings 22:11"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Who had faith before Timothy, and what had he known from a child?",
+   "apply": "Whose family might one Bible reach years from now?",
+   "refs": [
+    "2 Timothy 1:5",
+    "2 Timothy 3:14-17"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Paul names his grandmother Lois and his mother Eunice.",
+     "refs": [
+      "2 Timothy 1:5"
+     ]
+    },
+    {
+     "text": "From a child Timothy had known \"the holy scriptures\".",
+     "refs": [
+      "2 Timothy 3:15"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does God say His word will do, and what does the sower not know?",
+   "apply": "What result am I trying to control that belongs to God?",
+   "refs": [
+    "Isaiah 55:10-11",
+    "Mark 4:26-29"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "God says His word \"shall not return unto me void\".",
+     "refs": [
+      "Isaiah 55:11"
+     ]
+    },
+    {
+     "text": "The seed grows up, the man \"knoweth not how\".",
+     "refs": [
+      "Mark 4:27"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How does faith come, and why must someone be sent?",
+   "apply": "Am I willing to be sent this week?",
+   "refs": [
+    "Romans 10:13-17"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Paul asks, \"how shall they hear without a preacher?\"",
+     "refs": [
+      "Romans 10:14"
+     ]
+    },
+    {
+     "text": "Paul concludes that \"faith cometh by hearing\".",
+     "refs": [
+      "Romans 10:17"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"Understandest thou what thou readest?\"",
+   "refs": [
+    "Acts 8:30"
+   ]
+  },
+  {
+   "text": "From a child thou hast known \"the holy scriptures\"",
+   "refs": [
+    "2 Timothy 3:15"
+   ]
+  },
+  {
+   "text": "\"it shall not return unto me void\"",
+   "refs": [
+    "Isaiah 55:11"
+   ]
+  },
+  {
+   "text": "\"faith cometh by hearing\"",
+   "refs": [
+    "Romans 10:17"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In Acts 8, which prophet was the man reading?",
+   "type": "multiple_choice",
+   "options": [
+    "Isaiah",
+    "Jeremiah",
+    "Daniel",
+    "Joel"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Acts 8:30"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "Esaias"
+   }
+  },
+  {
+   "q": "Which verse says Philip \"preached unto him Jesus\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Acts 8:35"
+   ]
+  },
+  {
+   "q": "In 2 Kings 22:11, what did the king do?",
+   "type": "multiple_choice",
+   "options": [
+    "He rent his clothes",
+    "He burned the book",
+    "He laughed",
+    "He went to sleep"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "2 Kings 22:11"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "rent"
+   }
+  },
+  {
+   "q": "Which verse names Lois and Eunice?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "2 Timothy 1:5"
+   ]
+  },
+  {
+   "q": "Fill in the word: \"All scripture is given by ___ of God\"",
+   "type": "fill_word",
+   "ref": "2 Timothy 3:16",
+   "bible": "KJV",
+   "word": "inspiration"
+  },
+  {
+   "q": "Fill in the word: \"it shall not return unto me ___\"",
+   "type": "fill_word",
+   "ref": "Isaiah 55:11",
+   "bible": "KJV",
+   "word": "void"
+  },
+  {
+   "q": "Which verse says the seed grows and \"he knoweth not how\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Mark 4:27"
+   ]
+  },
+  {
+   "q": "Fill in the word: \"faith cometh by ___\"",
+   "type": "fill_word",
+   "ref": "Romans 10:17",
+   "bible": "KJV",
+   "word": "hearing"
+  }
+ ],
+ "sources": [
+  "KJV",
+  "BSB",
+  "OpenBible cross-references",
+  "Matthew Henry"
+ ]
+}

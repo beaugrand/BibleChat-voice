@@ -1,5 +1,38 @@
 [
  {
+  "id": "a-bible-in-their-hand",
+  "title": "A Bible in their hand",
+  "category": "Foundations",
+  "image": "img/a-bible-in-their-hand.jpg",
+  "opening_question": "You put a Bible in someone's hand and they walk away. What do the Scriptures say your part is, and what is God's part?",
+  "share": "For those who hand out Bibles: five steps on what happens when God's word reaches someone's hand.",
+  "steps": 5,
+  "step_questions": [
+   "Philip asked, \"Understandest thou what thou readest?\" What did the man answer, and what did Philip do next?",
+   "The book of the law was found and read to the king. What did he do when he heard it?",
+   "Who had faith before Timothy, and what had he known from a child?",
+   "What does God say His word will do, and what does the sower not know?",
+   "How does faith come, and why must someone be sent?"
+  ],
+  "books": [
+   "2 Kings",
+   "2 Timothy",
+   "Acts",
+   "Isaiah",
+   "Mark",
+   "Romans"
+  ],
+  "show": 5,
+  "verses": 36,
+  "minutes": 30,
+  "anim": {
+   "kind": "light",
+   "x": 50,
+   "y": 40,
+   "s": 30
+  }
+ },
+ {
   "id": "baptism",
   "title": "Baptism: what it is and who it is for",
   "category": "Foundations",
