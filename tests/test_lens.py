@@ -80,7 +80,7 @@ class LensPageTest(unittest.TestCase):
         self.assertIn('"lens.js"', sw)
         self.assertIn('const OCR = "bc-ocr-v1"', sw)
         self.assertIn("const ocr = /\\/ocr\\//.test(url.pathname)", sw)
-        self.assertIn("[SHELL, DATA, MEANING, STUDY, OCR]", sw)   # an app update does not throw the reader away
+        self.assertIn("[SHELL, DATA, MEANING, STUDY, OCR, VOICE]", sw)   # an app update does not throw the reader away
 
 
     def test_framing_step_is_wired(self):
