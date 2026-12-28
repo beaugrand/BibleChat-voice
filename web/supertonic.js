@@ -144,11 +144,11 @@ const BCNeural = (() => {
   }
 
   /* ---------- the phone: download, keep, load, play (browser only) ---------- */
-  let engine = null, loading = null, ctx = null, tok = 0, state = {phase: "idle", note: ""};
+  let engine = null, loading = null, tok = 0, state = {phase: "idle", note: ""};
   const url = p => BASE + p;
   const listeners = [];
   const note = (phase, text) => { state = {phase, note: text || ""}; for(const f of listeners) try{ f(state); }catch(e){} };
-  const supported = () => !!(W.caches && W.WebAssembly && (W.AudioContext || W.webkitAudioContext) && W.fetch);
+  const supported = () => !!(W.caches && W.WebAssembly && W.Audio && W.Blob && W.URL && W.fetch);
   async function cacheOpen(){ return await W.caches.open(CACHE); }
   async function isInstalled(){ try{ const c = await cacheOpen(); for(const [p] of FILES) if(!(await c.match(url(p)))) return false; return true; }catch(e){ return false; } }
   /* Download everything not yet kept. Progress: onProgress(doneBytes, totalBytes, fileName). Safe to run again after a stop:
@@ -253,40 +253,58 @@ const BCNeural = (() => {
   };
   let rested = false;   // the person chose the phone's own voice until the page is opened again
   const rest = () => { cancel(); rested = true; };
-  /* Away from the app (another app, an AI call, the lock screen): an iPhone can leave the player silent while it still
-     says "running", so the next tap on Listen or Resume makes a fresh one. */
-  let away = false;
+  /* The sound is played by ONE audio element, the way a music player does it, so it goes where the phone's music goes
+     (Bluetooth speaker, car stereo). An iPhone lets an element start by itself only after it has played inside a tap once:
+     unlock() does that (route.js calls it on every speak, the first of which comes from a tap). */
+  let player = null, src = null, watch = null, lastTime = -1, still = 0, away = false;
   if(W.document && W.document.addEventListener) W.document.addEventListener("visibilitychange", () => { if(W.document.hidden) away = true; });
   const inTap = () => { const a = W.navigator && W.navigator.userActivation; return !a || a.isActive; };   // a new player only starts inside a tap
-  function dropCtx(){ if(ctx) try{ const p = ctx.close(); if(p && p.catch) p.catch(() => {}); }catch(e){} ctx = null; away = false; }
-  /* Silence check: sound is waiting to be heard but the player's clock stands still for 3 seconds */
-  let watch = null, lastTime = -1, still = 0;
+  function element(){
+    if(!player){ player = new W.Audio(); if(player.setAttribute) player.setAttribute("playsinline", ""); }
+    return player;
+  }
+  function free(){ if(src){ try{ W.URL.revokeObjectURL(src); }catch(e){} src = null; } }
+  function dropPlayer(){ if(player) try{ player.onended = null; player.pause(); }catch(e){} player = null; free(); away = false; }
+  /* sound samples -> a WAV file in memory (16-bit, one channel), with a little silence in front */
+  function wavBlob(w, sr, pause){
+    const lead = Math.round((pause || 0) * sr), n = lead + w.length, b = new ArrayBuffer(44 + 2 * n), d = new DataView(b);
+    const s = (o, t) => { for(let i = 0; i < t.length; i++) d.setUint8(o + i, t.charCodeAt(i)); };
+    s(0, "RIFF"); d.setUint32(4, 36 + 2 * n, true); s(8, "WAVE"); s(12, "fmt "); d.setUint32(16, 16, true);
+    d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, sr, true); d.setUint32(28, 2 * sr, true);
+    d.setUint16(32, 2, true); d.setUint16(34, 16, true); s(36, "data"); d.setUint32(40, 2 * n, true);
+    for(let i = 0; i < w.length; i++) d.setInt16(44 + 2 * (lead + i), Math.round(Math.max(-1, Math.min(1, w[i])) * 32767), true);
+    return new W.Blob([b], {type: "audio/wav"});
+  }
+  function play(samples, sr, pause, onEnd, onFail){
+    const el = element(); free();
+    src = W.URL.createObjectURL(wavBlob(samples, sr, pause));
+    el.onended = onEnd; el.src = src;
+    const p = el.play();
+    // AbortError only means a newer sound or a stop took over
+    if(p && p.catch) p.catch(e => { if(!e || e.name !== "AbortError") onFail(); });
+  }
+  function unlock(){
+    if(playing || !enabled() || !W.Audio || !W.URL) return;
+    try{ play(new Float32Array(800), 8000, 0, null, () => {}); }catch(e){}
+  }
+  /* Silence check: a sound is loaded but the player's clock stands still for 3 seconds */
   function check(){
     const it = playing;
     if(!it){ clearInterval(watch); watch = null; return; }
-    if((W.document && W.document.hidden) || !ctx || !it.src.length || it.at <= ctx.currentTime){ still = 0; lastTime = -1; return; }
-    still = ctx.currentTime === lastTime ? still + 1 : 0; lastTime = ctx.currentTime;
+    if((W.document && W.document.hidden) || !it.sounding || !player){ still = 0; lastTime = -1; return; }
+    still = player.currentTime === lastTime ? still + 1 : 0; lastTime = player.currentTime;
     if(still >= 3) stalled(it);
   }
   function stalled(it){
-    cancel(); dropCtx();
+    cancel(); dropPlayer();
     try{ it.u.onerror && it.u.onerror({error: "sound-stalled"}); }catch(e){}
   }
   let queue = [], playing = null;
   const busy = () => queue.length > 0 || !!playing || [...sessions.values()].some(s => !s.done && !s.dead);
-  function audioCtx(){
-    const C = W.AudioContext || W.webkitAudioContext;
-    if(ctx && ctx.state === "closed") ctx = null;
-    if(!ctx && C) ctx = new C();
-    // not only "suspended" (before the first tap): an iPhone marks it "interrupted" after a call or another app used the sound
-    if(ctx && ctx.state !== "running") try{ const p = ctx.resume(); if(p && p.catch) p.catch(() => {}); }catch(e){}
-    return ctx;
-  }
   function speak(u){
-    audioCtx();
     const lang = langOf(u.lang) || "en", rate = u.rate && u.rate > 0 ? u.rate : 1;
     if(!watch){ still = 0; lastTime = -1; watch = setInterval(check, 1000); if(watch.unref) watch.unref(); }
-    queue.push({u, s: session(String(u.text), lang, rate), i: 0, my: tok, src: [], at: 0, ended: false});
+    queue.push({u, s: session(String(u.text), lang, rate), i: 0, my: tok, sounding: false, ended: false});
     if(!playing) next();
   }
   function next(){
@@ -300,43 +318,37 @@ const BCNeural = (() => {
     try{ if(err) it.u.onerror && it.u.onerror({error: "synthesis-failed"}); else it.u.onend && it.u.onend({}); }catch(e){}
     next();
   }
-  /* put every chunk that is ready on the sound timeline; when the last has played, the verse is over */
+  /* play the next chunk that is ready; when the last has played, the verse is over */
   function pump(it){
-    if(it.ended || it.my !== tok) return;
-    const s = it.s, c = audioCtx();
-    while(it.i < s.parts.length){
-      const w = s.parts[it.i], buf = c.createBuffer(1, w.length, sampleRateOf());
-      buf.copyToChannel(w, 0);
-      const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination);
-      const now = c.currentTime + 0.03;
-      it.at = it.at ? Math.max(now, it.at + PAUSE_S) : now;   // a chunk that came late starts at once; a chunk on time follows after a short pause
-      src.start(it.at); it.at += buf.duration; it.src.push(src); it.i++;
+    if(it.ended || it.my !== tok || it.sounding) return;
+    const s = it.s;
+    if(it.i < s.parts.length){
+      const w = s.parts[it.i]; it.sounding = true; still = 0; lastTime = -1;
+      play(w, sampleRateOf(), it.i ? PAUSE_S : 0,
+        () => { if(it.my !== tok) return; it.sounding = false; it.i++; pump(it); },
+        () => { if(it.my === tok && !it.ended) stalled(it); });
+      return;
     }
-    if(s.failed && it.i >= s.parts.length){ it.i === 0 ? finish(it, true) : waitEnd(it); return; }
-    if(s.done && it.i >= s.parts.length){ waitEnd(it); return; }
+    if(s.failed){ finish(it, it.i === 0); return; }
+    if(s.done){ finish(it, false); return; }
     s.subs.push(() => pump(it));
-  }
-  function waitEnd(it){
-    const last = it.src[it.src.length - 1];
-    if(!last){ finish(it, false); return; }
-    last.onended = () => finish(it, false);
   }
   const sampleRateOf = () => (engine && engine.sampleRate) || 44100;
   function cancel(){
     tok++;
-    for(const it of [playing].concat(queue)) if(it) for(const src of it.src) try{ src.onended = null; src.stop(); }catch(e){}
+    if(playing && player) try{ player.onended = null; player.pause(); }catch(e){}
     queue = []; playing = null;
-    // an interrupted player may never wake again: drop it, so the next tap on Listen or Resume makes a fresh one
-    if(ctx && (ctx.state === "interrupted" || (away && inTap()))) dropCtx();
+    // after time away the old player may stay silent: drop it, so the next tap on Listen or Resume makes a fresh one
+    if(away && inTap()) dropPlayer();
     for(const [k, v] of sessions) if(!v.done){ v.dead = true; sessions.delete(k); }   // still being made: stop making it
   }
   /* a short test: says one sentence and reports how fast this phone made it */
   async function test(){
+    unlock();   // while the tap still counts
     const t0 = Date.now(); await load();
     const t1 = Date.now(), r = await engine.synth("In the beginning God created the heaven and the earth.", "en", styleName(), {steps: steps(), yieldFn});
     const t2 = Date.now(), secs = r.wav.length / r.sampleRate;
-    const c = audioCtx(), buf = c.createBuffer(1, r.wav.length, r.sampleRate); buf.copyToChannel(r.wav, 0);
-    const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start();
+    play(r.wav, r.sampleRate, 0, null, () => {});
     return {loadMs: t1 - t0, makeMs: t2 - t1, seconds: secs, speedX: secs / Math.max(0.001, (t2 - t1) / 1000)};   // speedX 1 = made exactly as fast as it plays
   }
   /* The voice is NOT loaded when the app opens (on an older iPhone that closed the page again and again). It is loaded the
@@ -352,7 +364,7 @@ const BCNeural = (() => {
   if(W.addEventListener) W.addEventListener("pagehide", () => live(false));
   if(W.document && W.document.addEventListener) W.document.addEventListener("visibilitychange", () => live(!W.document.hidden && !!(engine || loading)));
   return {STYLES, FILES, LANGS, REPO, REV, STEPS, FAST_STEPS, SPEED, preprocess, encode, chunk, langOf, createEngine, parseStyle, gaussian,
-    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, rest, busy, speak, cancel, prefetch, test, crashed: () => crashed,
+    supported, isInstalled, install, remove, load, enabled, setEnabled, styleName, setStyle, steps, setSteps, active, rest, busy, unlock, speak, cancel, prefetch, test, crashed: () => crashed,
     status: () => state, onStatus: f => listeners.push(f), ready: () => !!engine,
     _setEngine: e => { engine = e; }};   // _setEngine: for the tests only
 })();

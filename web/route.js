@@ -33,8 +33,9 @@ const BCRoute = (() => {
   };
   const playing = () => !!el;
 
+  function playback(){ try{ if(W.navigator && W.navigator.audioSession) W.navigator.audioSession.type = "playback"; }catch(e){} }
   function hold(){
-    try{ if(W.navigator && W.navigator.audioSession) W.navigator.audioSession.type = "playback"; }catch(e){}
+    playback();
     if(!el && typeof W.Audio === "function"){
       try{
         el = new W.Audio(silenceUri()); el.loop = true; el.volume = 1; el.setAttribute && el.setAttribute("playsinline", "");
@@ -53,9 +54,11 @@ const BCRoute = (() => {
     const orig = s.speak.bind(s), origCancel = typeof s.cancel === "function" ? s.cancel.bind(s) : null;
     try{
       s.speak = u => {
+        // 🗣 the downloaded voice (web/supertonic.js), when turned on: get its player started while the tap still counts
+        try{ if(typeof BCNeural !== "undefined") BCNeural.unlock(); }catch(e){}
+        // when it is ready it is played as real sound, like music, so the silent loop is not needed
+        try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u)){ release(); playback(); BCNeural.speak(u); return; } }catch(e){}
         try{ hold(); }catch(e){}
-        // 🗣 the downloaded voice (web/supertonic.js), when turned on and ready: played as real sound, which follows Bluetooth
-        try{ if(typeof BCNeural !== "undefined" && BCNeural.active(u)){ BCNeural.speak(u); return; } }catch(e){}
         return orig(u);
       };
       if(origCancel) s.cancel = () => { try{ if(typeof BCNeural !== "undefined") BCNeural.cancel(); }catch(e){} return origCancel(); };
