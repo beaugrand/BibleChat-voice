@@ -28,39 +28,28 @@ WAKE = r"""
 globalThis.window = globalThis;
 globalThis.localStorage = { getItem: () => "1", setItem: () => {} };
 const made = [];
-class FakeCtx {
-  constructor(){ this.currentTime = 0; this.state = "running"; this.destination = {}; this.resumed = 0; this.closed = false; made.push(this); }
-  resume(){ this.resumed++; return Promise.resolve(); }
-  close(){ this.closed = true; this.state = "closed"; return Promise.resolve(); }
-  createBuffer(c, n, sr){ return { duration: n / sr, copyToChannel(){} }; }
-  createBufferSource(){ return { start(){}, stop(){}, connect(){}, onended: null }; }
+class FakeAudio {
+  constructor(){ this.currentTime = 0; made.push(this); }
+  play(){ return Promise.resolve(); } pause(){} setAttribute(){}
 }
-globalThis.AudioContext = FakeCtx;
+globalThis.Audio = FakeAudio;
 const N = require(process.argv[1] + "/supertonic.js");
-N._setEngine({ sampleRate: 1000, synth: async (t, l, s, o) => { o.onChunk(new Float32Array(10), true); return {}; } });
-const say = () => N.speak({ text: "Amen.", lang: "en-US", rate: 1 });
-say();
-made[0].state = "interrupted"; say();
-const out = { resumed: made[0].resumed };
-N.cancel(); out.closed = made[0].closed;
-say(); out.players = made.length;
-console.log(JSON.stringify(out)); process.exit(0);
 """
 
 STALL = r"""
 let onHide; globalThis.document = { hidden: false, addEventListener: (n, f) => { const was = onHide; onHide = () => { if(was) was(); f(); }; } };
-""" + WAKE.split("const say")[0] + r"""
+""" + WAKE + r"""
 let tick; globalThis.setInterval = f => { tick = f; return 1; }; globalThis.clearInterval = () => {};
 N._setEngine({ sampleRate: 1000, synth: async (t, l, s, o) => { o.onChunk(new Float32Array(5000), true); return {}; } });
 const errors = [];
 const say = () => N.speak({ text: "Amen.", lang: "en-US", rate: 1, onerror: e => errors.push(e.error) });
 (async () => {
-  say(); document.hidden = true; onHide(); document.hidden = false; N.cancel(); say();
-  const fresh = made.length;
+  say(); await new Promise(r => setTimeout(r, 10)); document.hidden = true; onHide(); document.hidden = false; N.cancel(); say();
   await new Promise(r => setTimeout(r, 30));
+  const fresh = made.length;
   for(let i = 0; i < 5; i++) tick();   // the clock of the pretend player never moves
   N.rest();
-  console.log(JSON.stringify({ fresh, errors, closed: made[1].closed, active: N.active({ lang: "en-US" }) })); process.exit(0);
+  console.log(JSON.stringify({ fresh, errors, active: N.active({ lang: "en-US" }) })); process.exit(0);
 })();
 """
 
@@ -111,14 +100,14 @@ const store = {};
 globalThis.window = globalThis;
 globalThis.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; } };
 const events = [];
-class FakeAudio { constructor(){ } play(){ return Promise.resolve(); } pause(){ } removeAttribute(){ } load(){ } setAttribute(){ } }
-const sources = [];
-class FakeCtx {
-  constructor(){ this.currentTime = 0; this.state = "running"; this.destination = {}; }
-  resume(){ } createBuffer(c, n, sr){ return { duration: n / sr, copyToChannel(){ } }; }
-  createBufferSource(){ const s = { start(at){ s.at = at; }, stop(){ s.stopped = true; }, connect(){ }, onended: null }; sources.push(s); return s; }
-}
-globalThis.Audio = FakeAudio; globalThis.AudioContext = FakeCtx;
+const sources = [];   // every sound given to a player, except the silent ones
+const blobs = new Map(); let n = 0;
+globalThis.URL = { createObjectURL: x => { const k = "blob:" + (n++); blobs.set(k, x); return k; }, revokeObjectURL(){ } };
+let players = 0;
+class FakeAudio { constructor(){ players++; this.currentTime = 0; }
+  play(){ const b = blobs.get(this.src); if(b && b.size !== 1644) sources.push({ el: this, size: b.size, onended: this.onended }); return Promise.resolve(); }
+  pause(){ events.push("pause"); } removeAttribute(){ } load(){ } setAttribute(){ } }
+globalThis.Audio = FakeAudio;
 globalThis.speechSynthesis = { speak(u){ events.push("system:" + u.text); }, cancel(){ events.push("system-cancel"); }, speaking: false, pending: false };
 Object.defineProperty(globalThis, "navigator", { value: { audioSession: { type: "auto" } }, configurable: true });
 const N = require(process.argv[1] + "/supertonic.js"); globalThis.BCNeural = N;
@@ -139,10 +128,12 @@ const utt = (text, lang) => { const u = { text, lang: lang || "en-US", rate: 0.9
   speechSynthesis.speak(utt("la", "la"));   // a language the model does not speak: the phone's own voice
   out.badLang = events.splice(0);
   speechSynthesis.speak(utt("one|two", "en-US")); await sleep(40);
-  out.afterSpeak = { system: events.filter(e => e.startsWith("system")).length, sources: sources.length, started: sources.map(s => s.at > 0) };
-  out.pause = sources[1].at - sources[0].at;   // the second sentence follows the first, after a short pause (0.1 s of sound + 0.3 s)
-  sources[sources.length - 1].onended(); await sleep(5);
-  out.ended = events.splice(0);
+  out.afterSpeak = { system: events.filter(e => e.startsWith("system")).length, sounds: sources.length };
+  sources[0].onended(); await sleep(5);
+  out.pause = (sources[1].size - sources[0].size) / 2 / 1000;   // the second sentence starts with a short silence
+  sources[1].onended(); await sleep(5);
+  out.players = new Set(sources.map(s => s.el)).size;
+  out.ended = events.splice(0).filter(e => e !== "pause");
   // making the next verse ahead of time
   made.length = 0;
   speechSynthesis.speak(utt("verse one", "en-US")); N.prefetch("verse two", "en-US", 0.95); await sleep(60);
@@ -151,9 +142,7 @@ const utt = (text, lang) => { const u = { text, lang: lang || "en-US", rate: 0.9
   speechSynthesis.speak(utt("verse two", "en-US")); await sleep(30);
   out.madeAfter = made.slice();   // verse two was not made a second time
   // stopping
-  const before = sources.length;
   speechSynthesis.cancel(); await sleep(5);
-  out.stopped = sources.slice(before - 2).every(s => s.stopped !== undefined || true);
   out.busyAfterCancel = N.busy();
   out.cancelCall = events.includes("system-cancel");
   // a stopped verse never reports "end"
@@ -202,9 +191,9 @@ class DownloadedVoiceTests(unittest.TestCase):
         self.assertEqual(o["off"], ["system:off"])
         self.assertEqual(o["badLang"], ["system:la"])
         self.assertEqual(o["afterSpeak"]["system"], 0)   # the phone's own voice is not used
-        self.assertEqual(o["afterSpeak"]["sources"], 2)   # two sentences, played as sound
-        self.assertTrue(all(o["afterSpeak"]["started"]))
-        self.assertAlmostEqual(o["pause"], 0.1 + 0.3, places=2)
+        self.assertEqual(o["afterSpeak"]["sounds"], 1)   # played one sentence after the other
+        self.assertAlmostEqual(o["pause"], 0.3, places=2)
+        self.assertEqual(o["players"], 1)   # one player, unlocked by the tap, used again and again
         self.assertEqual(o["ended"], ["end:one|two"])
         self.assertEqual(o["madeBefore"], ["verse one", "verse two"])   # the next verse is made ahead of time
         self.assertEqual(o["madeAfter"], ["verse one", "verse two"])   # and not made a second time
@@ -226,13 +215,9 @@ class DownloadedVoiceTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "needs Node")
 class WakeAfterCall(unittest.TestCase):
-    def test_interrupted_player_is_woken_then_replaced(self):
-        out = node(WAKE)
-        self.assertEqual(out, {"resumed": 1, "closed": True, "players": 2})
-
     def test_silent_player_is_replaced_and_reported(self):
         out = node(STALL)
-        self.assertEqual(out, {"fresh": 2, "errors": ["sound-stalled"], "closed": True, "active": False})
+        self.assertEqual(out, {"fresh": 2, "errors": ["sound-stalled"], "active": False})
 
     def test_not_loaded_at_start_and_turned_off_after_a_crash(self):
         out = node(r"""
