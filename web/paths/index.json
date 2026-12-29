@@ -92,6 +92,42 @@
    "x": 50,
    "y": 18,
    "s": 30
+  },
+  "i18n": {
+   "es": {
+    "title": "El bautismo: qué es y para quién",
+    "opening_question": "¿Qué dice la Biblia que es el bautismo, y para quién es? Lee cómo fue bautizado Jesús, el mandato que dio, Pentecostés, el eunuco etíope y lo que dicen Pablo y Pedro. Los cristianos leen algunos de estos versículos de maneras distintas: quién se bautiza, cómo y con qué palabras. Cada lectura se muestra con sus versículos, y BibleChat no da veredicto.",
+    "share": "¿Qué dice la Biblia que es el bautismo y para quién? Diez pasos por todos los pasajes, con cada lectura de los cristianos.",
+    "step_questions": [
+     "¿Por qué vino Jesús a Juan para ser bautizado, cuando Juan dijo que era él quien necesitaba ser bautizado? ¿Qué pasó cuando subió del agua?",
+     "¿Qué mandó el Jesús resucitado a sus discípulos, y en qué nombre? ¿Qué añade Marcos sobre el que cree y es bautizado?",
+     "En Pentecostés, cuando preguntaron qué debían hacer, ¿qué respondió Pedro? ¿Para quién dijo que es la promesa?",
+     "En Samaria y en el camino del desierto, ¿qué vino antes del bautismo? ¿Qué preguntó el etíope cuando llegaron a un agua?",
+     "¿Qué dice Pablo que les pasa a los bautizados en Cristo Jesús? ¿Cómo une Colosenses el bautismo con la sepultura, la resurrección y la circuncisión?",
+     "¿De quién dice Pablo que están vestidos los bautizados en Cristo? ¿Qué diferencias ya no los dividen?",
+     "Pedro compara el bautismo con el arca de Noé. ¿Qué dice que es el bautismo, y qué no es? ¿Qué le dijeron a Pablo en Hechos 22?",
+     "En casa de Cornelio, ¿qué vino primero, el Espíritu Santo o el agua? ¿Qué prometió Jesús al ladrón en la cruz? ¿Para qué dice Pablo que fue enviado?",
+     "¿Quién fue bautizado con Lidia y con el carcelero en Filipos? Léelo junto a Hechos 2:39 y 8:12. ¿Qué dicen los versículos, y qué no dicen?",
+     "¿Por qué bautizaba Juan en Enón? ¿Qué significa la palabra griega para bautizar, y cómo se usa en Lucas 11:38? ¿En qué nombre se bautizaba en Mateo 28 y en Hechos?"
+    ]
+   },
+   "de": {
+    "title": "Die Taufe: was sie ist und für wen",
+    "opening_question": "Was sagt die Bibel: Was ist die Taufe, und für wen ist sie? Lies, wie Jesus getauft wurde, seinen Auftrag, Pfingsten, den Kämmerer und was Paulus und Petrus darüber sagen. Christen lesen manche dieser Verse verschieden: wer getauft wird, wie und mit welchen Worten. Jede Lesart steht bei ihren Versen, und BibleChat fällt kein Urteil.",
+    "share": "Was sagt die Bibel: was ist die Taufe, und für wen? Zehn Schritte durch alle Stellen, mit jeder Lesart der Christen.",
+    "step_questions": [
+     "Warum kam Jesus zu Johannes, um sich taufen zu lassen, obwohl Johannes sagte, er bedürfe es, von ihm getauft zu werden? Was geschah, als er aus dem Wasser stieg?",
+     "Was befahl der auferstandene Jesus seinen Jüngern, und in wessen Namen? Was sagt Markus über den, der glaubt und getauft wird?",
+     "Was antwortete Petrus an Pfingsten auf die Frage, was sie tun sollten? Für wen, sagte er, gilt die Verheißung?",
+     "Was ging in Samarien und auf der Wüstenstraße der Taufe voraus? Was fragte der Kämmerer, als sie an ein Wasser kamen?",
+     "Was geschieht nach Paulus mit denen, die in Christus Jesus getauft sind? Wie verbindet der Kolosserbrief die Taufe mit Begräbnis, Auferstehung und Beschneidung?",
+     "Was haben nach Paulus die angezogen, die auf Christus getauft sind? Welche Unterschiede trennen sie nicht mehr?",
+     "Petrus vergleicht die Taufe mit der Arche Noahs. Was ist die Taufe nach ihm, und was ist sie nicht? Was wurde Paulus in Apostelgeschichte 22 gesagt?",
+     "Was kam im Haus des Kornelius zuerst, der Heilige Geist oder das Wasser? Was versprach Jesus dem Schächer am Kreuz? Wozu, sagt Paulus, wurde er gesandt?",
+     "Wer wurde mit Lydia und mit dem Kerkermeister in Philippi getauft? Lies das neben Apostelgeschichte 2,39 und 8,12. Was sagen die Verse, und was sagen sie nicht?",
+     "Warum taufte Johannes in Enon? Was bedeutet das griechische Wort für taufen, und wie wird es in Lukas 11,38 gebraucht? In wessen Namen wurde in Matthäus 28 und in der Apostelgeschichte getauft?"
+    ]
+   }
   }
  },
  {
@@ -3786,6 +3822,34 @@
    "x": 50,
    "y": 34,
    "s": 30
+  },
+  "i18n": {
+   "es": {
+    "title": "Andar sobre el mar: yo soy",
+    "opening_question": "Jesús vino a sus discípulos andando sobre el mar y dijo que era Él. Las palabras griegas son ego eimi, y la Yahweh Edition anota otra manera de leerlas: «¡YO SOY!» Sobre el agua, ¿qué hace que las Escrituras atribuyen a Dios, y cómo se llama a sí mismo mientras lo hace?",
+    "share": "Él vino andando sobre el mar y dijo: yo soy. La Yahweh Edition anota: o, ¡YO SOY! Síguelo a través de los versículos.",
+    "step_questions": [
+     "Jesús vino a ellos andando sobre la mar. ¿Qué creyeron ver, y qué dijo Él?",
+     "¿Quién dice Job que anda sobre las alturas de la mar?",
+     "En el salmo, ¿a quién claman los marineros, y qué pasa con la tempestad? ¿Qué pasa cuando Jesús entra en el barco?",
+     "¿Qué nombre dio Dios a Moisés, y qué dijo Jesús de sí mismo antes que Abraham fuese?",
+     "Marcos dice que quería precederlos (en inglés: pasar junto a ellos). ¿Quién más pasa en Job y en el Éxodo?",
+     "Pedro anduvo, se hundió y fue sostenido. ¿Qué hicieron y dijeron al final los que estaban en el barco?"
+    ]
+   },
+   "de": {
+    "title": "Auf dem Wasser gehen: Ich bin's",
+    "opening_question": "Jesus kam zu seinen Jüngern auf dem Meer und sagte, dass er es ist. Die griechischen Worte sind ego eimi, und die Yahweh Edition nennt eine zweite Lesart: »ICH BIN!« Was tut er auf dem Wasser, das die Schrift Gott zuschreibt, und wie nennt er sich dabei?",
+    "share": "Er kam auf dem Meer und sprach: Ich bin's. Die Yahweh Edition vermerkt: oder, ICH BIN! Folge dem durch die Verse.",
+    "step_questions": [
+     "Jesus kam auf dem Meer zu ihnen. Was meinten sie zu sehen, und was sagte er?",
+     "Wer geht nach Hiob auf den Wogen des Meeres?",
+     "Zu wem schreien die Seeleute im Psalm, und was geschieht mit dem Sturm? Was geschieht, als Jesus ins Schiff steigt?",
+     "Welchen Namen nannte Gott dem Mose, und was sagte Jesus von sich, ehe Abraham war?",
+     "Markus sagt, er wollte an ihnen vorübergehen. Wer geht bei Hiob und im zweiten Buch Mose noch vorüber?",
+     "Petrus ging, sank und wurde gehalten. Was taten und sagten die im Schiff am Ende?"
+    ]
+   }
   }
  },
  {
