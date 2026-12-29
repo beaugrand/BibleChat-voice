@@ -1043,6 +1043,230 @@
    "BSB"
   ]
  },
+ "i18n": {
+  "es": {
+   "title": "El bautismo: qué es y para quién",
+   "share": "¿Qué dice la Biblia que es el bautismo y para quién? Diez pasos por todos los pasajes, con cada lectura de los cristianos.",
+   "opening_question": "¿Qué dice la Biblia que es el bautismo, y para quién es? Lee cómo fue bautizado Jesús, el mandato que dio, Pentecostés, el eunuco etíope y lo que dicen Pablo y Pedro. Los cristianos leen algunos de estos versículos de maneras distintas: quién se bautiza, cómo y con qué palabras. Cada lectura se muestra con sus versículos, y BibleChat no da veredicto.",
+   "steps": [
+    {
+     "question": "¿Por qué vino Jesús a Juan para ser bautizado, cuando Juan dijo que era él quien necesitaba ser bautizado? ¿Qué pasó cuando subió del agua?",
+     "apply": "Jesús bajó al agua aunque no tenía pecado. ¿Qué me dice eso de Él?",
+     "facts": [
+      "El bautismo de Juan era \"en agua para arrepentimiento\". Dijo del que venía tras él: \"él os bautizará en Espíritu Santo y en fuego\".",
+      "La razón de Jesús: \"así nos conviene cumplir toda justicia.\"",
+      "El Padre y el Espíritu están presentes: vio al Espíritu de Dios \"que descendía como paloma\", y una voz de los cielos decía: \"Este es mi Hijo amado, en el cual tengo contentamiento.\""
+     ]
+    },
+    {
+     "question": "¿Qué mandó el Jesús resucitado a sus discípulos, y en qué nombre? ¿Qué añade Marcos sobre el que cree y es bautizado?",
+     "apply": "El mandato termina con: yo estoy con vosotros todos los días. ¿Oigo esa promesa como mía?",
+     "facts": [
+      "El orden del mandato: \"doctrinad á todos los Gentiles, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo\", y luego \"Enseñándoles que guarden todas las cosas\".",
+      "Marcos: \"El que creyere y fuere bautizado, será salvo\". La segunda mitad solo nombra la incredulidad: \"el que no creyere, será condenado.\"",
+      "Algunos de los manuscritos griegos más antiguos terminan Marcos en 16:8. La mayoría de las Biblias imprimen los versículos 9-20, algunas con una nota."
+     ]
+    },
+    {
+     "question": "En Pentecostés, cuando preguntaron qué debían hacer, ¿qué respondió Pedro? ¿Para quién dijo que es la promesa?",
+     "apply": "¿He respondido por mí mismo la pregunta «¿qué haremos?»?",
+     "facts": [
+      "\"Arrepentíos, y bautícese cada uno de vosotros\". «Arrepentirse» es metanoeo en griego: «pensar de otra manera, o después».",
+      "«Perdón» es aphesis: «libertad; en sentido figurado, indulto».",
+      "\"para vosotros es la promesa, y para vuestros hijos, y para todos los que están lejos\". \"los que recibieron su palabra, fueron bautizados\": \"como tres mil personas\" en un día."
+     ]
+    },
+    {
+     "question": "En Samaria y en el camino del desierto, ¿qué vino antes del bautismo? ¿Qué preguntó el etíope cuando llegaron a un agua?",
+     "apply": "¿Hay algo que me impida dar el siguiente paso de obediencia?",
+     "facts": [
+      "En Samaria: \"cuando creyeron á Felipe\", \"se bautizaban hombres y mujeres\".",
+      "Felipe \"le anunció el evangelio de Jesús\". Entonces el eunuco: \"He aquí agua; ¿qué impide que yo sea bautizado?\"",
+      "Hechos 8:37 (\"Si crees de todo corazón, bien puedes\") está en la King James y en la Reina-Valera. La BSB y el Canon Etíope lo omiten, porque muchos manuscritos griegos antiguos no lo tienen.",
+      "\"descendieron ambos al agua\", y \"subieron del agua\". Después \"se fué por su camino gozoso\"."
+     ]
+    },
+    {
+     "question": "¿Qué dice Pablo que les pasa a los bautizados en Cristo Jesús? ¿Cómo une Colosenses el bautismo con la sepultura, la resurrección y la circuncisión?",
+     "apply": "¿Qué significaría para mí andar en novedad de vida esta semana?",
+     "facts": [
+      "\"somos sepultados juntamente con él á muerte por el bautismo\", para que \"nosotros andemos en novedad de vida\".",
+      "«Sepultados con él» es synthapto: «enterrar en compañía de».",
+      "Colosenses pone el bautismo junto a la \"circuncisión no hecha con manos\", y dice que la resurrección es \"por la fe de la operación de Dios\"."
+     ]
+    },
+    {
+     "question": "¿De quién dice Pablo que están vestidos los bautizados en Cristo? ¿Qué diferencias ya no los dividen?",
+     "apply": "¿A quién trato como si no fuera uno conmigo en Cristo?",
+     "facts": [
+      "\"todos sois hijos de Dios por la fe\", y \"todos los que habéis sido bautizados en Cristo, de Cristo estáis vestidos\".",
+      "«Vestirse» es enduo: «cubrir con ropa». El bautismo se presenta como ponerse un vestido.",
+      "\"No hay Judío, ni Griego; no hay siervo, ni libre; no hay varón, ni hembra\"."
+     ]
+    },
+    {
+     "question": "Pedro compara el bautismo con el arca de Noé. ¿Qué dice que es el bautismo, y qué no es? ¿Qué le dijeron a Pablo en Hechos 22?",
+     "apply": "¿Es buena hoy mi conciencia delante de Dios?",
+     "facts": [
+      "\"ocho personas fueron salvas por agua\". Luego: \"el bautismo que ahora corresponde nos salva\".",
+      "Pedro dice lo que no es y lo que es: \"no quitando las inmundicias de la carne, sino como demanda de una buena conciencia delante de Dios\", \"por la resurrección\".",
+      "«Demanda» es eperotema: «una pregunta». La BSB lee pledge (compromiso).",
+      "Ananías a Pablo: \"Levántate, y bautízate, y lava tus pecados, invocando su nombre.\""
+     ]
+    },
+    {
+     "question": "En casa de Cornelio, ¿qué vino primero, el Espíritu Santo o el agua? ¿Qué prometió Jesús al ladrón en la cruz? ¿Para qué dice Pablo que fue enviado?",
+     "apply": "¿Descanso en lo que Cristo ha hecho, o en lo que yo he hecho?",
+     "facts": [
+      "\"el Espíritu Santo cayó sobre todos los que oían el sermón\". Entonces Pedro: \"¿Puede alguno impedir el agua\"? Y \"les mandó bautizar\".",
+      "El ladrón pidió: \"Acuérdate de mí\". La respuesta: \"hoy estarás conmigo en el paraíso.\"",
+      "Pablo: \"no me envió Cristo á bautizar, sino á predicar el evangelio\". Sin embargo bautizó: \"á Crispo y á Gayo\" y \"la familia de Estéfanas\".",
+      "Los cristianos leen los pasos 7 y 8 de maneras distintas. Unos dicen que en el bautismo Dios une a la persona con Cristo y lava el pecado (Marcos 16:16; Hechos 2:38; 22:16; 1 Pedro 3:21). Otros dicen que es la señal externa de una salvación ya recibida por la fe (Hechos 10:44-48; Lucas 23:43; 1 Corintios 1:17). Muchos sostienen que está mandado y que Dios no está atado a él. Cada lectura señala estos versículos; BibleChat no da veredicto."
+     ]
+    },
+    {
+     "question": "¿Quién fue bautizado con Lidia y con el carcelero en Filipos? Léelo junto a Hechos 2:39 y 8:12. ¿Qué dicen los versículos, y qué no dicen?",
+     "apply": "¿Estoy transmitiendo la fe a los de mi propia casa?",
+     "facts": [
+      "Lidia: \"cuando fué bautizada, y su familia\". El carcelero: \"se bautizó luego él, y todos los suyos\", y \"se gozó de que con toda su casa había creído á Dios\".",
+      "«Casa» y «familia» son oikos: «una vivienda», y por extensión, una familia.",
+      "Los versículos no dicen quiénes formaban esas casas, ni si había niños.",
+      "Los cristianos leen esto de maneras distintas. Unos bautizan solo a quienes tienen edad para creer por sí mismos, y señalan \"cuando creyeron\" y \"El que creyere y fuere bautizado\". Otros bautizan también a los hijos de los creyentes, y señalan las casas, \"para vuestros hijos\" y el bautismo junto a la circuncisión en Colosenses 2:11-12. BibleChat no da veredicto."
+     ]
+    },
+    {
+     "question": "¿Por qué bautizaba Juan en Enón? ¿Qué significa la palabra griega para bautizar, y cómo se usa en Lucas 11:38? ¿En qué nombre se bautizaba en Mateo 28 y en Hechos?",
+     "apply": "¿He sido bautizado? Si no, ¿qué me detiene? Si sí, ¿recuerdo lo que significó?",
+     "facts": [
+      "Juan bautizaba en Enón \"porque había allí muchas aguas\".",
+      "«Bautizar» es baptizo: «sumergir; mojar por completo». La misma palabra puede significar «lavar»: en Lucas 11:38 el Fariseo se maravilló de que Jesús \"no se lavó antes de comer\".",
+      "Sobre el modo: muchos cristianos sumergen, y señalan el sentido de la palabra, las \"muchas aguas\" y que \"descendieron ambos al agua\". Otros también derraman o rocían agua, y señalan el uso más amplio de la palabra para lavar. BibleChat no da veredicto.",
+      "Sobre las palabras: Mateo 28:19 dice \"en el nombre del Padre, y del Hijo, y del Espíritu Santo\". Hechos dice \"en el nombre de Jesucristo\", \"en el nombre del Señor Jesús\". La mayoría de las iglesias usan las palabras de Mateo 28:19; algunas las de Hechos; otras dicen que ambas describen el mismo bautismo. BibleChat no da veredicto."
+     ]
+    }
+   ],
+   "remember": [
+    "\"así nos conviene cumplir toda justicia.\"",
+    "\"bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo\"",
+    "\"Arrepentíos, y bautícese cada uno de vosotros\"",
+    "\"He aquí agua; ¿qué impide que yo sea bautizado?\"",
+    "\"sepultados juntamente con él á muerte por el bautismo\", para que \"andemos en novedad de vida\".",
+    "\"todos los que habéis sido bautizados en Cristo, de Cristo estáis vestidos\"",
+    "\"demanda de una buena conciencia delante de Dios\""
+   ]
+  },
+  "de": {
+   "title": "Die Taufe: was sie ist und für wen",
+   "share": "Was sagt die Bibel: was ist die Taufe, und für wen? Zehn Schritte durch alle Stellen, mit jeder Lesart der Christen.",
+   "opening_question": "Was sagt die Bibel: Was ist die Taufe, und für wen ist sie? Lies, wie Jesus getauft wurde, seinen Auftrag, Pfingsten, den Kämmerer und was Paulus und Petrus darüber sagen. Christen lesen manche dieser Verse verschieden: wer getauft wird, wie und mit welchen Worten. Jede Lesart steht bei ihren Versen, und BibleChat fällt kein Urteil.",
+   "steps": [
+    {
+     "question": "Warum kam Jesus zu Johannes, um sich taufen zu lassen, obwohl Johannes sagte, er bedürfe es, von ihm getauft zu werden? Was geschah, als er aus dem Wasser stieg?",
+     "apply": "Jesus stieg ins Wasser, obwohl er ohne Sünde war. Was sagt mir das über ihn?",
+     "facts": [
+      "Johannes taufte \"mit Wasser zur Buße\". Von dem, der nach ihm kommt, sagte er: \"der wird euch mit dem Heiligen Geist und mit Feuer taufen\".",
+      "Der Grund, den Jesus nennt: \"also gebührt es uns, alle Gerechtigkeit zu erfüllen.\"",
+      "Vater und Geist sind beide da: Er sah den Geist \"gleich als eine Taube herabfahren\", und eine Stimme vom Himmel sprach: \"Dies ist mein lieber Sohn, an welchem ich Wohlgefallen habe.\""
+     ]
+    },
+    {
+     "question": "Was befahl der auferstandene Jesus seinen Jüngern, und in wessen Namen? Was sagt Markus über den, der glaubt und getauft wird?",
+     "apply": "Der Auftrag endet mit: Ich bin bei euch alle Tage. Höre ich das als Zusage an mich?",
+     "facts": [
+      "Die Reihenfolge des Auftrags: \"lehret alle Völker und taufet sie im Namen des Vaters und des Sohnes und des heiligen Geistes\", dann \"lehret sie halten alles\".",
+      "Markus: \"Wer da glaubet und getauft wird, der wird selig werden\". Die zweite Hälfte nennt nur den Unglauben: \"wer aber nicht glaubt, der wird verdammt werden.\"",
+      "Einige der ältesten griechischen Handschriften enden bei Markus 16,8. Die meisten Bibeln drucken die Verse 9-20, manche mit einem Hinweis."
+     ]
+    },
+    {
+     "question": "Was antwortete Petrus an Pfingsten auf die Frage, was sie tun sollten? Für wen, sagte er, gilt die Verheißung?",
+     "apply": "Habe ich die Frage »Was sollen wir tun?« für mich beantwortet?",
+     "facts": [
+      "\"Tut Buße und lasse sich ein jeglicher taufen\". Das griechische Wort für Buße tun ist metanoeo: »anders oder danach denken«.",
+      "Vergebung heißt griechisch aphesis: »Freiheit; bildlich: Begnadigung«.",
+      "\"Denn euer und eurer Kinder ist diese Verheißung und aller, die ferne sind\". \"Die nun sein Wort gern annahmen, ließen sich taufen\": etwa \"dreitausend Seelen\" an einem Tag."
+     ]
+    },
+    {
+     "question": "Was ging in Samarien und auf der Wüstenstraße der Taufe voraus? Was fragte der Kämmerer, als sie an ein Wasser kamen?",
+     "apply": "Hindert mich etwas am nächsten Schritt des Gehorsams?",
+     "facts": [
+      "In Samarien: Als sie den Predigten des Philippus glaubten, \"ließen sich taufen Männer und Weiber\".",
+      "Philippus \"predigte ihm das Evangelium von Jesu\". Dann der Kämmerer: \"Siehe, da ist Wasser; was hindert's, daß ich mich taufen lasse?\"",
+      "Apostelgeschichte 8,37 (\"Glaubst du von ganzem Herzen\") steht in der King James und bei Luther. Die BSB und der äthiopische Kanon lassen den Vers weg, weil viele alte griechische Handschriften ihn nicht haben.",
+      "Sie \"stiegen hinab in das Wasser beide\" und stiegen wieder herauf aus dem Wasser. Dann zog er \"seine Straße fröhlich\"."
+     ]
+    },
+    {
+     "question": "Was geschieht nach Paulus mit denen, die in Christus Jesus getauft sind? Wie verbindet der Kolosserbrief die Taufe mit Begräbnis, Auferstehung und Beschneidung?",
+     "apply": "Was hieße es für mich, diese Woche in einem neuen Leben zu wandeln?",
+     "facts": [
+      "\"So sind wir ja mit ihm begraben durch die Taufe in den Tod\", damit \"auch wir in einem neuen Leben wandeln\".",
+      "»Mit ihm begraben« heißt griechisch synthapto: »zusammen mit jemandem bestatten«.",
+      "Der Kolosserbrief stellt die Taufe neben \"der Beschneidung ohne Hände\" und sagt, das Auferstehen geschehe \"durch den Glauben, den Gott wirkt\"."
+     ]
+    },
+    {
+     "question": "Was haben nach Paulus die angezogen, die auf Christus getauft sind? Welche Unterschiede trennen sie nicht mehr?",
+     "apply": "Wen behandle ich, als wäre er nicht eins mit mir in Christus?",
+     "facts": [
+      "\"ihr seid alle Gottes Kinder durch den Glauben\", und \"wieviel euer auf Christum getauft sind, die haben Christum angezogen\".",
+      "»Anziehen« heißt griechisch enduo: »mit Kleidung bekleiden«. Die Taufe wird als Anziehen eines Gewandes gezeichnet.",
+      "\"Hier ist kein Jude noch Grieche, hier ist kein Knecht noch Freier, hier ist kein Mann noch Weib\"."
+     ]
+    },
+    {
+     "question": "Petrus vergleicht die Taufe mit der Arche Noahs. Was ist die Taufe nach ihm, und was ist sie nicht? Was wurde Paulus in Apostelgeschichte 22 gesagt?",
+     "apply": "Ist mein Gewissen vor Gott heute gut?",
+     "facts": [
+      "\"acht Seelen, gerettet wurden durchs Wasser\". Dann: \"welches nun auch uns selig macht in der Taufe\".",
+      "Petrus sagt, was sie nicht ist und was sie ist: \"nicht das Abtun des Unflats am Fleisch, sondern der Bund eines guten Gewissens mit Gott durch die Auferstehung\".",
+      "Für Luthers Wort Bund steht griechisch eperotema: »eine Anfrage«. Die BSB liest pledge (Gelöbnis).",
+      "Ananias zu Paulus: \"Stehe auf und laß dich taufen und abwaschen deine Sünden und rufe an den Namen des HERRN!\""
+     ]
+    },
+    {
+     "question": "Was kam im Haus des Kornelius zuerst, der Heilige Geist oder das Wasser? Was versprach Jesus dem Schächer am Kreuz? Wozu, sagt Paulus, wurde er gesandt?",
+     "apply": "Verlasse ich mich auf das, was Christus getan hat, oder auf das, was ich getan habe?",
+     "facts": [
+      "\"fiel der heilige Geist auf alle, die dem Wort zuhörten\". Dann Petrus: \"Mag auch jemand das Wasser wehren, daß diese nicht getauft werden\"? Und er \"befahl, sie zu taufen\".",
+      "Der Schächer bat: \"HERR, gedenke an mich\". Die Antwort: \"Heute wirst du mit mir im Paradiese sein.\"",
+      "Paulus: \"Christus hat mich nicht gesandt, zu taufen, sondern das Evangelium zu predigen\". Doch er taufte auch: \"Krispus und Gajus\" und \"des Stephanas Hausgesinde\".",
+      "Christen lesen die Schritte 7 und 8 verschieden. Manche sagen, in der Taufe verbindet Gott den Menschen mit Christus und wäscht die Sünde ab (Markus 16,16; Apostelgeschichte 2,38; 22,16; 1. Petrus 3,21). Andere sagen, sie ist das äußere Zeichen einer schon im Glauben empfangenen Rettung (Apostelgeschichte 10,44-48; Lukas 23,43; 1. Korinther 1,17). Viele halten fest, dass sie geboten ist und Gott nicht an sie gebunden ist. Jede Lesart weist auf diese Verse; BibleChat fällt kein Urteil."
+     ]
+    },
+    {
+     "question": "Wer wurde mit Lydia und mit dem Kerkermeister in Philippi getauft? Lies das neben Apostelgeschichte 2,39 und 8,12. Was sagen die Verse, und was sagen sie nicht?",
+     "apply": "Gebe ich den Glauben an die in meinem eigenen Haus weiter?",
+     "facts": [
+      "Lydia: \"Als sie aber und ihr Haus getauft ward\". Der Kerkermeister: \"er ließ sich taufen und alle die Seinen alsobald\", und er \"freute sich mit seinem ganzen Hause\".",
+      "»Haus« heißt griechisch oikos: »eine Wohnung«, und im weiteren Sinn »eine Familie«.",
+      "Die Verse zählen nicht auf, wer zu diesen Häusern gehörte, und sie sagen nicht, ob Kinder dabei waren.",
+      "Christen lesen das verschieden. Manche taufen nur, wer alt genug ist, selbst zu glauben, und weisen auf \"Da sie aber den Predigten des Philippus glaubten\" und \"Wer da glaubet und getauft wird\". Andere taufen auch die Kinder der Gläubigen und weisen auf die Häuser, auf \"eurer Kinder\" und auf die Taufe neben der Beschneidung in Kolosser 2,11-12. BibleChat fällt kein Urteil."
+     ]
+    },
+    {
+     "question": "Warum taufte Johannes in Enon? Was bedeutet das griechische Wort für taufen, und wie wird es in Lukas 11,38 gebraucht? In wessen Namen wurde in Matthäus 28 und in der Apostelgeschichte getauft?",
+     "apply": "Bin ich getauft? Wenn nicht, was hält mich zurück; wenn ja, weiß ich noch, was es bedeutet hat?",
+     "facts": [
+      "Johannes taufte zu Enon, \"denn es war viel Wasser daselbst\".",
+      "»Taufen« heißt griechisch baptizo: »eintauchen, untertauchen; ganz nass machen«. Dasselbe Wort kann »waschen« heißen: In Lukas 11,38 wunderte sich der Pharisäer, dass Jesus \"sich nicht vor dem Essen gewaschen hätte\".",
+      "Zum Wie: Viele Christen tauchen unter und weisen auf die Wortbedeutung, auf \"viel Wasser\" und darauf, dass sie \"stiegen hinab in das Wasser beide\". Andere gießen oder besprengen auch und weisen auf den weiteren Gebrauch des Wortes für Waschen. BibleChat fällt kein Urteil.",
+      "Zu den Worten: Matthäus 28,19 sagt \"im Namen des Vaters und des Sohnes und des heiligen Geistes\". Die Apostelgeschichte sagt \"auf den Namen Jesu Christi\", \"in dem Namen des HERRN\", \"auf den Namen des HERRN Jesu\". Die meisten Kirchen gebrauchen die Worte aus Matthäus 28,19; manche die der Apostelgeschichte; manche sagen, beide beschreiben dieselbe Taufe. BibleChat fällt kein Urteil."
+     ]
+    }
+   ],
+   "remember": [
+    "\"also gebührt es uns, alle Gerechtigkeit zu erfüllen.\"",
+    "\"lehret alle Völker und taufet sie im Namen des Vaters und des Sohnes und des heiligen Geistes\"",
+    "\"Tut Buße und lasse sich ein jeglicher taufen\"",
+    "\"Siehe, da ist Wasser; was hindert's, daß ich mich taufen lasse?\"",
+    "\"mit ihm begraben durch die Taufe in den Tod\", damit \"auch wir in einem neuen Leben wandeln\".",
+    "\"wieviel euer auf Christum getauft sind, die haben Christum angezogen\"",
+    "\"der Bund eines guten Gewissens mit Gott\""
+   ]
+  }
+ },
  "red": {
   "Luke 23:43": [
    {
@@ -1054,6 +1278,26 @@
       90
      ]
     ]
+   },
+   {
+    "n": 81,
+    "h": 420485184,
+    "s": [
+     [
+      24,
+      81
+     ]
+    ]
+   },
+   {
+    "n": 89,
+    "h": 82560491,
+    "s": [
+     [
+      25,
+      89
+     ]
+    ]
    }
   ],
   "Mark 16:15": [
@@ -1063,6 +1307,26 @@
     "s": [
      [
       23,
+      89
+     ]
+    ]
+   },
+   {
+    "n": 72,
+    "h": 2140456218,
+    "s": [
+     [
+      12,
+      72
+     ]
+    ]
+   },
+   {
+    "n": 89,
+    "h": 336660970,
+    "s": [
+     [
+      24,
       89
      ]
     ]
@@ -1078,6 +1342,26 @@
       92
      ]
     ]
+   },
+   {
+    "n": 84,
+    "h": 1531061867,
+    "s": [
+     [
+      0,
+      84
+     ]
+    ]
+   },
+   {
+    "n": 104,
+    "h": 2965852145,
+    "s": [
+     [
+      0,
+      104
+     ]
+    ]
    }
   ],
   "Matthew 3:15": [
@@ -1088,6 +1372,26 @@
      [
       35,
       111
+     ]
+    ]
+   },
+   {
+    "n": 111,
+    "h": 4038991903,
+    "s": [
+     [
+      35,
+      93
+     ]
+    ]
+   },
+   {
+    "n": 138,
+    "h": 3161325574,
+    "s": [
+     [
+      41,
+      117
      ]
     ]
    }
@@ -1102,6 +1406,26 @@
       94
      ]
     ]
+   },
+   {
+    "n": 91,
+    "h": 1115913010,
+    "s": [
+     [
+      39,
+      91
+     ]
+    ]
+   },
+   {
+    "n": 106,
+    "h": 3980974869,
+    "s": [
+     [
+      54,
+      106
+     ]
+    ]
    }
   ],
   "Matthew 28:19": [
@@ -1114,6 +1438,26 @@
       120
      ]
     ]
+   },
+   {
+    "n": 120,
+    "h": 3179541534,
+    "s": [
+     [
+      0,
+      120
+     ]
+    ]
+   },
+   {
+    "n": 114,
+    "h": 1875830067,
+    "s": [
+     [
+      0,
+      114
+     ]
+    ]
    }
   ],
   "Matthew 28:20": [
@@ -1124,6 +1468,26 @@
      [
       0,
       136
+     ]
+    ]
+   },
+   {
+    "n": 138,
+    "h": 3544056043,
+    "s": [
+     [
+      0,
+      138
+     ]
+    ]
+   },
+   {
+    "n": 116,
+    "h": 3993858585,
+    "s": [
+     [
+      0,
+      116
      ]
     ]
    }

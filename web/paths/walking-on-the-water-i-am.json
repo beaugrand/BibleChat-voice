@@ -280,6 +280,21 @@
      "refs": [
       "Matthew 14:33"
      ]
+    },
+    {
+     "text": "A reading to take to heart: when life is pulling you under, look to Yeshua and nowhere else, least of all to other people, who will not always do what you want. He helps your heart to fix on Him and hear His voice. The text says Peter \"saw the wind boisterous\" and was afraid. It does not say he looked down, or that he walked again: Yeshua caught him.",
+     "refs": [
+      "Matthew 14:29-31"
+     ]
+    },
+    {
+     "text": "He went to the cross for our sins: Peter writes that He \"bare our sins in his own body on the tree\". He does not leave us alone: the Father gives \"another Comforter\", the Spirit who will \"guide you into all truth\", and Yeshua says \"my peace I give unto you\".",
+     "refs": [
+      "1 Peter 2:24",
+      "John 14:16-17",
+      "John 16:13",
+      "John 14:27"
+     ]
     }
    ]
   }
@@ -622,11 +637,155 @@
  },
  "built_from": {
   "file": "packaging/paths/walking-on-the-water-i-am.json",
-  "sha": "a21c7a2a987c2602",
+  "sha": "14f895c18b954502",
   "checked_in": [
    "KJV",
    "ETH",
    "BSB"
   ]
+ },
+ "i18n": {
+  "es": {
+   "title": "Andar sobre el mar: yo soy",
+   "share": "Él vino andando sobre el mar y dijo: yo soy. La Yahweh Edition anota: o, ¡YO SOY! Síguelo a través de los versículos.",
+   "opening_question": "Jesús vino a sus discípulos andando sobre el mar y dijo que era Él. Las palabras griegas son ego eimi, y la Yahweh Edition anota otra manera de leerlas: «¡YO SOY!» Sobre el agua, ¿qué hace que las Escrituras atribuyen a Dios, y cómo se llama a sí mismo mientras lo hace?",
+   "steps": [
+    {
+     "question": "Jesús vino a ellos andando sobre la mar. ¿Qué creyeron ver, y qué dijo Él?",
+     "apply": "Cuando tengo miedo, ¿escucho quién está hablando?",
+     "facts": [
+      "Los discípulos dieron voces de miedo, diciendo: \"Fantasma es\".",
+      "Detrás de \"yo soy\" están las palabras ego eimi: ego es «yo», eimi es «soy». En el habla diaria también pueden significar simplemente: soy yo.",
+      "La Yahweh Edition (en inglés) dice It is I!, y su nota a este versículo dice: «or, I AM!», es decir: o, ¡YO SOY!"
+     ],
+     "intro": "La nota de la Yahweh Edition a Mateo 14:27 es la idea que sigue este camino."
+    },
+    {
+     "question": "¿Quién dice Job que anda sobre las alturas de la mar?",
+     "apply": "¿Quién digo yo que es Jesús, si hace lo que Job dice que solo Dios hace?",
+     "facts": [
+      "Job lo dice de Dios, que extiende los cielos y \"anda sobre las alturas de la mar\".",
+      "En Mateo, Jesús es el que va \"andando sobre la mar\"."
+     ]
+    },
+    {
+     "question": "En el salmo, ¿a quién claman los marineros, y qué pasa con la tempestad? ¿Qué pasa cuando Jesús entra en el barco?",
+     "apply": "¿Qué tempestad sigo intentando calmar yo solo?",
+     "facts": [
+      "Los marineros \"Claman empero á Jehová en su angustia\", y Él \"Hace parar la tempestad en sosiego\".",
+      "Pedro clamó \"Señor, sálvame\", y Jesús lo sujetó.",
+      "\"Y como ellos entraron en el barco, sosegóse el viento.\""
+     ]
+    },
+    {
+     "question": "¿Qué nombre dio Dios a Moisés, y qué dijo Jesús de sí mismo antes que Abraham fuese?",
+     "apply": "¿Lo conozco como el que es, ahora, en lo que estoy enfrentando?",
+     "facts": [
+      "Dios respondió a Moisés: \"YO SOY EL QUE SOY\".",
+      "El Éxodo se escribió en hebreo, donde la palabra viene de hayah, «existir». La antigua traducción griega de este versículo usa ego eimi.",
+      "Jesús dijo \"Antes que Abraham fuese, yo soy\", y tomaron piedras para tirarle."
+     ]
+    },
+    {
+     "question": "Marcos dice que quería precederlos (en inglés: pasar junto a ellos). ¿Quién más pasa en Job y en el Éxodo?",
+     "apply": "¿Dónde puede estar Dios pasando junto a mí sin que yo lo vea?",
+     "facts": [
+      "La Reina-Valera dice que \"quería precederlos\"; la King James, que quería pasar de largo junto a ellos.",
+      "Tres versículos después de las olas, Job dice: \"él pasará delante de mí, y yo no lo veré\".",
+      "\"Y pasando Jehová por delante de él\", proclamó su nombre a Moisés.",
+      "Unir estos pasajes es una lectura. Ningún versículo dice expresamente que Marcos se refiera a Job o al Éxodo."
+     ]
+    },
+    {
+     "question": "Pedro anduvo, se hundió y fue sostenido. ¿Qué hicieron y dijeron al final los que estaban en el barco?",
+     "apply": "¿Qué respondo al que dice: no tengáis miedo?",
+     "facts": [
+      "Jesús dijo a Pedro \"Ven\", y él \"andaba sobre las aguas para ir á Jesús\".",
+      "Ellos \"le adoraron, diciendo: Verdaderamente eres Hijo de Dios\".",
+      "Una lectura para guardar en el corazón: cuando la vida te hunde, mira a Jesús y a ningún otro lado, y menos aún a otras personas, que no siempre harán lo que tú quieres. Él ayuda a tu corazón a fijarse en Él y a oír su voz. El texto dice que Pedro, \"viendo el viento fuerte, tuvo miedo\". No dice que miró abajo, ni que volvió a andar: Jesús lo sujetó.",
+      "Fue a la cruz por nuestros pecados: Pedro escribe que Él \"llevó nuestros pecados en su cuerpo sobre el madero\". No nos deja solos: el Padre da \"otro Consolador\", el Espíritu que \"os guiará á toda verdad\", y Jesús dice \"mi paz os doy\"."
+     ]
+    }
+   ],
+   "remember": [
+    "\"yo soy; no tengáis miedo\" (La Yahweh Edition anota: o, ¡YO SOY!)",
+    "Solo Dios \"anda sobre las alturas de la mar\"",
+    "Él \"Hace parar la tempestad en sosiego\"",
+    "\"YO SOY EL QUE SOY\"",
+    "\"Antes que Abraham fuese, yo soy\"",
+    "\"Verdaderamente eres Hijo de Dios\""
+   ]
+  },
+  "de": {
+   "title": "Auf dem Wasser gehen: Ich bin's",
+   "share": "Er kam auf dem Meer und sprach: Ich bin's. Die Yahweh Edition vermerkt: oder, ICH BIN! Folge dem durch die Verse.",
+   "opening_question": "Jesus kam zu seinen Jüngern auf dem Meer und sagte, dass er es ist. Die griechischen Worte sind ego eimi, und die Yahweh Edition nennt eine zweite Lesart: »ICH BIN!« Was tut er auf dem Wasser, das die Schrift Gott zuschreibt, und wie nennt er sich dabei?",
+   "steps": [
+    {
+     "question": "Jesus kam auf dem Meer zu ihnen. Was meinten sie zu sehen, und was sagte er?",
+     "apply": "Wenn ich Angst habe, höre ich hin, wer da spricht?",
+     "facts": [
+      "Die Jünger schrieen vor Furcht und sprachen: \"Es ist ein Gespenst!\"",
+      "Hinter \"Ich bin's\" stehen die Worte ego eimi: ego heißt »ich«, eimi heißt »ich bin«. In der Alltagssprache kann es auch einfach heißen: ich bin es.",
+      "Die Yahweh Edition (englisch) liest It is I!, und ihre Fußnote zu diesem Vers sagt: »or, I AM!«, also: oder, ICH BIN!"
+     ],
+     "intro": "Die Fußnote der Yahweh Edition zu Matthäus 14,27 ist der Gedanke, dem dieser Weg folgt."
+    },
+    {
+     "question": "Wer geht nach Hiob auf den Wogen des Meeres?",
+     "apply": "Wer ist Jesus für mich, wenn er tut, was nach Hiob Gott allein tut?",
+     "facts": [
+      "Hiob sagt es von Gott, der den Himmel ausbreitet und \"geht auf den Wogen des Meeres\".",
+      "Bei Matthäus ist es Jesus, der \"ging auf dem Meer\"."
+     ]
+    },
+    {
+     "question": "Zu wem schreien die Seeleute im Psalm, und was geschieht mit dem Sturm? Was geschieht, als Jesus ins Schiff steigt?",
+     "apply": "Welchen Sturm versuche ich noch allein zu stillen?",
+     "facts": [
+      "Die Seeleute \"zum HERRN schrieen in ihrer Not\", und er \"stillte das Ungewitter\".",
+      "Petrus schrie \"HERR, hilf mir!\", und Jesus ergriff ihn.",
+      "\"Und sie traten in das Schiff, und der Wind legte sich.\""
+     ]
+    },
+    {
+     "question": "Welchen Namen nannte Gott dem Mose, und was sagte Jesus von sich, ehe Abraham war?",
+     "apply": "Kenne ich ihn als den, der jetzt da ist, in dem, was mir bevorsteht?",
+     "facts": [
+      "Gott sprach zu Mose: \"ICH WERDE SEIN, DER ICH SEIN WERDE\".",
+      "Das zweite Buch Mose wurde auf Hebräisch geschrieben; dort kommt das Wort von hayah, »sein«. Die alte griechische Übersetzung dieses Verses gebraucht ego eimi.",
+      "Jesus sagte: \"Ehe denn Abraham ward, bin ich\", und sie hoben Steine auf."
+     ]
+    },
+    {
+     "question": "Markus sagt, er wollte an ihnen vorübergehen. Wer geht bei Hiob und im zweiten Buch Mose noch vorüber?",
+     "apply": "Wo geht Gott vielleicht an mir vorüber, ohne dass ich es sehe?",
+     "facts": [
+      "Markus sagt, \"er wollte an ihnen vorübergehen\".",
+      "Drei Verse nach den Wogen sagt Hiob: \"er geht an mir vorüber, ehe ich's gewahr werde\".",
+      "\"Und der HERR ging vor seinem Angesicht vorüber\" und rief vor Mose seinen Namen aus.",
+      "Diese Stellen zu verbinden, ist eine Lesart. Kein Vers sagt ausdrücklich, dass Markus Hiob oder Mose meint."
+     ]
+    },
+    {
+     "question": "Petrus ging, sank und wurde gehalten. Was taten und sagten die im Schiff am Ende?",
+     "apply": "Was antworte ich dem, der sagt: Fürchtet euch nicht?",
+     "facts": [
+      "Jesus sprach zu Petrus \"Komm her!\", und er \"ging auf dem Wasser, daß er zu Jesu käme\".",
+      "Sie fielen vor ihm nieder und sprachen: \"Du bist wahrlich Gottes Sohn!\"",
+      "Eine Lesart zum Beherzigen: Wenn das Leben dich nach unten zieht, schau auf Jesus und nirgendwo anders hin, schon gar nicht auf andere Menschen, die nicht immer tun, was du willst. Er hilft deinem Herzen, sich auf ihn zu richten und seine Stimme zu hören. Der Text sagt: \"Er sah aber einen starken Wind\" und erschrak. Er sagt nicht, dass Petrus nach unten sah oder dass er wieder weiterging: Jesus ergriff ihn.",
+      "Er ging ans Kreuz für unsere Sünden: Petrus schreibt, dass er \"unsre Sünden selbst hinaufgetragen hat an seinem Leibe auf das Holz\". Er lässt uns nicht allein: Der Vater gibt \"einen andern Tröster\", den Geist, der \"wird euch in alle Wahrheit leiten\", und Jesus sagt: \"meinen Frieden gebe ich euch\"."
+     ]
+    }
+   ],
+   "remember": [
+    "\"Ich bin's; fürchtet euch nicht!\" (Die Yahweh Edition vermerkt: oder, ICH BIN!)",
+    "Gott allein \"geht auf den Wogen des Meeres\"",
+    "Er \"stillte das Ungewitter\"",
+    "\"ICH WERDE SEIN, DER ICH SEIN WERDE\"",
+    "\"Ehe denn Abraham ward, bin ich\"",
+    "\"Du bist wahrlich Gottes Sohn!\""
+   ]
+  }
  }
 }
