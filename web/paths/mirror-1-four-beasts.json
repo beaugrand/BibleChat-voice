@@ -190,7 +190,10 @@
    "question": "What does Revelation say the ten horns are, and what are the waters?",
    "refs": [
     "Revelation 17:12",
-    "Revelation 17:15"
+    "Revelation 17:15",
+    "Acts 2:23",
+    "Romans 2:14",
+    "1 Corinthians 9:21"
    ],
    "look_closer": {
     "strongs": [
@@ -213,6 +216,15 @@
      "refs": [
       "Daniel 7:24",
       "Revelation 17:12"
+     ]
+    },
+    {
+     "text": "A reading to weigh: the sea is the nations outside the law of Moses. Revelation says the waters are peoples and nations. Elsewhere Gentiles \"have not the law\" and are \"without law\", and Acts 2:23 (BSB) speaks of \"the lawless\". So a beast from the sea would be a kingdom rising from outside that law. Revelation 17:15 itself does not mention the law.",
+     "refs": [
+      "Revelation 17:15",
+      "Romans 2:14",
+      "1 Corinthians 9:21",
+      "Acts 2:23"
      ]
     }
    ]
@@ -624,7 +636,7 @@
   "Matthew Henry",
   "TS2009 (read-along link only)"
  ],
- "verse_count": 24,
+ "verse_count": 27,
  "image": "img/mirror-1-four-beasts.jpg",
  "labels": {
   "scofield": "Commentary (Scofield, 1917)",
@@ -632,7 +644,7 @@
  },
  "built_from": {
   "file": "packaging/paths/mirror-1-four-beasts.json",
-  "sha": "f42b16e35953863f",
+  "sha": "c4387504099eb2a6",
   "checked_in": [
    "KJV",
    "ETH",
@@ -673,7 +685,8 @@
     {
      "question": "¿Qué dice Apocalipsis que son los diez cuernos, y qué son las aguas?",
      "facts": [
-      "A Daniel se le dice: \"los diez cuernos significan que de aquel reino se levantarán diez reyes\"; a Juan: \"los diez cuernos que has visto, son diez reyes\"."
+      "A Daniel se le dice: \"los diez cuernos significan que de aquel reino se levantarán diez reyes\"; a Juan: \"los diez cuernos que has visto, son diez reyes\".",
+      "Una lectura para sopesar: el mar son las naciones fuera de la ley de Moisés. Apocalipsis dice que las aguas son pueblos y naciones. En otros lugares los Gentiles \"no tienen ley\" y están \"sin ley\", y Hechos 2:23 habla de \"los inicuos\". Así, una bestia que sube del mar sería un reino que surge de fuera de esa ley. Apocalipsis 17:15 mismo no menciona la ley."
      ]
     },
     {
@@ -723,7 +736,8 @@
     {
      "question": "Was sind nach der Offenbarung die zehn Hörner, und was sind die Wasser?",
      "facts": [
-      "Daniel wird gesagt: \"Die Zehn Hörner bedeuten zehn Könige\"; Johannes wird gesagt: \"die zehn Hörner, die du gesehen hast, das sind zehn Könige\"."
+      "Daniel wird gesagt: \"Die Zehn Hörner bedeuten zehn Könige\"; Johannes wird gesagt: \"die zehn Hörner, die du gesehen hast, das sind zehn Könige\".",
+      "Eine Lesart zum Abwägen: Das Meer sind die Völker außerhalb des Gesetzes des Mose. Die Offenbarung sagt, die Wasser sind Völker. Anderswo heißt es von den Heiden, dass sie \"das Gesetz nicht haben\" und \"ohne Gesetz\" sind, und Apostelgeschichte 2:23 spricht von den \"Ungerechten\" (BSB: die Gesetzlosen). Ein Tier aus dem Meer wäre also ein Reich, das von außerhalb dieses Gesetzes aufsteigt. Offenbarung 17:15 selbst erwähnt das Gesetz nicht."
      ]
     },
     {

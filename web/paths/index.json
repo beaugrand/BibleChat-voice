@@ -1623,13 +1623,16 @@
    "Living it out: the beasts rise and fall, but \"the saints of the most High shall take the kingdom\". What do these verses ask of us while the kingdoms of this world stand?"
   ],
   "books": [
+   "1 Corinthians",
    "1 Peter",
+   "Acts",
    "Daniel",
-   "Revelation"
+   "Revelation",
+   "Romans"
   ],
   "show": 8,
-  "verses": 24,
-  "minutes": 30,
+  "verses": 27,
+  "minutes": 35,
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
