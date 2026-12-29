@@ -49,16 +49,16 @@ const BCNews = (() => {
   }
   function readings(th){
     return `<details class="nw-read"><summary>${esc(T("How Christians read it"))}</summary>
-      <p>${esc(th.note)}</p>
-      <ul>${data.readings.map(x => `<li><b>${esc(T(x.name))}:</b> ${esc(x.text)}</li>`).join("")}</ul>
-      <p class="nw-caution">${esc(data.caution_text)}</p></details>`;
+      <p>${esc(T(th.note))}</p>
+      <ul>${data.readings.map(x => `<li><b>${esc(T(x.name))}:</b> ${esc(T(x.text))}</li>`).join("")}</ul>
+      <p class="nw-caution">${esc(T(data.caution_text))}</p></details>`;
   }
   function item(n, th, i){
-    const when = n.date ? new Date(n.date).toLocaleDateString(undefined, {month: "short", day: "numeric"}) : "";
+    const when = n.date ? new Date(n.date).toLocaleDateString(typeof UI_LANG !== "undefined" && UI_LANG !== "en" ? UI_LANG : undefined, {month: "short", day: "numeric"}) : "";
     return `<div class="nw-item">
       <div class="nw-src"><span class="nw-lab">${esc(T(n.label))}</span> ${esc(n.source)}${when ? " · " + esc(when) : ""}</div>
       <a class="nw-tt" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
-      <div class="nw-th">${esc(T("Touches"))}: <b>${esc(th.title)}</b></div>
+      <div class="nw-th">${esc(T("Touches"))}: <b>${esc(T(th.title))}</b></div>
       ${refs(th)}${readings(th)}
       <div class="alt"><button class="btn" data-ai="${i}">${esc(T("✨ Ask AI"))}</button></div></div>`;
   }
@@ -108,7 +108,7 @@ const BCNews = (() => {
       const isLink = /^https?:\/\//i.test(input);
       const n = {title: input, link: isLink ? input : "", source: isLink ? site(input) : "", label: isLink ? "Pasted link" : "Pasted headline", date: null};
       out.innerHTML = m.slice(0, 2).map(({th}) => { shown.push({n, th, pasted: true}); return `<div class="nw-item">
-        <div class="nw-th">${esc(T("Touches"))}: <b>${esc(th.title)}</b></div>${refs(th)}${readings(th)}
+        <div class="nw-th">${esc(T("Touches"))}: <b>${esc(T(th.title))}</b></div>${refs(th)}${readings(th)}
         <div class="alt"><button class="btn" data-ai="${shown.length - 1}">${esc(T("✨ Ask AI"))}</button></div></div>`; }).join("");
     });
   }

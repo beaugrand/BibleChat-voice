@@ -67,7 +67,7 @@ const BCFeed = (() => {
   }
 
   /* ---------- the cards ---------- */
-  const when = d => { try{ return new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric"}); }catch(e){ return ""; } };
+  const when = d => { try{ return new Date(d + "T12:00:00").toLocaleDateString(typeof UI_LANG !== "undefined" && UI_LANG !== "en" ? UI_LANG : undefined, {month: "short", day: "numeric"}); }catch(e){ return ""; } };
   function card(spec){
     const {kind, item} = spec;
     if(kind === "new"){
@@ -82,7 +82,7 @@ const BCFeed = (() => {
         <button type="button" class="btn" data-act="ask" data-i="${esc(item.key)}">${esc(T("✨ Ask AI"))}</button></div>`;
     }
     if(kind === "prayer"){
-      return `<small class="fd-lab">🙏 ${esc(T("A prayer"))}${item.category ? " · " + esc(item.category) : ""}</small><h3>${esc(item.title)}</h3><p>${esc(excerpt(item.text))}</p>
+      return `<small class="fd-lab">🙏 ${esc(T("A prayer"))}${item.category ? " · " + esc(T(item.category)) : ""}</small><h3>${esc(item.title)}</h3><p>${esc(excerpt(item.text))}</p>
         <div class="fd-btns"><button type="button" class="btn" data-act="prayer" data-target="${esc(item.id)}">${esc(T("🙏 Read the prayer"))}</button></div>`;
     }
     return "";   // study paths are drawn as the older "post" picture cards
@@ -197,19 +197,38 @@ const BCFeed = (() => {
     return out;
   }
 
+  /* 🌍 study paths and prayers on the cards follow the app language where a translation exists
+     (paths/index.json "i18n" and prayers.<lang>.json); everything else stays in English */
   function load(){
     if(data) return Promise.resolve(data);
-    return loading || (loading = Promise.all([
-      fetch("feed.json").then(r => r.ok ? r.json() : {cards: []}).catch(() => ({cards: []})),
-      fetch("prayers.json").then(r => r.ok ? r.json() : {prayers: []}).catch(() => ({prayers: []})),
-      fetch("paths/index.json").then(r => r.ok ? r.json() : []).catch(() => [])
-    ]).then(([f, p, i]) => { data = {cards: f.cards || [], prayers: p.prayers || [], paths: (i || []).filter(x => !x.group && x.image)}; return data; }));
+    const L = typeof UI_LANG !== "undefined" ? UI_LANG : "en", get = (u, none) => fetch(u).then(r => r.ok ? r.json() : none).catch(() => none);
+    return loading || (loading = Promise.all([get("feed.json", {cards: []}), get("prayers.json", {prayers: []}), get("paths/index.json", []),
+      L === "de" || L === "es" ? get("prayers." + L + ".json", {prayers: {}}) : {prayers: {}}
+    ]).then(([f, p, i, tr_]) => {
+      const names = Object.fromEntries((p.categories || []).map(c => [c.id, c.name]));
+      data = {cards: f.cards || [],
+        prayers: (p.prayers || []).map(x => { const t = (tr_.prayers || {})[x.id] || {};
+          return Object.assign({}, x, {title: t.title || x.title, text: t.text || x.text, category: names[x.category] || x.category}); }),
+        paths: (i || []).filter(x => !x.group && x.image).map(x => { const t = (x.i18n || {})[L] || {};
+          return Object.assign({}, x, {title: t.title || x.title, share: t.share || (t.title ? t.opening_question : x.share), opening_question: t.opening_question || x.opening_question}); })};
+      return data; }));
+  }
+
+  /* the app language was changed: build the cards again in the new one */
+  function relang(){
+    if(!started) return;
+    if(obs) obs.disconnect();
+    for(const el of host.querySelectorAll(".slide:not([data-adopted])")) el.remove();
+    const list = $("newsList"); if(list) list.remove();
+    stream = null; verseKeys = {}; count = 0; finished = false; started = false; data = null; loading = null;
+    ready();
   }
 
   function mount(adapter){
     A = adapter; host = A.host; if(!host) return;
     host.setAttribute("role", "region"); host.setAttribute("aria-label", T("Cards: swipe sideways, or use the arrow buttons"));
     host.tabIndex = 0;
+    host.addEventListener("click", act);
     host.addEventListener("keydown", e => { if(e.key === "ArrowRight") { nudge(1); e.preventDefault(); } else if(e.key === "ArrowLeft") { nudge(-1); e.preventDefault(); } });
     const prev = $("deckPrev"), next = $("deckNext");
     if(prev) prev.onclick = () => nudge(-1);
@@ -230,7 +249,6 @@ const BCFeed = (() => {
       };
       stream = makeStream(pools, rnd);
       announce(cards.filter(c => c.spot !== "row"));
-      host.addEventListener("click", act);
       /* a new prayer is announced in the swipe row itself, right after today's prayer */
       for(const c of cards.filter(c => c.spot === "row")){ const el = document.createElement("article"); el.className = "fd"; el.innerHTML = card({kind: "new", item: c}); put(el); }
       more();
@@ -240,6 +258,6 @@ const BCFeed = (() => {
       }else{ while(!finished && count < MAX_CARDS) more(); }
     }).catch(() => { started = false; });
   }
-  return {mount, ready, refreshVerses, nudge, excerpt, makeStream, seedOf, rng, shuffle, verseItems, PATTERN, MAX_CARDS, BATCH};
+  return {mount, ready, relang, refreshVerses, nudge, excerpt, makeStream, seedOf, rng, shuffle, verseItems, PATTERN, MAX_CARDS, BATCH};
 })();
 if(typeof module !== "undefined") module.exports = BCFeed;

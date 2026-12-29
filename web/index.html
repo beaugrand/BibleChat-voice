@@ -2890,7 +2890,7 @@ $("#langBtn").onclick = () => {
   $("#langList").innerHTML = Object.entries(I18N_LANGS).map(([k, [f, n]]) => `<button class="btn${k === uiLang ? " on" : ""}" data-l="${k}">${f} ${n}</button>`).join("");
   $("#langSheet").hidden = false;
 };
-$("#langList").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(!b) return; setLang(b.dataset.l); $("#langSheet").hidden = true; langBible(uiLang); });
+$("#langList").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(!b) return; setLang(b.dataset.l); $("#langSheet").hidden = true; BCFeed.relang(); homeWhere(); langBible(uiLang); });
 $("#langClose").onclick = () => { $("#langSheet").hidden = true; };
 $("#langSheet").addEventListener("click", e => { if(e.target.id === "langSheet") $("#langSheet").hidden = true; });
 setLang(uiLang);
@@ -3000,6 +3000,8 @@ function parseHash(){
   const h = parseHash();
   if(h && catalog.some(c => c.id === h.bible)) place = {bible: h.bible, book: h.book, ch: h.ch};
   if(!catalog.some(c => c.id === place.bible)) place.bible = catalog[0].id;
+  // the very first visit in another language starts with a Bible in that language
+  if(!h && !store.get("place", null) && uiLang !== "en" && catalog.some(c => c.id === LANG_BIBLE[uiLang])) place.bible = LANG_BIBLE[uiLang];
   try{ await useBible(place.bible, true); }
   catch(e){ bibleFailed(place.bible, e); return; }
   render(h && h.v);
