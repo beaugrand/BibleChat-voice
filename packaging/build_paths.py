@@ -850,7 +850,7 @@ def index(paths: dict[str, dict]) -> list[dict]:
              **({"i18n": {l: {"title": t["title"], "opening_question": t["opening_question"], **({"share": t["share"]} if t.get("share") else {}),
                               "step_questions": [s["question"] for s in t["steps"]]} for l, t in p["i18n"].items()}}
                 if p.get("i18n") else {})}
-            for p in paths.values()]
+            for p in sorted(paths.values(), key=lambda p: p["id"] != "baptism")]   # Hans: baptism is the first study path
 
 
 def dumps(obj) -> str:
