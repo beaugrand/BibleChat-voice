@@ -530,6 +530,65 @@
   ]
  },
  "i18n": {
+  "es": {
+   "title": "Entrega tu vida a Yeshua",
+   "share": "Qué significa entregar tu vida a Yeshua, los pasos que muestra la Biblia y oraciones para comenzar.",
+   "opening_question": "¿Qué significa entregar tu vida a Yeshua, y qué dicen las Escrituras que hagamos?",
+   "steps": [
+    {
+     "question": "¿Qué tienen en común todas las personas, y cuál es la paga y cuál la dádiva?",
+     "facts": [
+      "\"todos pecaron, y están destituídos de la gloria de Dios\""
+     ],
+     "intro": "Entregar tu vida a Yeshua significa volverte a él, confiar en que él te salva y seguirle como Señor.",
+     "apply": "¿Dónde necesito perdón?"
+    },
+    {
+     "question": "¿Qué hizo Dios cuando aún éramos pecadores, y cómo somos salvos?",
+     "facts": [
+      "Somos salvos por gracia por la fe, \"No por obras, para que nadie se gloríe\"."
+     ],
+     "apply": "No tienes que limpiarte primero."
+    },
+    {
+     "question": "¿A qué llamó Yeshua a la gente, y qué pasa cuando confesamos nuestros pecados?",
+     "facts": [
+      "Arrepentirse es dar la vuelta: apartarse del pecado y volverse a Dios.",
+      "Yeshua dijo que se calculara el costo antes de edificar."
+     ],
+     "apply": "¿De qué estoy dispuesto a apartarme?"
+    },
+    {
+     "question": "¿Qué decimos con la boca y creemos en el corazón?",
+     "facts": [
+      "La Biblia no da una oración fija para esto. Un publicano oró \"Dios, sé propicio á mí pecador\", y un moribundo pidió \"Acuérdate de mí\"."
+     ],
+     "apply": "¿A quién se lo diré?"
+    },
+    {
+     "question": "Cuando la gente preguntó qué hacer, ¿qué respondió Pedro?",
+     "facts": [
+      "Las iglesias explican de distinta manera la relación entre el bautismo y la salvación. Pedro dijo a sus oyentes \"Arrepentíos, y bautícese cada uno de vosotros\". La siguiente ruta lee más."
+     ],
+     "apply": "¿He sido sumergido en el bautismo? Si no, ¿qué lo impide?"
+    },
+    {
+     "question": "¿En qué perseveraban los primeros creyentes, y qué guarda al que sigue a Jesús?",
+     "facts": [
+      "\"si alguno de vosotros tiene falta de sabiduría, demándela á Dios\".",
+      "El Señor \"os confirmará y guardará del mal\"."
+     ],
+     "apply": "¿Quién puede caminar conmigo esta semana?"
+    }
+   ],
+   "remember": [
+    "\"la dádiva de Dios es vida eterna\"",
+    "\"Cristo murió por nosotros\"",
+    "\"arrepentíos, y creed al evangelio\"",
+    "\"Arrepentíos, y bautícese\"",
+    "\"demándela á Dios\""
+   ]
+  },
   "de": {
    "title": "Gib Yeshua dein Leben",
    "share": "Was es heißt, Yeshua dein Leben zu geben, die Schritte der Bibel und Gebete für den Anfang.",

@@ -417,5 +417,115 @@
    "ETH",
    "BSB"
   ]
+ },
+ "i18n": {
+  "es": {
+   "title": "Una Biblia en su mano",
+   "share": "Para quienes reparten Biblias: cinco pasos sobre lo que pasa cuando la palabra de Dios llega a una mano.",
+   "opening_question": "Pones una Biblia en la mano de alguien y se va. ¿Qué dicen las Escrituras que es tu parte, y cuál es la parte de Dios?",
+   "steps": [
+    {
+     "question": "Felipe preguntó: \"¿entiendes lo que lees?\" ¿Qué respondió el hombre, y qué hizo Felipe después?",
+     "facts": [
+      "El hombre leía al profeta Isaías y preguntó cómo podría entender, \"si alguno no me enseñare\".",
+      "Felipe comenzó desde esa escritura y \"le anunció el evangelio de Jesús\"."
+     ],
+     "intro": "Esta ruta es para quien entrega la Biblia.",
+     "apply": "¿A quién me acercaré, y me quedaré cuando empiecen las preguntas?"
+    },
+    {
+     "question": "Se halló el libro de la ley y se leyó al rey. ¿Qué hizo él al oírlo?",
+     "facts": [
+      "Hilcías dijo: \"El libro de la ley he hallado en la casa de Jehová\".",
+      "Cuando el rey oyó las palabras, \"rasgó sus vestidos\"."
+     ],
+     "apply": "¿Puedo dar la palabra sin necesidad de ver lo que hace?"
+    },
+    {
+     "question": "¿Quién tuvo fe antes que Timoteo, y qué había sabido él desde la niñez?",
+     "facts": [
+      "Pablo nombra a su abuela Loida y a su madre Eunice.",
+      "Desde niño Timoteo conocía \"las Sagradas Escrituras\"."
+     ],
+     "apply": "¿A la familia de quién podrá llegar una sola Biblia dentro de muchos años?"
+    },
+    {
+     "question": "¿Qué dice Dios que hará su palabra, y qué no sabe el sembrador?",
+     "facts": [
+      "Dios dice que su palabra \"no volverá á mí vacía\".",
+      "La semilla crece \"como él no sabe\"."
+     ],
+     "apply": "¿Qué resultado intento controlar que le pertenece a Dios?"
+    },
+    {
+     "question": "¿Cómo viene la fe, y por qué alguien tiene que ser enviado?",
+     "facts": [
+      "Pablo pregunta: \"¿y cómo oirán sin haber quien les predique?\"",
+      "Pablo concluye que \"la fe es por el oir\"."
+     ],
+     "apply": "¿Estoy dispuesto a ser enviado esta semana?"
+    }
+   ],
+   "remember": [
+    "\"¿entiendes lo que lees?\"",
+    "Desde niño has sabido \"las Sagradas Escrituras\"",
+    "\"no volverá á mí vacía\"",
+    "\"la fe es por el oir\""
+   ]
+  },
+  "de": {
+   "title": "Eine Bibel in ihrer Hand",
+   "share": "Für alle, die Bibeln weitergeben: fünf Schritte darüber, was geschieht, wenn Gottes Wort jemanden erreicht.",
+   "opening_question": "Du gibst jemandem eine Bibel in die Hand, und er geht weiter. Was sagt die Schrift: Was ist dein Teil, und was ist Gottes Teil?",
+   "steps": [
+    {
+     "question": "Philippus fragte: \"Verstehst du auch, was du liesest?\" Was antwortete der Mann, und was tat Philippus dann?",
+     "facts": [
+      "Der Mann las den Propheten Jesaja und fragte, wie er es könne, \"so mich nicht jemand anleitet\".",
+      "Philippus fing bei derselben Schrift an und \"predigte ihm das Evangelium von Jesu\"."
+     ],
+     "intro": "Dieser Pfad ist für den, der die Bibel weitergibt.",
+     "apply": "Auf wen werde ich zugehen, und bleibe ich, wenn die Fragen anfangen?"
+    },
+    {
+     "question": "Das Gesetzbuch wurde gefunden und dem König vorgelesen. Was tat er, als er es hörte?",
+     "facts": [
+      "Hilkia sagte: \"Ich habe das Gesetzbuch gefunden im Hause des HERRN\".",
+      "Als der König die Worte hörte, \"zerriß er seine Kleider\"."
+     ],
+     "apply": "Kann ich das Wort weggeben, ohne sehen zu müssen, was es bewirkt?"
+    },
+    {
+     "question": "Wer hatte den Glauben vor Timotheus, und was kannte er von Kind auf?",
+     "facts": [
+      "Paulus nennt seine Großmutter Lois und seine Mutter Eunike.",
+      "Von Kind auf kannte Timotheus \"die heilige Schrift\"."
+     ],
+     "apply": "Wessen Familie könnte eine einzige Bibel in vielen Jahren erreichen?"
+    },
+    {
+     "question": "Was sagt Gott, was sein Wort tun wird, und was weiß der Sämann nicht?",
+     "facts": [
+      "Gott sagt, sein Wort \"soll nicht wieder zu mir leer kommen\".",
+      "Die Saat wächst, \"daß er's nicht weiß\"."
+     ],
+     "apply": "Welches Ergebnis will ich lenken, das Gott gehört?"
+    },
+    {
+     "question": "Wie kommt der Glaube, und warum muss jemand gesandt werden?",
+     "facts": [
+      "Paulus fragt: \"wie sollen sie aber hören ohne Prediger?\"",
+      "Paulus folgert: \"So kommt der Glaube aus der Predigt\"."
+     ],
+     "apply": "Bin ich bereit, mich diese Woche senden zu lassen?"
+    }
+   ],
+   "remember": [
+    "\"Verstehst du auch, was du liesest?\"",
+    "Von Kind auf kennst du \"die heilige Schrift\"",
+    "\"Es soll nicht wieder zu mir leer kommen\"",
+    "\"So kommt der Glaube aus der Predigt\""
+   ]
+  }
  }
 }
