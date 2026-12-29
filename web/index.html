@@ -2889,10 +2889,40 @@ $("#langBtn").onclick = () => {
   $("#langList").innerHTML = Object.entries(I18N_LANGS).map(([k, [f, n]]) => `<button class="btn${k === uiLang ? " on" : ""}" data-l="${k}">${f} ${n}</button>`).join("");
   $("#langSheet").hidden = false;
 };
-$("#langList").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(!b) return; setLang(b.dataset.l); $("#langSheet").hidden = true; });
+$("#langList").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if(!b) return; setLang(b.dataset.l); $("#langSheet").hidden = true; langBible(uiLang); });
 $("#langClose").onclick = () => { $("#langSheet").hidden = true; };
 $("#langSheet").addEventListener("click", e => { if(e.target.id === "langSheet") $("#langSheet").hidden = true; });
 setLang(uiLang);
+
+/* 🏳️ picking a language with the flag also opens a Bible in that language (not on a normal start: whoever chose
+   another Bible keeps it). A Bible is a few MB, so a message stays up until it is there. Going back to English
+   opens the English Bible that was open before. */
+const LANG_BIBLE = {en: "eng-kjv", de: "deu-luther1912", es: "spa-rv1909", fr: "fra-ostervald", pt: "por-almeida", zh: "chi-cuv-simp", ru: "rus-synodal", ko: "kor-korean"};
+const LANG_NAME = {en: "English", de: "German", es: "Spanish", fr: "French", pt: "Portuguese", zh: "Chinese", ru: "Russian", ko: "Korean"};
+let langTurn = 0;
+async function langBible(l){
+  const turn = ++langTurn, old = $("#langWait"); if(old) old.remove();
+  const from = catalog.find(c => c.id === place.bible); if(!from) return;
+  if(from.language.startsWith(LANG_NAME[l])){ if(bible && $("#rtext .progress")) render(); return; }   // already in that language
+  if(from.language.startsWith("English")) store.set("enBible", from.id);
+  const want = (l === "en" && store.get("enBible", null)) || LANG_BIBLE[l];
+  if(!catalog.some(c => c.id === want)) return;
+  const was = place.bible, wait = document.createElement("div");
+  wait.className = "toast"; wait.id = "langWait"; wait.setAttribute("role", "status");
+  wait.textContent = tr("Loading the Bible. This takes a moment…"); document.body.appendChild(wait);
+  sayStop();
+  $("#rtext").innerHTML = `<div class="notice">${esc(tr("Loading the Bible. This takes a moment…"))}<div class="progress"><i></i></div></div>`;
+  const stale = () => turn !== langTurn || place.bible !== was;   // another language or Bible was picked meanwhile
+  try{
+    await loadBible(want);
+    if(stale()) return;
+    await useBible(want, true); render(); toast(tr(bible.name + " is ready"));
+  }catch(e){
+    if(stale()) return;
+    if(bible) render();
+    toast(tr(e.message || "Couldn't open it. Check the internet connection."));
+  }finally{ if(turn === langTurn) wait.remove(); }
+}
 
 /* a Bible that would not download: say so plainly and offer a way on */
 function bibleFailed(id, e){
