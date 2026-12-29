@@ -1,0 +1,378 @@
+{
+ "id": "giving-your-life-to-yeshua",
+ "title": "Giving your life to Yeshua",
+ "category": "Foundations",
+ "anim": {
+  "kind": "light",
+  "x": 50,
+  "y": 34,
+  "s": 30
+ },
+ "share": "What it means to give your life to Yeshua, the steps the Bible shows, and prayers to begin with.",
+ "opening_question": "What does it mean to give your life to Yeshua, and what do the Scriptures say to do?",
+ "required_refs": [
+  "Romans 3:23",
+  "Romans 6:23",
+  "Romans 5:8",
+  "Mark 1:15",
+  "Romans 10:9-10",
+  "Acts 2:38",
+  "Acts 2:42",
+  "Luke 9:23",
+  "Ephesians 2:8-9"
+ ],
+ "words": [],
+ "show": 8,
+ "steps": [
+  {
+   "intro": "Giving your life to Yeshua means turning to him, trusting him to save you, and following him as Lord.",
+   "question": "What do all people have in common, and what are the wages and the gift?",
+   "apply": "Where do I need forgiveness?",
+   "refs": [
+    "Romans 3:23",
+    "Romans 6:23"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"all have sinned, and come short of the glory of God\"",
+     "refs": [
+      "Romans 3:23"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did God do while we were still sinners, and how are we saved?",
+   "apply": "You do not clean yourself up first.",
+   "refs": [
+    "Romans 5:8",
+    "Ephesians 2:8-9",
+    "John 3:16"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "We are saved by grace through faith, \"not of works, lest any man should boast\".",
+     "refs": [
+      "Ephesians 2:9"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did Yeshua call people to do, and what happens when we confess our sins?",
+   "apply": "What am I ready to turn from?",
+   "refs": [
+    "Mark 1:15",
+    "1 John 1:9",
+    "Luke 9:23",
+    "Luke 14:28"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "To repent is to turn: away from sin and toward God.",
+     "refs": [
+      "Mark 1:15"
+     ]
+    },
+    {
+     "text": "Yeshua told people to count the cost before building.",
+     "refs": [
+      "Luke 14:28"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What do we say with the mouth and believe in the heart?",
+   "apply": "Who will I tell?",
+   "refs": [
+    "Romans 10:9-10",
+    "Luke 18:13",
+    "Luke 23:42-43"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "The Bible does not give one set prayer for this. A tax collector prayed \"God be merciful to me a sinner\", and a dying man asked \"remember me\".",
+     "refs": [
+      "Luke 18:13",
+      "Luke 23:42"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "When the people asked what to do, what did Peter answer?",
+   "apply": "Have I been immersed? If not, what stands in the way?",
+   "refs": [
+    "Acts 2:37-41"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Churches explain differently how baptism relates to being saved. Peter told his hearers to \"Repent, and be baptized\". The next study path reads more.",
+     "refs": [
+      "Acts 2:38"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What did the first believers continue in, and what keeps a follower?",
+   "apply": "Who can walk with me this week?",
+   "refs": [
+    "Acts 2:42",
+    "Hebrews 10:24-25",
+    "John 10:27-28",
+    "James 1:5",
+    "2 Thessalonians 3:3"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"If any of you lack wisdom, let him ask of God\".",
+     "refs": [
+      "James 1:5"
+     ]
+    },
+    {
+     "text": "The Lord \"shall stablish you, and keep you from evil\".",
+     "refs": [
+      "2 Thessalonians 3:3"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"the gift of God is eternal life\"",
+   "refs": [
+    "Romans 6:23"
+   ]
+  },
+  {
+   "text": "\"Christ died for us\"",
+   "refs": [
+    "Romans 5:8"
+   ]
+  },
+  {
+   "text": "\"repent ye, and believe the gospel\"",
+   "refs": [
+    "Mark 1:15"
+   ]
+  },
+  {
+   "text": "\"Repent, and be baptized\"",
+   "refs": [
+    "Acts 2:38"
+   ]
+  },
+  {
+   "text": "\"let him ask of God\"",
+   "refs": [
+    "James 1:5"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In Romans 3:23, who has sinned?",
+   "type": "multiple_choice",
+   "options": [
+    "All",
+    "Only the Gentiles",
+    "Only the rich",
+    "Only a few"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Romans 3:23"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "all"
+   }
+  },
+  {
+   "q": "In Romans 6:23, what is the gift of God?",
+   "type": "multiple_choice",
+   "options": [
+    "Eternal life",
+    "Long life",
+    "Riches",
+    "Wisdom"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Romans 6:23"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "eternal"
+   }
+  },
+  {
+   "q": "Fill in the word: \"while we were yet ___, Christ died for us\"",
+   "type": "fill_word",
+   "ref": "Romans 5:8",
+   "bible": "KJV",
+   "word": "sinners"
+  },
+  {
+   "q": "Fill in the word: \"For by ___ are ye saved through faith\"",
+   "type": "fill_word",
+   "ref": "Ephesians 2:8",
+   "bible": "KJV",
+   "word": "grace"
+  },
+  {
+   "q": "Which verse says \"repent ye, and believe the gospel\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Mark 1:15"
+   ]
+  },
+  {
+   "q": "Which verse says \"If we confess our sins, he is faithful and just\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "1 John 1:9"
+   ]
+  },
+  {
+   "q": "In Romans 10:9, what must the heart believe?",
+   "type": "multiple_choice",
+   "options": [
+    "That God raised him from the dead",
+    "That good works save",
+    "That the temple will stand",
+    "That no one sins"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Romans 10:9"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "raised"
+   }
+  },
+  {
+   "q": "Which verse says \"God be merciful to me a sinner\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Luke 18:13"
+   ]
+  },
+  {
+   "q": "Which verse says \"Repent, and be baptized every one of you\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Acts 2:38"
+   ]
+  },
+  {
+   "q": "In James 1:5, what should someone who lacks wisdom do?",
+   "type": "multiple_choice",
+   "options": [
+    "Ask of God",
+    "Wait",
+    "Ask the king",
+    "Give up"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "James 1:5"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "ask"
+   }
+  },
+  {
+   "q": "Which verse says \"My sheep hear my voice\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "John 10:27"
+   ]
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "OpenBible cross-references",
+  "Matthew Henry"
+ ]
+}

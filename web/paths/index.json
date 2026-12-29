@@ -1,5 +1,58 @@
 [
  {
+  "id": "giving-your-life-to-yeshua",
+  "title": "Giving your life to Yeshua",
+  "category": "Foundations",
+  "image": "img/giving-your-life-to-yeshua.jpg",
+  "opening_question": "What does it mean to give your life to Yeshua, and what do the Scriptures say to do?",
+  "share": "What it means to give your life to Yeshua, the steps the Bible shows, and prayers to begin with.",
+  "steps": 6,
+  "step_questions": [
+   "What do all people have in common, and what are the wages and the gift?",
+   "What did God do while we were still sinners, and how are we saved?",
+   "What did Yeshua call people to do, and what happens when we confess our sins?",
+   "What do we say with the mouth and believe in the heart?",
+   "When the people asked what to do, what did Peter answer?",
+   "What did the first believers continue in, and what keeps a follower?"
+  ],
+  "books": [
+   "1 John",
+   "2 Thessalonians",
+   "Acts",
+   "Ephesians",
+   "Hebrews",
+   "James",
+   "John",
+   "Luke",
+   "Mark",
+   "Romans"
+  ],
+  "show": 8,
+  "verses": 27,
+  "minutes": 35,
+  "anim": {
+   "kind": "light",
+   "x": 50,
+   "y": 34,
+   "s": 30
+  },
+  "i18n": {
+   "de": {
+    "title": "Gib Yeshua dein Leben",
+    "opening_question": "Was heißt es, Yeshua dein Leben zu geben, und was sagt die Schrift, was wir tun sollen?",
+    "share": "Was es heißt, Yeshua dein Leben zu geben, die Schritte der Bibel und Gebete für den Anfang.",
+    "step_questions": [
+     "Was haben alle Menschen gemeinsam, und was sind der Sold und die Gabe?",
+     "Was hat Gott getan, als wir noch Sünder waren, und wie werden wir gerettet?",
+     "Wozu rief Yeshua die Menschen, und was geschieht, wenn wir unsere Sünden bekennen?",
+     "Was bekennen wir mit dem Mund und glauben wir im Herzen?",
+     "Als die Leute fragten, was sie tun sollten, was antwortete Petrus?",
+     "Worin blieben die ersten Gläubigen, und was bewahrt einen Nachfolger?"
+    ]
+   }
+  }
+ },
+ {
   "id": "baptism",
   "title": "Baptism: what it is and who it is for",
   "category": "Foundations",
