@@ -37,6 +37,19 @@
    "s": 30
   },
   "i18n": {
+   "es": {
+    "title": "Entrega tu vida a Yeshua",
+    "opening_question": "¿Qué significa entregar tu vida a Yeshua, y qué dicen las Escrituras que hagamos?",
+    "share": "Qué significa entregar tu vida a Yeshua, los pasos que muestra la Biblia y oraciones para comenzar.",
+    "step_questions": [
+     "¿Qué tienen en común todas las personas, y cuál es la paga y cuál la dádiva?",
+     "¿Qué hizo Dios cuando aún éramos pecadores, y cómo somos salvos?",
+     "¿A qué llamó Yeshua a la gente, y qué pasa cuando confesamos nuestros pecados?",
+     "¿Qué decimos con la boca y creemos en el corazón?",
+     "Cuando la gente preguntó qué hacer, ¿qué respondió Pedro?",
+     "¿En qué perseveraban los primeros creyentes, y qué guarda al que sigue a Jesús?"
+    ]
+   },
    "de": {
     "title": "Gib Yeshua dein Leben",
     "opening_question": "Was heißt es, Yeshua dein Leben zu geben, und was sagt die Schrift, was wir tun sollen?",
@@ -161,6 +174,32 @@
    "x": 50,
    "y": 40,
    "s": 30
+  },
+  "i18n": {
+   "es": {
+    "title": "Una Biblia en su mano",
+    "opening_question": "Pones una Biblia en la mano de alguien y se va. ¿Qué dicen las Escrituras que es tu parte, y cuál es la parte de Dios?",
+    "share": "Para quienes reparten Biblias: cinco pasos sobre lo que pasa cuando la palabra de Dios llega a una mano.",
+    "step_questions": [
+     "Felipe preguntó: \"¿entiendes lo que lees?\" ¿Qué respondió el hombre, y qué hizo Felipe después?",
+     "Se halló el libro de la ley y se leyó al rey. ¿Qué hizo él al oírlo?",
+     "¿Quién tuvo fe antes que Timoteo, y qué había sabido él desde la niñez?",
+     "¿Qué dice Dios que hará su palabra, y qué no sabe el sembrador?",
+     "¿Cómo viene la fe, y por qué alguien tiene que ser enviado?"
+    ]
+   },
+   "de": {
+    "title": "Eine Bibel in ihrer Hand",
+    "opening_question": "Du gibst jemandem eine Bibel in die Hand, und er geht weiter. Was sagt die Schrift: Was ist dein Teil, und was ist Gottes Teil?",
+    "share": "Für alle, die Bibeln weitergeben: fünf Schritte darüber, was geschieht, wenn Gottes Wort jemanden erreicht.",
+    "step_questions": [
+     "Philippus fragte: \"Verstehst du auch, was du liesest?\" Was antwortete der Mann, und was tat Philippus dann?",
+     "Das Gesetzbuch wurde gefunden und dem König vorgelesen. Was tat er, als er es hörte?",
+     "Wer hatte den Glauben vor Timotheus, und was kannte er von Kind auf?",
+     "Was sagt Gott, was sein Wort tun wird, und was weiß der Sämann nicht?",
+     "Wie kommt der Glaube, und warum muss jemand gesandt werden?"
+    ]
+   }
   }
  },
  {
@@ -204,6 +243,36 @@
   },
   "anim": {
    "kind": "light"
+  },
+  "i18n": {
+   "es": {
+    "title": "Daniel 1: propuso en su corazón",
+    "opening_question": "Cuatro jóvenes de Judá fueron llevados a Babilonia y les ofrecieron la comida del rey, un idioma nuevo y nombres nuevos. Daniel propuso en su corazón no contaminarse. ¿Qué hizo, por qué resultó, y cómo vivimos con fidelidad en nuestra propia Babilonia?",
+    "share": "Daniel 1: cuatro jóvenes en Babilonia, la mesa de un rey y un corazón decidido de antemano. Siete pasos.",
+    "step_questions": [
+     "¿Quién vino contra Jerusalén, y en el reinado de quién? ¿Qué entregó el Señor en su mano, y adónde fueron los vasos de la casa de Dios?",
+     "¿Qué había dicho Isaías a Ezequías sobre sus hijos, y qué dijo Jeremías sobre cuánto tiempo servirían las naciones a Babilonia?",
+     "¿A quiénes quería el rey, y qué quería que les enseñaran? ¿Qué nombres nuevos recibieron los cuatro jóvenes?",
+     "¿Qué propuso Daniel en su corazón? ¿Qué pidió al príncipe de los eunucos, y qué temía este?",
+     "¿Qué prueba propuso Daniel, y por cuánto tiempo? ¿Qué comieron y bebieron, y qué mostraron los diez días?",
+     "¿Quién dio a los cuatro su conocimiento? ¿Qué entendía Daniel, y qué halló el rey cuando habló con ellos?",
+     "Para vivirlo: ¿qué dijo el Señor a los cautivos en Babilonia que hicieran? ¿Qué dice Pablo sobre este siglo, y qué dice Pedro sobre nuestra conversación entre los gentiles?"
+    ]
+   },
+   "de": {
+    "title": "Daniel 1: in seinem Herzen vorgenommen",
+    "opening_question": "Vier junge Männer aus Juda wurden nach Babel gebracht und bekamen die Speise des Königs, eine neue Sprache und neue Namen angeboten. Daniel nahm sich in seinem Herzen vor, sich nicht zu verunreinigen. Was tat er, warum gelang es, und wie leben wir treu in unserem eigenen Babel?",
+    "share": "Daniel 1: vier junge Männer in Babel, der Tisch des Königs und ein Herz, das sich vorher entschieden hat. Sieben Schritte.",
+    "step_questions": [
+     "Wer zog gegen Jerusalem, und unter welchem König? Was gab der Herr in seine Hand, und wohin kamen die Gefäße aus Gottes Haus?",
+     "Was hatte Jesaja Hiskia über seine Söhne gesagt, und was sagte Jeremia darüber, wie lange die Völker Babel dienen sollten?",
+     "Wen wollte der König haben, und was sollten sie lernen? Welche neuen Namen bekamen die vier jungen Männer?",
+     "Was nahm sich Daniel in seinem Herzen vor? Worum bat er den obersten Kämmerer, und was fürchtete dieser?",
+     "Welche Probe schlug Daniel vor, und wie lange? Was aßen und tranken sie, und was zeigten die zehn Tage?",
+     "Wer gab den vieren ihr Wissen? Was verstand Daniel, und was fand der König, als er mit ihnen redete?",
+     "Ins Leben: Was sagte der Herr den Gefangenen in Babel, was sie tun sollten? Was sagt Paulus über die Welt, und was sagt Petrus über unseren Wandel unter den Heiden?"
+    ]
+   }
   }
  },
  {
