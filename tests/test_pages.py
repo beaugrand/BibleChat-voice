@@ -273,6 +273,22 @@ class LanguagesTest(unittest.TestCase):
             self.assertEqual(len(v), len(order), k)
             self.assertTrue(all(isinstance(x, str) and x for x in v), k)
 
+    def test_german_and_spanish_only_lines_and_home_cards(self):
+        import json, re
+        src = read(os.path.join(ROOT, "web", "i18n.js"))
+        order = json.loads(re.search(r"const I18N_ORDER = (\[[^\]]*\]);", src).group(1))
+        self.assertEqual(order[:2], ["de", "es"])
+        def table(name):
+            i = src.index("const %s = {" % name) + len("const %s = " % name)
+            return json.loads(re.sub(r",\s*}$", "}", src[i:src.index("\n};", i) + 2]))
+        short, full = table("I18N_DE_ES"), table("I18N")
+        for k, v in short.items():
+            self.assertEqual(len(v), 2, k)
+            self.assertTrue(all(v), k)
+        for c in json.loads(read(os.path.join(ROOT, "web", "feed.json")))["cards"]:   # every Home card reads in German and Spanish
+            for text in (c["title"], c["text"], c["action"]["label"]):
+                self.assertTrue(text in short or text in full, text)
+
     def test_phone_has_language_flag_and_book_names(self):
         s = read(PAGES[0])
         for part in ('id="langBtn"', 'src="i18n.js"', "function setLang", "const bName"):
