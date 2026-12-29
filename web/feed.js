@@ -154,6 +154,15 @@ const BCFeed = (() => {
       <div class="fd-btns"><button type="button" class="btn primary" data-act="top">${esc(T("↑ Back to Tap and talk"))}</button></div>`;
     slide(el); host.insertBefore(el, sentinel);
   }
+  /* the Bible was changed: give the verse cards already on the page that Bible's words */
+  function refreshVerses(){
+    for(const key in verseKeys){
+      const v = verseKeys[key], t = A.verse(v.ref); if(!t) continue;
+      const b = host.querySelector(`[data-act="read"][data-i="${key.replace(/"/g, '\\"')}"]`), el = b && b.closest("article"); if(!el) continue;
+      v.text = t.text; v.label = t.label;
+      el.querySelector("blockquote").textContent = t.text; el.querySelector(".fd-ref").textContent = t.label;
+    }
+  }
   function nudge(dir){
     const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     host.scrollBy({left: dir * Math.max(200, host.clientWidth * 0.88), behavior: calm ? "auto" : "smooth"});
@@ -231,6 +240,6 @@ const BCFeed = (() => {
       }else{ while(!finished && count < MAX_CARDS) more(); }
     }).catch(() => { started = false; });
   }
-  return {mount, ready, nudge, excerpt, makeStream, seedOf, rng, shuffle, verseItems, PATTERN, MAX_CARDS, BATCH};
+  return {mount, ready, refreshVerses, nudge, excerpt, makeStream, seedOf, rng, shuffle, verseItems, PATTERN, MAX_CARDS, BATCH};
 })();
 if(typeof module !== "undefined") module.exports = BCFeed;

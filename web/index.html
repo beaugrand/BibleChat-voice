@@ -968,6 +968,7 @@ addEventListener("scroll", () => {
 function homeWhere(){
   $("#homeWhere").innerHTML = bible ? `<span>Continue reading:</span> <b>${esc(bName(place.book))} ${place.ch}</b> · ${esc(bibleAbbr())}` : "";
   votdShow();
+  if(bible) BCFeed.refreshVerses();   // verse cards already drawn follow the Bible that is open now
   if(bible) BCFeed.ready();   // 📱 the deck starts once the Bible is open (its verse cards need it)
   BCPrayers.todayCard($("#prayToday"));   // 🙏 today's prayer, drawn from the verse of the day when the library has one
   BCNews.card($("#newsCard"), {openVerse: (book, ch, v) => openAnywhere(book, ch, v, false), askAI: t => askAI(t)});   // 📰 In the news
@@ -2916,7 +2917,7 @@ async function langBible(l){
   try{
     await loadBible(want);
     if(stale()) return;
-    await useBible(want, true); render(); toast(tr(bible.name + " is ready"));
+    await useBible(want, true); render(); if(tab === "home") homeWhere(); toast(tr(bible.name + " is ready"));
   }catch(e){
     if(stale()) return;
     if(bible) render();
