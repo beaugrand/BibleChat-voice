@@ -553,6 +553,7 @@ const I18N = {
 "Listen": ["Vorlesen", "Escuchar", "Écouter", "Ouvir", "朗读", "Слушать", "듣기"],
 "Copy": ["Kopieren", "Copiar", "Copier", "Copiar", "复制", "Копировать", "복사"],
 "Stop": ["Stopp", "Detener", "Arrêter", "Parar", "停止", "Стоп", "정지"],
+"Book page": ["Buchseite", "Página del libro", "Page du livre", "Página do livro", "书页", "Страница книги", "책 쪽"],
 "All prayers": ["Alle Gebete", "Todas las oraciones", "Toutes les prières", "Todas as orações", "全部祷告", "Все молитвы", "모든 기도문"],
 "Find a prayer": ["Gebet suchen", "Buscar una oración", "Chercher une prière", "Procurar uma oração", "查找祷告", "Найти молитву", "기도문 찾기"],
 "Find a prayer: fear, sleep, children, Psalm 91…": ["Gebet suchen: Angst, Schlaf, Kinder, Psalm 91…", "Buscar: miedo, sueño, hijos, Salmo 91…", "Chercher : peur, sommeil, enfants, Psaume 91…", "Procurar: medo, sono, filhos, Salmo 91…", "查找：恐惧、睡眠、孩子、诗篇 91…", "Найти: страх, сон, дети, Псалом 91…", "찾기: 두려움, 잠, 자녀, 시편 91…"],
