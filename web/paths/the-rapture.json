@@ -77,9 +77,11 @@
      ]
     },
     {
-     "text": "The same Greek word harpazo is used when \"the Spirit of the Lord caught away Philip\", when Paul knew a man \"caught up to the third heaven\", and when the woman's child \"was caught up unto God\".",
+     "text": "The same Greek word harpazo is used when \"the Spirit of the Lord caught away Philip\", when Paul knew a man \"caught up to the third heaven\", and when the woman's child \"was caught up unto God\". The word alone does not mean a rapture: Philip was carried to another place and went on living on earth. He was found at Azotus, and Acts 21:8 has him still in Caesarea.",
      "refs": [
       "Acts 8:39",
+      "Acts 8:40",
+      "Acts 21:8",
       "2 Corinthians 12:2",
       "Revelation 12:5"
      ],
@@ -1161,7 +1163,7 @@
  },
  "built_from": {
   "file": "packaging/paths/the-rapture.json",
-  "sha": "3acc8eb406422704",
+  "sha": "1d1647e766e40473",
   "checked_in": [
    "KJV",
    "ETH",

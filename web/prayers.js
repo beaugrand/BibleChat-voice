@@ -235,14 +235,19 @@ const BCPrayers = (() => {
       <p class="pv-small">${esc(T(d.about))}</p>`, false);
     wireListBar(d);
   }
+  /* 📖 the page in the printed book "Walking with Yeshua" (web/bookpages.json); nothing shows where there is no page */
+  let BOOKP = null;
+  const bookPages = base => BOOKP ? Promise.resolve(BOOKP) : fetch(base.replace(/paths\/$/, "") + "bookpages.json").then(r => r.ok ? r.json() : null).then(d => (BOOKP = d)).catch(() => null);
   async function showPrayer(id, opts){
     const d = await load(), p = d.byId[id];
     if(!p){ frame("🙏 " + T("Prayers"), `<p class="pv-err">${esc(T("That prayer isn't in this version of BibleChat."))}</p>`, true); S.back = null; return; }
     S.view = "prayer"; S.id = id; if(opts && "back" in opts) S.back = opts.back;
+    const bp = await bookPages(A.base), pg = !p.mine && bp && bp.prayers[p.id];
     const arrived = S.arrived; S.arrived = false;
     const c = cat(p.category), more = (opts && opts.more) || d.prayers.filter(x => x.category === p.category && x !== p).slice(0, 6);
     const pathId = p.paths ? p.paths[0] : p.after, pathTitle = pathId && P.pathTitle ? P.pathTitle(pathId) : "";   // a closing prayer, or a 🪔 watching prayer, links back to its path
     frame(p.title, `<div class="pr-cat">${c.icon} ${esc(T(c.name))}${p.by ? ` · <span class="pvx">${esc(p.by)}</span>` : ""}${pathTitle ? ` · <a href="#" class="pr-path" data-path="${esc(pathId)}">📜 <span class="pvx">${esc(pathTitle)}</span></a>` : ""}</div>
+      ${pg ? `<p class="pv-small">📖 <b>${esc(T("Book page"))} ${pg}</b> · Walking with Yeshua</p>` : ""}
       ${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared this prayer with you."))}</b> ${esc(T("Pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}
       ${opts && opts.intro ? `<p class="pv-lead">${esc(opts.intro)}</p>` : ""}
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
@@ -546,6 +551,8 @@ const BCPrayers = (() => {
     h = BCPaths.cleanHash ? BCPaths.cleanHash(h) : String(h || "");
     const m = /^#\/prayers?(?:\/([a-z0-9-]+))?/.exec(h); if(!m) return false;
     let id = m[1] || null;
+    if(id && id.startsWith("group-")){ const d = await load().catch(() => null), c = id.slice(6);   // a QR code in the book: one group of prayers
+      if(d && d.categories.some(x => x.id === c)){ S.cat = c; S.q = ""; } id = null; }
     try{ const d = await load(); if(id && !d.byId[id]) id = null; }catch(e){}
     S.arrived = true; await open(id); return true;
   }
