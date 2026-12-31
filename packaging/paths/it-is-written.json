@@ -1,0 +1,437 @@
+{
+ "id": "it-is-written",
+ "title": "It Is Written",
+ "category": "Foundations",
+ "anim": {
+  "kind": "light",
+  "x": 50,
+  "y": 34,
+  "s": 30
+ },
+ "share": "Verses to answer fear, guilt, weakness and temptation with what is written.",
+ "opening_question": "When fear, guilt or temptation speaks, what is written?",
+ "required_refs": [
+  "Matthew 4:4",
+  "2 Timothy 1:7",
+  "Isaiah 54:17",
+  "Genesis 50:20",
+  "Hebrews 13:5-6",
+  "Matthew 17:20",
+  "Ephesians 1:7",
+  "Isaiah 53:5",
+  "Hebrews 10:14",
+  "Romans 8:37",
+  "1 John 3:1-3",
+  "Genesis 1:26",
+  "Luke 1:37",
+  "Philippians 4:13",
+  "2 Corinthians 12:9",
+  "1 Corinthians 10:13",
+  "John 14:26",
+  "Galatians 5:22-23"
+ ],
+ "words": [],
+ "show": 8,
+ "steps": [
+  {
+   "intro": "Each step takes a hard day and reads what is written. Read the verses around each line, too.",
+   "question": "How did Yeshua answer when he was tempted?",
+   "apply": "Which verse will I answer with today?",
+   "refs": [
+    "Matthew 4:1-4"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Yeshua answered with \"It is written\", quoting Deuteronomy 8:3.",
+     "refs": [
+      "Matthew 4:4",
+      "Deuteronomy 8:3"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What has God given us instead of fear, and what does he say about weapons formed against his servants?",
+   "apply": "What am I afraid of today?",
+   "refs": [
+    "2 Timothy 1:7",
+    "Isaiah 54:17"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Isaiah 54 speaks first to Zion, and calls this \"the heritage of the servants of the Lord\".",
+     "refs": [
+      "Isaiah 54:17"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What can God do with evil meant against us, and what has he promised never to do?",
+   "apply": "Where do I need to trust that God has not left me?",
+   "refs": [
+    "Genesis 50:20",
+    "Hebrews 13:5-6"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Joseph says this to the brothers who sold him: \"ye thought evil against me\".",
+     "refs": [
+      "Genesis 50:20"
+     ]
+    },
+    {
+     "text": "In Hebrews the promise comes with a warning against covetousness, the love of money.",
+     "refs": [
+      "Hebrews 13:5"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How much faith did Yeshua speak of, and what is impossible with God?",
+   "apply": "What mountain am I facing?",
+   "refs": [
+    "Matthew 17:20",
+    "Luke 1:37"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Yeshua said this after his disciples could not heal a boy.",
+     "refs": [
+      "Matthew 17:16",
+      "Matthew 17:20"
+     ]
+    },
+    {
+     "text": "The angel said this to Mary about the births God had promised.",
+     "refs": [
+      "Luke 1:36-37"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "How are we forgiven, and what has Messiah's one offering done?",
+   "apply": "What have I asked forgiveness for and still carry?",
+   "refs": [
+    "Ephesians 1:7",
+    "Isaiah 53:5",
+    "Hebrews 10:14"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Hebrews says \"perfected for ever\" and, in the same verse, \"them that are sanctified\".",
+     "refs": [
+      "Hebrews 10:14"
+     ]
+    },
+    {
+     "text": "Peter quotes Isaiah's line about healing when he writes of sins.",
+     "refs": [
+      "1 Peter 2:24",
+      "Isaiah 53:5"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Whose image are we made in, and what does God call those who are his?",
+   "apply": "Do I see myself and others this way?",
+   "refs": [
+    "Genesis 1:26",
+    "1 John 3:1-3",
+    "Romans 8:37"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "Genesis speaks of all mankind made in God's image. John writes of being called \"the sons of God\".",
+     "refs": [
+      "Genesis 1:26",
+      "1 John 3:1"
+     ]
+    },
+    {
+     "text": "Paul says \"more than conquerors through him that loved us\".",
+     "refs": [
+      "Romans 8:37"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Where did Paul find strength, both when full and when in need?",
+   "apply": "Which weakness can I bring to him?",
+   "refs": [
+    "Philippians 4:11-13",
+    "2 Corinthians 12:9"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "\"I can do all things\" comes right after Paul speaks of being content when full and when hungry.",
+     "refs": [
+      "Philippians 4:12-13"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What does God provide in temptation, whom did he send, and what grows from the Spirit?",
+   "apply": "Where is my way of escape, and which fruit do I need?",
+   "refs": [
+    "1 Corinthians 10:13",
+    "John 14:26",
+    "Galatians 5:22-23"
+   ],
+   "look_closer": {
+    "strongs": [],
+    "xref_top": 5
+   },
+   "compare": [
+    "KJV",
+    "ETH",
+    "BSB"
+   ],
+   "notes": [
+    "henry"
+   ],
+   "facts": [
+    {
+     "text": "The promise is not that nothing is hard, but that God will \"make a way to escape\".",
+     "refs": [
+      "1 Corinthians 10:13"
+     ]
+    }
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "text": "\"It is written\"",
+   "refs": [
+    "Matthew 4:4"
+   ]
+  },
+  {
+   "text": "\"I will never leave thee, nor forsake thee\"",
+   "refs": [
+    "Hebrews 13:5"
+   ]
+  },
+  {
+   "text": "\"My grace is sufficient for thee\"",
+   "refs": [
+    "2 Corinthians 12:9"
+   ]
+  },
+  {
+   "text": "\"a way to escape\"",
+   "refs": [
+    "1 Corinthians 10:13"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In Matthew 4:4, what does man live by besides bread?",
+   "type": "multiple_choice",
+   "options": [
+    "Every word from the mouth of God",
+    "Hard work",
+    "Silver",
+    "Strength"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 4:4"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "word"
+   }
+  },
+  {
+   "q": "Fill in the word: \"God hath not given us the spirit of ___\"",
+   "type": "fill_word",
+   "ref": "2 Timothy 1:7",
+   "bible": "KJV",
+   "word": "fear"
+  },
+  {
+   "q": "Which verse says \"No weapon that is formed against thee shall prosper\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Isaiah 54:17"
+   ]
+  },
+  {
+   "q": "Which verse says \"God meant it unto good\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Genesis 50:20"
+   ]
+  },
+  {
+   "q": "In Matthew 17:20, faith is compared to a grain of what?",
+   "type": "multiple_choice",
+   "options": [
+    "Mustard seed",
+    "Wheat",
+    "Sand",
+    "Barley"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "Matthew 17:20"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "mustard"
+   }
+  },
+  {
+   "q": "Which verse says \"with God nothing shall be impossible\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Luke 1:37"
+   ]
+  },
+  {
+   "q": "Fill in the word: \"with his stripes we are ___\"",
+   "type": "fill_word",
+   "ref": "Isaiah 53:5",
+   "bible": "KJV",
+   "word": "healed"
+  },
+  {
+   "q": "Which verse says \"we are more than conquerors\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Romans 8:37"
+   ]
+  },
+  {
+   "q": "Fill in the word: \"My ___ is sufficient for thee\"",
+   "type": "fill_word",
+   "ref": "2 Corinthians 12:9",
+   "bible": "KJV",
+   "word": "grace"
+  },
+  {
+   "q": "In John 14:26, who will teach and bring things to remembrance?",
+   "type": "multiple_choice",
+   "options": [
+    "The Comforter",
+    "The scribes",
+    "The angels",
+    "The elders"
+   ],
+   "answer": 0,
+   "answer_refs": [
+    "John 14:26"
+   ],
+   "check": {
+    "bible": "KJV",
+    "word": "Comforter"
+   }
+  },
+  {
+   "q": "Which verse says \"love, joy, peace, longsuffering\"?",
+   "type": "find_the_verse",
+   "answer_refs": [
+    "Galatians 5:22"
+   ]
+  }
+ ],
+ "sources": [
+  "KJV",
+  "ETH",
+  "BSB",
+  "OpenBible cross-references",
+  "Matthew Henry"
+ ]
+}
