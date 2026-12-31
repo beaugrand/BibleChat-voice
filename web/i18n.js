@@ -9,6 +9,8 @@ const I18N_ORDER = ["de", "es", "fr", "pt", "zh", "ru", "ko"];
 const I18N_DE_ES = {
 "🤝 Be a part of BibleChat": ["🤝 Mach bei BibleChat mit", "🤝 Sé parte de BibleChat"],
 "Fundraiser: tap here for more information. You can find it any time in the ♥ Love tab.": ["Spendenaktion: Tippe hier für mehr. Du findest sie jederzeit unter ♥ Spenden.", "Recaudación: toca aquí para más información. La encuentras siempre en la pestaña ♥ Donar."],
+"New study path: It Is Written": ["Neuer Bibelpfad: Es steht geschrieben", "Nueva ruta de estudio: Escrito está"],
+"Verses to answer fear, guilt, weakness and temptation. Eight steps.": ["Verse als Antwort auf Angst, Schuld, Schwachheit und Versuchung. Acht Schritte.", "Versículos para responder al miedo, la culpa, la debilidad y la tentación. Ocho pasos."],
 "New study path: Giving your life to Yeshua": ["Neuer Bibelpfad: Gib Yeshua dein Leben", "Nueva ruta de estudio: Entrega tu vida a Yeshua"],
 "What it means, the steps the Bible shows, and prayers for guidance and protection.": ["Was das bedeutet, die Schritte, die die Bibel zeigt, und Gebete um Führung und Schutz.", "Qué significa, los pasos que muestra la Biblia y oraciones para pedir guía y protección."],
 "📜 Open the path": ["📜 Pfad öffnen", "📜 Abrir la ruta"],

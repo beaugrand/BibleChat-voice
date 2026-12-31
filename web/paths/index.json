@@ -1561,6 +1561,50 @@
   }
  },
  {
+  "id": "it-is-written",
+  "title": "It Is Written",
+  "category": "Foundations",
+  "image": "img/it-is-written.jpg",
+  "opening_question": "When fear, guilt or temptation speaks, what is written?",
+  "share": "Verses to answer fear, guilt, weakness and temptation with what is written.",
+  "steps": 8,
+  "step_questions": [
+   "How did Yeshua answer when he was tempted?",
+   "What has God given us instead of fear, and what does he say about weapons formed against his servants?",
+   "What can God do with evil meant against us, and what has he promised never to do?",
+   "How much faith did Yeshua speak of, and what is impossible with God?",
+   "How are we forgiven, and what has Messiah's one offering done?",
+   "Whose image are we made in, and what does God call those who are his?",
+   "Where did Paul find strength, both when full and when in need?",
+   "What does God provide in temptation, whom did he send, and what grows from the Spirit?"
+  ],
+  "books": [
+   "1 Corinthians",
+   "1 John",
+   "2 Corinthians",
+   "2 Timothy",
+   "Ephesians",
+   "Galatians",
+   "Genesis",
+   "Hebrews",
+   "Isaiah",
+   "John",
+   "Luke",
+   "Matthew",
+   "Philippians",
+   "Romans"
+  ],
+  "show": 8,
+  "verses": 27,
+  "minutes": 40,
+  "anim": {
+   "kind": "light",
+   "x": 50,
+   "y": 34,
+   "s": 30
+  }
+ },
+ {
   "id": "jesus-in-the-gospels",
   "title": "Jesus in the Gospels: who is He?",
   "category": "Foundations",
