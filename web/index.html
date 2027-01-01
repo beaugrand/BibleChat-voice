@@ -171,6 +171,7 @@ body.talking #player{display:none}
 #newFeature h3, #fmNews h3{margin:2px 0;font-size:16px}
 #newFeature p, #fmNews p{margin:0 0 6px;font-size:14px}
 #newFeature .btn, #fmNews .btn{font-size:14px;padding:6px 12px}
+#bookGet{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:0 auto 28px;text-align:center}#bookGet .btn{margin:3px}.bk-how{font-size:14px}
 #homeMore{box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:0 auto 24px}
 #homeMore .fd{border-radius:14px;margin:0 0 10px}
 #homeMore .fd[hidden]{display:none}
@@ -568,7 +569,16 @@ body.has-church #top .brand{display:none}
   </div>
     <!-- 🌈 the Cross-Reference Rainbow: tap the picture to see which verses point at each other (web/crossrefs.html) -->
     <a id="rainbowBelow" href="crossrefs.html" style="display:block;max-width:560px;width:calc(100% - 28px);margin:0 auto 20px;text-align:center;text-decoration:none;color:inherit"><img src="rainbow.jpg" width="1170" height="675" alt="A rainbow of arcs joining Bible chapters that point at each other" style="display:block;width:100%;height:auto;border-radius:14px"><b style="display:block;margin-top:6px">🌈 See how the verses point at each other</b></a>
-  <div id="homeMore"></div></section>
+  <div id="homeMore"></div>
+    <!-- 📕 the printed book, rebuilt at every publish (packaging/build_book.py); shown only where the files exist -->
+    <div id="bookGet" hidden>
+      <h3>📕 Walking with Yeshua: the printed book</h3>
+      <p>The study paths and prayers as they are today, ready to print at Staples or any print shop.</p>
+      <a class="btn primary" href="book/Walking-with-Yeshua.pdf" download>⬇ Download the print copy (PDF)</a>
+      <p class="bk-how"><b>Tell the print shop:</b> Letter paper, both sides, <b>flip on the long edge</b>, actual size (100%), in color. Then cut every sheet down the middle and put the left stack on top of the right.</p>
+      <p><a class="btn" href="book/Walking-with-Yeshua-test-2-sheets.pdf" download>🧪 Test print first (2 sheets)</a> <a class="btn" href="book/Walking-with-Yeshua.epub" download>📱 EPUB for e-readers</a></p>
+      <p class="bk-how" id="bookInfo"></p>
+    </div></section>
 
   <!-- READ -->
   <section id="v-read">
@@ -3088,6 +3098,14 @@ $("#installSheet").addEventListener("click", e => {
 matchMedia("(display-mode: standalone)").addEventListener && matchMedia("(display-mode: standalone)").addEventListener("change", installRefresh);
 installRefresh();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script>
+/* 📕 the book download at the bottom of Home: show it when this copy of the app has the book */
+fetch("book/book.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(b => {
+  if (!b || !b.pdf) return;
+  document.getElementById("bookInfo").textContent = "Made " + b.edition + " · " + b.pages + " pages on " + b.sheets + " sheets · PDF " + b.pdf_mb + " MB";
+  document.getElementById("bookGet").hidden = false;
+}).catch(() => {});
 </script>
 </body>
 </html>

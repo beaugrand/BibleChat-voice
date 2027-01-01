@@ -14,6 +14,16 @@ When you add, change or remove anything in the app, update README.md in the same
 
 Then tell the owner that the Google Doc "BibleChat – Handover" needs the same update (it mirrors this README for non-developers), or update it yourself if you have access to it.
 
+## The printed book (Hans's rule, 1 January 2027)
+
+**Every change to a study path or a prayer, and every new one, must be in the printed book too.** `packaging/build_book.py`
+makes the book from `web/paths/` and `web/prayers.json` at every publish, so:
+
+- after editing a path, run `python packaging/build_paths.py` so `web/paths/` is current;
+- never give the book its own hand-typed copy of a study or prayer;
+- the only studies left out are the Friday night ones (category "Bible Study Groups");
+- keep the print layout: half-letter pages, two per Letter side, flip on the long edge, cut down the middle.
+
 ## Writing style
 
 - Plain language for a non-programmer. Short sentences.

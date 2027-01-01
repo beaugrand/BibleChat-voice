@@ -16,6 +16,8 @@ on:
       - "bibleask/data/**"
       - "bibles/**"
       - "packaging/build_news.py"
+      - "packaging/build_book.py"
+      - "packaging/build_paths.py"
       - ".github/workflows/pages.yml"
 
 permissions:
@@ -47,6 +49,9 @@ jobs:
           python web/build_ocr.py site || echo "::warning title=Bible Lens::the page reader (Tesseract.js) could not be added this time; Bible Lens says so on the phone"   # 📷 pinned and checked; never from a CDN; never stops the site
           python web/build_ort.py site || echo "::warning title=Downloaded voice::the voice engine (ONNX Runtime) could not be added this time; the downloaded voice says so on the phone"   # 🗣 pinned and checked; never from a CDN; never stops the site
           python packaging/build_news.py site/news.json || echo "::warning title=News::the news picks could not be made this time"   # 📰 never stops the site
+          # 📕 the printed book, made again from today's study paths and prayers; never stops the site
+          { pip install pypdf pypdfium2 certifi playwright && python -m playwright install --with-deps chromium && python packaging/build_book.py site/book && cp site/book/bookpages.json site/bookpages.json; } > step.log 2>&1 || { rm -rf site/book; echo "::warning title=Printed book::the book could not be made this time; the download button on Home is hidden"; tail -n 25 step.log; }
+          grep "^build_book:" step.log || true
           touch site/.nojekyll
           du -sh site
       - uses: actions/upload-pages-artifact@v3
