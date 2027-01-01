@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -62,7 +63,7 @@ class Book(unittest.TestCase):
         for i in range(1, 9):     # eight half-letter pages, each remembering its number
             page = w.add_blank_page(width=396, height=612)
             data = DecodedStreamObject()
-            data.set_data(f"% page{i}\n".encode())
+            data.set_data(f"BT (page{i}) Tj ET".encode())
             page[NameObject("/Contents")] = w._add_object(data)
         with tempfile.TemporaryDirectory() as out:
             src = os.path.join(out, "in.pdf")
@@ -71,6 +72,12 @@ class Book(unittest.TestCase):
             self.assertEqual(build_book.impose(src, out), 2)
             done = pypdf.PdfReader(os.path.join(out, build_book.NAME + ".pdf"))
             self.assertEqual(len(done.pages), 4)     # front and back of two sheets
+            # sheet by sheet: front (left, right), back (left, right); the back halves change places for a short-edge flip
+            found = []
+            for p in done.pages:
+                found.append(tuple(int(n) for n in re.findall(rb"\(page(\d)\)", p.get_contents().get_data())))
+            self.assertEqual(found, [(1, 5), (6, 2), (3, 7), (8, 4)])
+            self.assertNotIn(b"-1.0 ", done.pages[1].get_contents().get_data())     # nothing turned upside down
             self.assertEqual({(float(p.mediabox.width), float(p.mediabox.height)) for p in done.pages}, {(792.0, 612.0)})
 
 
