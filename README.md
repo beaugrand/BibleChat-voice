@@ -19,6 +19,7 @@
 
 ## Status
 
+- 1 January 2027, later (phone once merged; **not yet tried on a real phone or a test print; not proofread**): **📕 Download the printed book "Walking with Yeshua" at the bottom of Home.** A print-ready PDF (half-letter pages, two per Letter side, **flip on the long edge**, cut down the middle, left stack on top of the right: the layout of the 27 December print), a 2-sheet test file and an EPUB for e-readers. **It is made again at every publish from the current study paths and prayers** (`packaging/build_book.py`), so a changed or new one is in it (Hans's rule, in AGENTS.md). All study paths except the Friday night ones, each step on its own page with its first verse (Yahweh Edition, Yeshua's words in red), study notes (they quote the King James), "For me" and writing lines; closing prayers after their study and the other prayers at the back. About 720 pages (181 sheets). The app's "Book page" numbers now follow this download, so they differ from the 27 December copy. If the book cannot be made, the publish goes on without the button. Phone cache v93; 346 tests.
 - 1 January 2027 (phone once merged; computers with the next release; **not yet tried on a real phone; German and Spanish not checked by a native speaker**): **💧 The Baptism path answers Hans's notes from the printed book.** Two quotes that stopped mid-sentence are now whole (Matthew 3:15, 28:19-20). The note on the end of Mark is explained. Step 6 sums up what Paul says baptism pictures. Step 7 adds washing and the Word, Ephesians 5:16, and a longer "For me" question. Step 10 adds the Hebrew *tabal*. Files: `packaging/paths/baptism.json` (and `i18n/es`, `i18n/de`), `web/paths/`, `web/sw.js` (`bc-shell-v92`). 341 tests.
 - 31 December (phone once merged; computers with the next release; **not yet tried on a real phone; wording not yet reviewed by Hans**): **📖 A new Study Path, "It Is Written"** (category **Foundations**; id `it-is-written`). Eight steps through 18 references Hans collected, answering fear, guilt, weakness and temptation with Scripture, with 11 quiz questions (8 shown), a picture drawn with code, a closing prayer in English, Spanish and German (not checked by a native speaker) and a card on Home. The path itself is English only. Files: `packaging/paths/it-is-written.json`, `web/paths/`, `web/prayers*.json`, `web/feed.json`, `web/i18n.js`, `web/sw.js` (`bc-shell-v91`).
 - 30 December (phone once merged; **not yet tried on a real phone**): **📖 Book page numbers in the app.** Study paths and prayers show their page in the printed "Walking with Yeshua" (church print of 27 December, `web/bookpages.json`; new book pages mean rebuilding this file). `#/prayers/group-<id>` opens one group of prayers, for QR codes in the book. The rapture study now says that Philip went on living on earth.
@@ -207,6 +208,7 @@
 
 | File or folder | What it does |
 |---|---|
+| `packaging/build_book.py` | 📕 Makes the printed book (print PDF, test sheets, EPUB, book page numbers) from `web/paths/` and `web/prayers.json` at every publish |
 | `bibleask/server.py` | Local web server and all its addresses (chat, chapters, study, bookmarks, highlights, downloads, updates) |
 | `bibleask/phoneapp.py` | ✨ Serves the whole phone app inside the computer app at `/app/`; fetches and keeps its big files |
 | `bibleask/web/index.html` | The whole computer app screen (chat, Read mode, study panel) |
@@ -262,6 +264,8 @@
 `bibleask/gui.py` is the older Tkinter window (BibleAsk), no longer built.
 
 ## 4. All features
+
+**📕 The printed book.** At the bottom of Home: download "Walking with Yeshua" to print (PDF) or read on an e-reader (EPUB). It always holds the current study paths and prayers.
 
 **✨ Everything in BibleChat (computer, from 2.0)**
 One button opens the whole phone app inside the computer app.
@@ -400,6 +404,8 @@ Sources: [YouVersion on the App Store](https://apps.apple.com/us/app/bible/id282
 
 ## 6. Sources and licenses of the data
 
+Building the printed book uses pypdf (BSD-3-Clause), pypdfium2 and Playwright (Apache-2.0) on the publish computer only; the QR codes come from the app's own generator (MIT, Kazuhiko Arase).
+
 - Bibles: open-bibles collection (public domain / CC BY / CC BY-SA, shown per Bible); eBible.org (Septuagint public domain; Amharic NT free non-commercial use with notice).
 - Ethiopian Canon: assembled from the World English Bible, R. H. Charles (1 Enoch, Jubilees), Morfill/Charles (2 Enoch) and the Ante-Nicene Fathers (1 Clement), all public domain.
 - Strong's, KJV with Strong's numbers, Nave's, Scofield 1917, Matthew Henry's Concise (CrossWire): public domain.
@@ -423,6 +429,8 @@ Sources: [NTBT page](https://www.bibliatodo.org/es/ntbt/) · [License](https://w
 
 ## 7. Open items
 
+- **📕 Downloaded book, test print and proofread (Hans).** Print the 2-sheet test, check the backs are the right way up and the cut is right. It is rebuilt automatically and not proofread. Not yet in it: the cover picture (the approved image is on Drive). Study notes quote the King James, not the Yahweh Edition. The Home text is English only.
+- **Esther (Greek) 10:4-6 is missing from the Ethiopian Canon file** (chapter 10 numbers several verses "3"). The book says "Read this passage in your Bible" there.
 - **🪔 Watching and waiting prayers, review (Hans).** Read the 12 new prayers (Prayers → 🪔 Watching and waiting) and say what to change. Have a Spanish and a German speaker check the translations: they were drafted by an AI and quote Reina-Valera and Luther wording from memory. Decide whether the Daniel 1 to 12 Friday night studies should get one too.
 - **📢 Speak Screen, test on a real iPhone (Hans).** Open a study path, go to its last step (commentary and notes below), tap the floating arrow, then the Play button (not the hand). Expected: it starts at the top of what is on the screen and reads on down, and it reads that step, not the BibleChat Home page. Also try it on a prayer. If it still reads the wrong page, or stops before the notes, tell Claude exactly where it starts and where it stops.
 - **📤 AirDrop link, test on two real iPhones (Hans).** Study Paths → open a path → ↗ Share → 📤 Send to someone → AirDrop to the other iPhone. Expected: a web link that opens in Safari, not a file icon. Also test it from a prayer's Share screen. If it still arrives as a file, tell Claude what the other phone shows.
@@ -485,6 +493,8 @@ Sources: [NTBT page](https://www.bibliatodo.org/es/ntbt/) · [License](https://w
 # User guide
 
 ## How to use it
+
+**Print the book:** on the web version, go to the bottom of **Home** and tap **⬇ Download the print copy (PDF)**. Print the 2-sheet test first. Ask for Letter paper, both sides, flip on the long edge, actual size, in color. Cut down the middle and put the left stack on top of the right.
 
 1. Open **BibleChat**. Your browser opens on the **Home** page, a Bible cover with a golden cross; click the cover to start reading, or press **💬 Chat** to ask a question. (Closing the tab stops the app after about 3 minutes, or press **Quit** in the sidebar.)
 2. **⬇ Get free Bibles** in the sidebar opens a list of 52 public-domain and freely licensed Bibles (KJV, ASV, World English Bible, Berean Standard Bible, Douay-Rheims, Luther 1912, Reina-Valera 1909, the modern Spanish Nueva Traducción BibliaTodo and many other languages, from the [open-bibles](https://github.com/seven1m/open-bibles) collection, plus an **Ethiopian Canon** of 84 books in public-domain English, with 1 Enoch, Jubilees, 2 Enoch and 1 Clement, and the 1962 **Amharic New Testament**). Click **Download** and it's added. Or use **Add Bible from a file** (or drag a file onto the page): PDF, XML or TXT. A big PDF takes 10–60 seconds the first time. After that it is instant.

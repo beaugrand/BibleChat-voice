@@ -1,6 +1,6 @@
 // BibleChat web: keeps the app and every Bible you opened on this phone, so it also works offline.
 // index.html (offline()) also fetches the KJV, the Ethiopian Canon and the study data in the background; they are kept here.
-const SHELL = "bc-shell-v92", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
+const SHELL = "bc-shell-v93", DATA = "bc-data-v1", MEANING = "bc-meaning-v1", STUDY = "bc-study-v1";   // a new model: change MEANING
 const VOICE = "bc-voice-v1";   // 🧠 the downloaded voice (supertonic.js, about 400 MB): an app update must not throw it away
 const OCR = "bc-ocr-v1";   // 📷 Bible Lens: the page reader (ocr/, about 7 MB on the phone); a new Tesseract.js version: change this
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "cashapp-qr.jpg", "i18n.js", "smart.js", "guide.js", "guide.json", "paths.js", "quoted.json", "paths/index.json", "prayers.js", "prayers.json", "prayers.es.json", "prayers.de.json", "bookpages.json", "news.js", "feed.js", "feed.json", "route.js", "supertonic.js", "voice.js", "voices.js", "lens.js", "suggest.js", "format.html", "example.biblechat.json", "prophecy.json", "crossrefs.html", "outside-rainbow.html", "outside-links.json", "rainbow.jpg", "rainbow-outside.jpg", "data/catalog.json"];
@@ -18,6 +18,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (/\/book\/[^/]+\.(pdf|epub)$/.test(url.pathname)) return;   // 📕 the printed book: always the newest from the internet, never kept on the phone
   const meaning = /\/data\/meaning\//.test(url.pathname);   // the meaning model and verse fingerprints: also never change
   const ocr = /\/ocr\//.test(url.pathname) || /\/ort\//.test(url.pathname);   // 📷 Bible Lens: kept the first time it is used, so it then works offline
   if (meaning || ocr || (/\/data\/[^/]+\.json$/.test(url.pathname) && !url.pathname.endsWith("catalog.json"))) {
