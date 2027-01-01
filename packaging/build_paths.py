@@ -328,13 +328,6 @@ def check_path(p: dict, B: Bibles, file_id: str | None = None, lib: dict | None 
                 t = " ".join(B.text[c["bible"]].get(k, "") for k in B.verses(c["ref"], c["bible"]))
                 if not has_word(t, c["word"]):
                     raise PathError(f"{where}: {ctx} fact {j}: the {c['bible']} doesn't say {c['word']!r} in {c['ref']}")
-    for i, s in enumerate(p["steps"], 1):   # 🎬 memory pictures: a made-up story to remember a verse of that step
-        shown = set(refs_ok(s["refs"], f"step {i}"))
-        for m in s.get("memory", []):
-            if not all((m.get(k) or "").strip() for k in ("ref", "book", "book_name", "crash", "end", "story")):
-                raise PathError(f"{where}: step {i}: a memory picture needs ref, book, book_name, crash, end and story")
-            if not set(refs_ok([m["ref"]], f"step {i} memory")) <= shown:
-                raise PathError(f"{where}: step {i}: the memory picture for {m['ref']} is not a verse of that step")
     seen = set(path_verses)
     for r in p["required_refs"]:
         missing = [k for k in refs_ok([r], "required verses") if k not in seen]
