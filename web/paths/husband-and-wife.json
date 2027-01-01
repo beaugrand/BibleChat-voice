@@ -25,7 +25,7 @@
   "Matthew 22:29-30",
   "Ephesians 4:26-32",
   "Colossians 3:12-14",
-  "Proverbs 5:15-19",
+  "Proverbs 5:15-23",
   "Hosea 3:1-3",
   "Malachi 2:14-16",
   "Romans 12:10",
@@ -308,7 +308,7 @@
    "question": "How do the beloved and his love speak of each other? What does Proverbs say about the wife of thy youth, and what did the LORD tell Hosea about faithful love?",
    "refs": [
     "Song of Solomon 2:1-16",
-    "Proverbs 5:15-19",
+    "Proverbs 5:15-23",
     "Hosea 3:1-3"
    ],
    "look_closer": {
@@ -908,7 +908,7 @@
   "Scofield (1917)",
   "Matthew Henry"
  ],
- "verse_count": 135,
+ "verse_count": 139,
  "image": "img/husband-and-wife.jpg",
  "labels": {
   "scofield": "Commentary (Scofield, 1917)",
@@ -916,7 +916,7 @@
  },
  "built_from": {
   "file": "packaging/paths/husband-and-wife.json",
-  "sha": "77c6a33fcb010551",
+  "sha": "cd256e3d33f0533c",
   "checked_in": [
    "KJV",
    "ETH",
