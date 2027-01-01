@@ -107,6 +107,11 @@ class PathRulesTest(unittest.TestCase):
                 self.assertIn("why", q); self.assertIn("score", q)
                 self.assertTrue(all(isinstance(w, str) and w for w in q["why"]))
 
+    def test_it_is_written_memory_pictures(self):
+        p = load(os.path.join(bp.SRC_DIR, "it-is-written.json"))
+        self.assertEqual(sorted(m["ref"] for s in p["steps"] for m in s["memory"]), sorted(p["required_refs"]))
+        self.assertIn("memoryBoxes", read("web", "paths.js"))
+
     def test_paths_hold_references_not_scripture(self):
         # a path file holds references and questions; whole verses never sit in it
         B = bibles()
