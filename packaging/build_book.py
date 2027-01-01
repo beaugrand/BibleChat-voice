@@ -6,7 +6,7 @@
 
 The publish workflow runs it on every publish, so the download always holds the current studies and prayers.
 The layout is the one Hans printed on 27 December 2026: half-letter pages (5.5 x 8.5 in), two on each landscape
-Letter side, inner margin 0.79 in and outer 0.55 in, back sides turned so the printer flips on the LONG edge.
+Letter side, inner margin 0.79 in and outer 0.55 in, to print both sides flipping on the SHORT edge (Hans, 1 January 2027).
 Cut every sheet down the middle and put the left stack on top of the right.
 Verses are from the Yahweh Edition with Yeshua's words in red; the Friday night Bible study (Daniel) stays out.
 Verse text comes only from the Bible files. Study notes are printed as the app has them (they quote the KJV).
@@ -282,10 +282,11 @@ const n=Math.floor((PAGE-used%PAGE)/LINE)-1;l.innerHTML='<div></div>'.repeat(Mat
 
 
 def impose(pages_pdf: str, out: str) -> int:
-    """Two half-letter pages on each landscape Letter side, ready to print both sides, flip on the long edge.
+    """Two half-letter pages on each landscape Letter side, ready to print both sides, flip on the short edge.
 
     Sheet j holds pages 2j+1 and h+2j+1 on the front and 2j+2 and h+2j+2 on the back (h = half the page count),
-    so after cutting down the middle the left stack goes on top of the right. Back sides are turned 180 degrees.
+    so after cutting down the middle the left stack goes on top of the right. Every page stands upright in the file;
+    on the back the two halves change places, because turning a sheet on its short edge swaps left and right.
     """
     from pypdf import PdfReader, PdfWriter, Transformation
     from pypdf.generic import ContentStream, DecodedStreamObject, NameObject
@@ -296,11 +297,10 @@ def impose(pages_pdf: str, out: str) -> int:
     for j in range(half // 2):
         for back in (0, 1):
             sheet = writer.add_blank_page(width=792, height=612)
-            for side, number in enumerate((2 * j + back, half + 2 * j + back)):
+            pair = (half + 2 * j + 1, 2 * j + 1) if back else (2 * j, half + 2 * j)   # (left, right), counted from 0
+            for side, number in enumerate(pair):
                 if number < n:
-                    x = side * 396
-                    t = Transformation().rotate(180).translate(x + 396, 612) if back else Transformation().translate(x, 0)
-                    sheet.merge_transformed_page(src.pages[number], t)
+                    sheet.merge_transformed_page(src.pages[number], Transformation().translate(side * 396, 0))
             crop = DecodedStreamObject()     # short cutting marks, top and bottom of the middle
             crop.set_data(b"q 0 0 0 RG 1 w 396 0 m 396 10 l S 396 602 m 396 612 l S Q")
             mark = PdfWriter().add_blank_page(width=792, height=612)

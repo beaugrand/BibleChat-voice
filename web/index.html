@@ -574,9 +574,12 @@ body.has-church #top .brand{display:none}
     <div id="bookGet" hidden>
       <h3>📕 Walking with Yeshua: the printed book</h3>
       <p>The study paths and prayers as they are today, ready to print at Staples or any print shop.</p>
-      <a class="btn primary" href="book/Walking-with-Yeshua.pdf" download>⬇ Download the print copy (PDF)</a>
-      <p class="bk-how"><b>Tell the print shop:</b> Letter paper, both sides, <b>flip on the long edge</b>, actual size (100%), in color. Then cut every sheet down the middle and put the left stack on top of the right.</p>
-      <p><a class="btn" href="book/Walking-with-Yeshua-test-2-sheets.pdf" download>🧪 Test print first (2 sheets)</a> <a class="btn" href="book/Walking-with-Yeshua.epub" download>📱 EPUB for e-readers</a></p>
+      <p class="bk-how">⏳ The book is a big file. On a phone connection it takes a little while.</p>
+      <a class="btn primary bk-dl" href="book/Walking-with-Yeshua.pdf" download>⬇ Download the print copy (PDF)</a>
+      <p class="bk-how"><b>Tell the print shop:</b> Letter paper, both sides, <b>flip on the short edge</b>, actual size (100%), in color. Then cut every sheet down the middle and put the left stack on top of the right.</p>
+      <p><a class="btn bk-dl" href="book/Walking-with-Yeshua-test-2-sheets.pdf" download>🧪 Test print first (2 sheets)</a> <a class="btn bk-dl" href="book/Walking-with-Yeshua.epub" download>📱 EPUB for e-readers</a></p>
+      <p class="bk-how" id="bookState" role="status"></p>
+      <button type="button" class="btn primary" id="bookSave" hidden>💾 Save or print this file</button>
       <p class="bk-how" id="bookInfo"></p>
     </div></section>
 
@@ -3106,6 +3109,34 @@ fetch("book/book.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).t
   document.getElementById("bookInfo").textContent = "Made " + b.edition + " · " + b.pages + " pages on " + b.sheets + " sheets · PDF " + b.pdf_mb + " MB";
   document.getElementById("bookGet").hidden = false;
 }).catch(() => {});
+/* 💾 On a phone a plain download opens the file over the whole app, with no way to save it or go back.
+   So: fetch the file while the app stays open, then hand it to the phone's own share sheet (Save to Files, Print). */
+(() => {
+  const phone = navigator.standalone || matchMedia("(display-mode: standalone)").matches || /iPhone|iPad|iPod|Android/.test(navigator.userAgent);
+  if (!phone || !navigator.canShare) return;
+  const state = document.getElementById("bookState"), save = document.getElementById("bookSave");
+  let file = null, busy = false;
+  document.querySelectorAll("#bookGet .bk-dl").forEach(a => a.addEventListener("click", async e => {
+    e.preventDefault();
+    if (busy) return;
+    busy = true; file = null; save.hidden = true;
+    state.textContent = "⏳ Getting the file. On a phone connection this takes a little while. Keep the app open.";
+    try {
+      const r = await fetch(a.getAttribute("href"), {cache: "no-cache"});
+      if (!r.ok) throw new Error(r.status);
+      const name = a.getAttribute("href").split("/").pop();
+      file = new File([await r.blob()], name, {type: name.endsWith(".pdf") ? "application/pdf" : "application/epub+zip"});
+      if (!navigator.canShare({files: [file]})) throw new Error("cannot share");
+      state.textContent = "✅ Ready. Tap the button below, then choose Save to Files or Print.";
+      save.hidden = false; save.scrollIntoView({block: "center"});
+    } catch (err) {
+      file = null;
+      state.textContent = "The file could not be saved here. Check the connection and try again, or open BibleChat in Safari or Chrome.";
+    }
+    busy = false;
+  }));
+  save.addEventListener("click", () => { if (file) navigator.share({files: [file]}).catch(() => {}); });
+})();
 </script>
 </body>
 </html>

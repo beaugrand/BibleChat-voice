@@ -22,7 +22,7 @@ makes the book from `web/paths/` and `web/prayers.json` at every publish, so:
 - after editing a path, run `python packaging/build_paths.py` so `web/paths/` is current;
 - never give the book its own hand-typed copy of a study or prayer;
 - the only studies left out are the Friday night ones (category "Bible Study Groups");
-- keep the print layout: half-letter pages, two per Letter side, flip on the long edge, cut down the middle.
+- keep the print layout: half-letter pages, two per Letter side, flip on the SHORT edge (never long edge), pages upright in the file, cut down the middle, left stack on top.
 
 ## Writing style
 
