@@ -779,7 +779,6 @@ const BCPaths = (() => {
       ${s.intro && !p.mine ? `<p class="pv-intro pvx">ℹ️ ${esc(s.intro)}</p>` : ""}<h3 class="pv-q pvx">${esc(p.mine ? T(s.question) : s.question)}</h3>${s.apply && !p.mine ? `<p class="pv-apply"><b>🙋 ${esc(T("For me:"))}</b> <span class="pvx">${esc(s.apply)}</span></p>` : ""}
       ${outsideBoxes(s)}
       <div class="pv-verses${s.side_by_side ? " pv-sbs" : ""}" id="pvVerses"><p class="pv-small">Loading the verses…</p></div>
-      ${p.mine ? "" : memoryBoxes(s)}
       ${p.mine && s.my_note ? `<div class="pv-cnote"><h4>✍ Note from <span class="pvx">${esc(p.author || T("the maker of this path"))}</span></h4><p class="pv-cnote-why">Written by the person who made this path: not Scripture, and not checked by BibleChat.</p><div class="pvx">${esc(s.my_note)}</div></div>` : ""}
       ${s.facts ? `<div class="pv-facts"><h4>Facts about the words</h4>${s.facts.map(f => `<p class="pvx">${esc(f.text)}<br><small>${(f.refs || []).map(r => { const q = parseRef(r); return refLink(q.book, q.c1, q.v1, label(r)); }).join(" · ")}${f.refs && f.strongs ? " · " : ""}${(f.strongs || []).map(x => `<button class="pv-sn" data-n="${x}">Strong's ${x}</button>`).join(" ")}</small></p>`).join("")}</div>` : ""}
       ${(s.compare || []).length > 1 ? `<details class="pv-sec" data-sec="compare"><summary>⇄ Compare the translations</summary><div class="pv-secbody"></div></details>` : ""}
@@ -793,26 +792,9 @@ const BCPaths = (() => {
       <p class="pv-small"><span>Sources:</span> <span class="pvx">${esc((p.sources || []).join(" · "))}</span></p>
       ${(p.outside_sources || []).length ? `<p class="pv-small">${p.outside_sources.map(o => `<b class="pvx">${esc(o.name)}</b>: <span class="pvx">${esc(o.about)}</span> <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)} ↗</a>`).join("<br>")}</p>` : ""}`, true);
     aboutBooks(p, S.step);
-    playMemory();
     S.versesP = drawVerses(s);
     if(S.lsAuto){ S.lsAuto = false; lsStart("step"); }   // 🔊 Listen goes on into the next step
     if(S.gdAuto){ const intro = !!S.gdIntro; S.gdAuto = S.gdIntro = false; gdBegin(intro); }   // 🎧 guided study goes on into the next step
-  }
-  /* 🎬 Memory pictures: a short, silly, made-up story for a verse, so it sticks. Not Scripture, and labelled so.
-     The book picture stands, the things crash in, the ending pops up. It plays when it scrolls into view. */
-  function memoryBoxes(s){
-    if(!(s.memory || []).length) return "";
-    return `<div class="pv-mem"><h4>🎬 Memory pictures</h4><p class="pv-small">Made-up stories to help you remember. They are not Scripture: read the verse itself above.</p>`
-      + s.memory.map(m => `<div class="pv-memcard pvx"><div class="pv-stage" aria-hidden="true"><b class="pv-mnum">${esc(m.ref.replace(/^.* /, ""))}</b><span class="pv-mbook${m.book === "MAT" ? " pv-mmat" : ""}">${esc(m.book)}</span><span class="pv-mcrash">${esc(m.crash)}</span><span class="pv-mend">${esc(m.end)}</span></div>`
-        + `<p><b>${esc(m.ref)}</b> · ${esc(m.book_name)}<br>${esc(m.story)}</p><button class="pv-btn pv-memplay">▶ Play again</button></div>`).join("") + `</div>`;
-  }
-  function playMemory(){
-    const cards = [...root.querySelectorAll(".pv-memcard")]; if(!cards.length) return;
-    const play = c => { c.classList.remove("pv-go"); void c.offsetWidth; c.classList.add("pv-go"); };
-    for(const c of cards) c.querySelector(".pv-memplay").onclick = () => play(c);
-    if(!("IntersectionObserver" in window)){ cards.forEach(play); return; }
-    const seen = new IntersectionObserver(list => { for(const e of list) if(e.isIntersecting){ play(e.target.closest(".pv-memcard")); seen.unobserve(e.target); } }, {threshold: .6});
-    cards.forEach(c => seen.observe(c.querySelector(".pv-stage")));
   }
   /* 📜 Scriptures in this path: every reference of the path in one list, grouped by step, each one opens the verse.
      Shown on step 1 (the page a printed-Bible QR code opens). The printed book lists the same references. */
@@ -1671,16 +1653,6 @@ What I want: `;
 .pv-lead{color:var(--muted);margin:6px 0 14px}
 .pv-small{color:var(--muted);font-size:13.5px}
 .pv-err{color:var(--danger,#b3382c)}
-.pv-mem h4{margin:14px 0 2px}.pv-memcard{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 10px}.pv-memcard p{margin:8px 0;font-size:15px;line-height:1.45}
-.pv-stage{position:relative;height:170px;border-radius:10px;overflow:hidden;background:linear-gradient(#151b3d,#3a2f55);color:#fff;white-space:nowrap}
-.pv-stage>*{position:absolute}.pv-mnum{top:6px;left:0;right:0;text-align:center;font-size:34px;color:#ffd76a}
-.pv-mbook{left:10px;bottom:8px;font-size:54px}.pv-mbook.pv-mmat{font-size:24px;font-weight:800;letter-spacing:.12em;padding:8px 20px;background:#8a5a2b;border:4px dashed #e8c58a;border-radius:6px;color:#fff3d6}.pv-mcrash{left:0;right:0;top:58px;text-align:center;font-size:34px}.pv-mend{right:10px;bottom:10px;font-size:42px}
-.pv-go .pv-mbook{animation:pvmIn .8s cubic-bezier(.2,1.8,.4,1) both}.pv-go .pv-mnum{animation:pvmPop .7s .5s both}
-.pv-go .pv-mcrash{animation:pvmCrash 1.2s 1.1s cubic-bezier(.5,0,.7,1.4) both,pvmShake .5s 2.3s 3}.pv-go .pv-mend{animation:pvmPop 1s 3.4s cubic-bezier(.2,2,.4,1) both}
-@keyframes pvmIn{from{transform:translateX(-120px) rotate(-90deg)}to{transform:none}}
-@keyframes pvmPop{from{transform:scale(0);opacity:0}70%{transform:scale(1.5);opacity:1}to{transform:scale(1);opacity:1}}
-@keyframes pvmCrash{from{transform:translateY(-170px) rotate(-30deg) scale(2);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
-@keyframes pvmShake{25%{transform:translate(-8px,3px) rotate(-6deg)}75%{transform:translate(8px,-3px) rotate(6deg)}}
 .pv-card{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 10px;color:inherit;cursor:pointer;font:inherit}
 .pv-card b{display:block;font-size:16.5px}.pv-card span{display:block;color:var(--muted);font-size:14.5px;margin:2px 0}.pv-card small{color:var(--accent);font-weight:600}
 .pv-open{border-left:4px solid #c9a227;background:var(--card);padding:9px 12px;border-radius:8px;margin:4px 0 12px;font-style:italic}
@@ -1887,7 +1859,7 @@ mark.pv-diff{background:var(--hl,rgba(255,205,60,.35));color:inherit;border-radi
 .pv-a-storm .pv-fx2{background:linear-gradient(transparent 62%,rgba(200,225,255,.18) 75%,transparent 90%);background-size:100% 200%;animation:pvWaves 5s ease-in-out infinite alternate}
 @keyframes pvFlash{0%,60%,64%,67%,100%{opacity:0}61%{opacity:.9}62%{opacity:.2}65%{opacity:1}}
 @keyframes pvWaves{from{background-position:0 0}to{background-position:0 18%}}
-@media (prefers-reduced-motion:reduce){.pv-anim img,.pv-anim .pv-fx,.pv-anim .pv-fx2,.pv-ember,.pv-memcard *{animation:none!important}.pv-ember{display:none}}
+@media (prefers-reduced-motion:reduce){.pv-anim img,.pv-anim .pv-fx,.pv-anim .pv-fx2,.pv-ember{animation:none!important}.pv-ember{display:none}}
 .pv-allshare{display:flex;justify-content:flex-end;margin:8px 0 0}
 .pv-shareall{font-weight:650}
 .pv-series{margin:0 0 14px}.pv-serh{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 10px}
