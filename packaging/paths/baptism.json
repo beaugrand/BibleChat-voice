@@ -30,7 +30,7 @@
    "notes": ["scofield", "henry"],
    "facts": [
     {"text": "John's baptism was \"with water unto repentance\". He said the One after him \"shall baptize you with the Holy Ghost, and with fire\".", "refs": ["Matthew 3:11"]},
-    {"text": "Yeshua's reason: \"thus it becometh us to fulfil all righteousness.\"", "refs": ["Matthew 3:15"]},
+    {"text": "Yeshua's answer to John: \"Suffer it to be so now: for thus it becometh us to fulfil all righteousness.\"", "refs": ["Matthew 3:15"]},
     {"text": "The Father and the Spirit are both there: \"the Spirit of God descending like a dove\", and \"a voice from heaven, saying, This is my beloved Son, in whom I am well pleased.\"", "refs": ["Matthew 3:16-17"]}
    ]
   },
@@ -42,9 +42,9 @@
    "compare": ["KJV", "ETH", "BSB"],
    "notes": ["scofield", "henry"],
    "facts": [
-    {"text": "The order of the command: \"teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost\", then \"Teaching them to observe all things\".", "refs": ["Matthew 28:19-20"]},
+    {"text": "The order of the command: \"teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost\", then \"Teaching them to observe all things whatsoever I have commanded you\".", "refs": ["Matthew 28:19-20"]},
     {"text": "Mark: \"He that believeth and is baptized shall be saved\". The second half names only unbelief: \"he that believeth not shall be damned.\"", "refs": ["Mark 16:16"]},
-    {"text": "Some of the oldest Greek manuscripts end Mark at 16:8. Most Bibles print verses 9-20, some with a note.", "refs": ["Mark 16:16"]}
+    {"text": "Some of the oldest Greek manuscripts end Mark at 16:8. Most Bibles print verses 9-20, some with a note. The note in the Yahweh Edition says a few manuscripts leave these verses out, and that its translators regard them as reliable.", "refs": ["Mark 16:8", "Mark 16:9"]}
    ]
   },
   {
@@ -97,13 +97,14 @@
    "facts": [
     {"text": "\"ye are all the children of God by faith\", and \"as many of you as have been baptized into Christ have put on Christ.\"", "refs": ["Galatians 3:26-27"]},
     {"text": "\"put on\" is enduo: \"to invest with clothing\". Baptism is pictured as putting on a garment.", "refs": ["Galatians 3:27"], "strongs": ["G1746"]},
-    {"text": "\"There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female\".", "refs": ["Galatians 3:28"]}
+    {"text": "\"There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female\".", "refs": ["Galatians 3:28"]},
+    {"text": "In Paul's letters baptism pictures being buried and raised with Christ, putting Him on, and joining His body: \"baptized into one body\".", "refs": ["Romans 6:4", "Colossians 2:12", "Galatians 3:27", "1 Corinthians 12:13"]}
    ]
   },
   {
    "question": "Peter compares baptism with Noah's ark. What does he say baptism is, and what is it not? What was Paul told in Acts 22?",
-   "apply": "Is my conscience toward God good today?",
-   "refs": ["1 Peter 3:20-21", "Acts 22:16"],
+   "apply": "Is my conscience toward God good today? Time is my currency. What am I buying into my mind with it: the music, the words, the thoughts that keep coming back?",
+   "refs": ["1 Peter 3:20-21", "Acts 22:16", "Leviticus 15:13", "Hebrews 10:22", "Ephesians 5:26", "John 15:3", "Romans 12:2", "Ephesians 5:16"],
    "look_closer": {"strongs": ["G1906"], "xref_top": 5},
    "compare": ["KJV", "ETH", "BSB"],
    "notes": ["scofield", "henry"],
@@ -111,7 +112,11 @@
     {"text": "\"eight souls were saved by water\". Then: \"baptism doth also now save us\".", "refs": ["1 Peter 3:20-21"]},
     {"text": "Peter says what it is not and what it is: \"not the putting away of the filth of the flesh, but the answer of a good conscience toward God\", \"by the resurrection\".", "refs": ["1 Peter 3:21"]},
     {"text": "\"answer\" is eperotema: \"an inquiry\". The BSB reads \"pledge\".", "refs": ["1 Peter 3:21"], "strongs": ["G1906"]},
-    {"text": "Ananias to Paul: \"arise, and be baptized, and wash away thy sins, calling on the name of the Lord.\"", "refs": ["Acts 22:16"]}
+    {"text": "Ananias to Paul: \"arise, and be baptized, and wash away thy sins, calling on the name of the Lord.\"", "refs": ["Acts 22:16"]},
+    {"text": "The Law used washing to make a person clean: \"bathe his flesh in running water, and shall be clean.\" Peter says baptism is not about dirt on the body. Hebrews speaks of both heart and body: \"our hearts sprinkled from an evil conscience, and our bodies washed with pure water.\"", "refs": ["Leviticus 15:13", "1 Peter 3:21", "Hebrews 10:22"]},
+    {"text": "Scripture also speaks of cleansing by the Word: \"the washing of water by the word\", \"ye are clean through the word\", and \"the renewing of your mind\".", "refs": ["Ephesians 5:26", "John 15:3", "Romans 12:2"]},
+    {"text": "Christians read Ephesians 5:26 in different ways: some as baptism itself, others as the Word doing the cleansing. BibleChat gives no verdict.", "refs": ["Ephesians 5:26"]},
+    {"text": "Paul writes, \"Redeeming the time, because the days are evil.\" The Greek word means to buy up. What you hold on to is what your mind keeps bringing up.", "refs": ["Ephesians 5:16"], "strongs": ["G1805"]}
    ]
   },
   {
@@ -153,7 +158,8 @@
     {"text": "John baptized at Aenon \"because there was much water there\".", "refs": ["John 3:23"]},
     {"text": "\"baptize\" is baptizo: \"to immerse, submerge; to make whelmed (i.e. fully wet)\". The King James also translates it \"wash\": in Luke 11:38 the Pharisee marvelled that Yeshua \"had not first washed before dinner\".", "refs": ["Luke 11:38"], "strongs": ["G907"]},
     {"text": "On how: many Christians immerse, pointing to the meaning of the word, \"much water\", and \"went down both into the water\". Others also pour or sprinkle, pointing to the wider use of the word for washing. BibleChat gives no verdict.", "refs": ["John 3:23", "Acts 8:38", "Luke 11:38"]},
-    {"text": "On the words: Matthew 28:19 says \"in the name of the Father, and of the Son, and of the Holy Ghost\". Acts says \"in the name of Jesus Christ\", \"in the name of the Lord\", \"in the name of the Lord Jesus\". Most churches use the words of Matthew 28:19; some use the words of Acts; some say both describe the same baptism. BibleChat gives no verdict.", "refs": ["Matthew 28:19", "Acts 2:38", "Acts 10:48", "Acts 19:5"]}
+    {"text": "On the words: Matthew 28:19 says \"in the name of the Father, and of the Son, and of the Holy Ghost\". Acts says \"in the name of Jesus Christ\", \"in the name of the Lord\", \"in the name of the Lord Jesus\". Most churches use the words of Matthew 28:19; some use the words of Acts; some say both describe the same baptism. BibleChat gives no verdict.", "refs": ["Matthew 28:19", "Acts 2:38", "Acts 10:48", "Acts 19:5"]},
+    {"text": "In Hebrew, \"to dip\" is tabal. Naaman \"dipped himself seven times in Jordan\", and the Greek Old Testament uses baptizo there.", "refs": ["2 Kings 5:14"], "strongs": ["H2881"]}
    ]
   }
  ],
