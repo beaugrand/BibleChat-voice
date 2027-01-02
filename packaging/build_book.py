@@ -39,7 +39,7 @@ LEFT_OUT = "Bible Study Groups"      # the Friday night studies
 TITLE, SUBTITLE, AUTHOR = "Walking with Yeshua", "Study paths, scripture and prayers", "Hans W. Beaugrand"
 NAME = "Walking-with-Yeshua"
 WELCOME = ("I made this book because I wanted to go back to the roots of Scripture. I wanted to use today's technology "
-           "to look at the original languages, down to the letters themselves, like Paleo Hebrew and Ge'ez. This study "
+           "to look at the original languages, down to the letters themselves, like Paleo Hebrew, Aramaic and Ge'ez. This study "
            "holds the 66 books we have all been handed, and it also makes room for the books of the Ethiopian canon, "
            "because both are dear to my heart. Walk with me, and let's go back to the source.")
 GIVE = (("Cash App: $HansBeaugrand", "https://cash.app/$HansBeaugrand"),
@@ -195,10 +195,10 @@ def sections(T: Text, pages: dict, edition: str) -> list[tuple[str, str]]:
            ("welcome", f'<h2>Welcome</h2><p>{esc(WELCOME)}</p><p>{AUTHOR}</p><h3>Love Donations</h3>'
                        '<p>If this book has blessed you and you would like to give, you are welcome to. There is no obligation.</p>'
                        '<div class="give">' + "".join(f"<div>{qr(u)}<br/>{esc(n)}</div>" for n, u in GIVE) + "</div>"
-                       '<h3>How to use this book</h3><p>Verses are from the Yahweh Edition, with the words of Yeshua in red. '
+                       '<h3>How to use this book</h3><p><b>Grab a pen.</b> Verses are from the Yahweh Edition, with the words of Yeshua in red. '
                        'Each step prints its first verse; read the rest of the listed passages in your Bible or by the code. '
                        'Books outside the 66 come from the Ethiopian Canon or the 1840 Book of Jasher and are labelled. '
-                       'Study notes and questions quote the King James wording. Scan a code to open the study, verse or prayer in BibleChat.</p>')]
+                       'Study notes and questions quote the King James wording. Scan a QR code to open the study, verse or prayer in BibleChat.</p>')]
     closing = {}
     for pr in prayers:
         if pr.get("category") == "paths":
