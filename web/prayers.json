@@ -1080,6 +1080,28 @@
        "Let me have no other gods before You, and let me not carry Your name in vain. Teach me to rest as You rested, to honour my father and my mother, and to guard life, marriage, what belongs to others and the truth. Search the desires of my heart, for I had not known sin but by Your law.",
        "Write Your law on my heart, as You promised. Let me love You with all my heart, soul and mind, and my neighbour as myself, for love is the fulfilling of the law. Not my will but Yours be done. I will ask You every day to keep writing on my heart. In Yeshua's name, Amen."
      ]},
+    {"id": "path-to-him-that-overcometh", "category": "paths", "title": "After To him that overcometh", "paths": ["to-him-that-overcometh"],
+     "refs": ["Revelation 2:1", "Revelation 2:4-5", "Revelation 2:10", "Revelation 3:1-2", "Revelation 3:17-18", "Revelation 3:20-21", "Revelation 3:11"],
+     "text": [
+       "Lord Yeshua, glory to Your name. You walk in the midst of the seven golden candlesticks and hold the seven stars in Your right hand. You know my works. Let me hear what the Spirit saith unto the churches.",
+       "Where I have left my first love, help me remember from whence I am fallen, repent, and do the first works. Keep me from every stumblingblock, from false teaching I have learned to put up with, and from a name that lives while the heart is dead.",
+       "When following You costs me something, let me fear none of those things, and be faithful unto death. Make me watchful, and strengthen the things which remain. Where I say I have need of nothing, anoint my eyes, that I may see.",
+       "You stand at the door and knock. I open it: come in and sup with me. You come quickly; help me hold fast that which I have, that no man take my crown, and overcome as You also overcame. In Yeshua's name, Amen."
+     ]},
+    {"id": "path-enduring-until-he-comes", "category": "paths", "title": "After Enduring until He comes", "paths": ["enduring-until-he-comes"],
+     "refs": ["Matthew 24:13", "Revelation 18:4", "1 Kings 17:4", "Luke 21:36"],
+     "text": [
+       "Lord Yeshua, glory to Your name. You told us that he that shall endure unto the end shall be saved. Keep my love from growing cold, and keep me from every deceiver. Give me a love of the truth and a heart that searches the Scriptures daily.",
+       "When I am hated for Your name, let me not think it strange, but be of good cheer, because You have overcome the world. Keep my hands and my mind sealed as Yours, and give me the patience of the saints. Where I share in Babylon's sins or lean on her comfort, call me out, and give me the courage to go.",
+       "You fed Elijah by the ravens and by a widow's last handful of meal, and You fed Your people with manna one morning at a time. Give us this day our daily bread, and teach me to trust You for tomorrow. Help me to watch and pray always, and to hold fast what I have until You come. In Yeshua's name, Amen."
+     ]},
+    {"id": "path-1-corinthians-6-forgiving-instead-of-suing", "category": "paths", "title": "After 1 Corinthians 6: forgiving instead of suing", "paths": ["1-corinthians-6-forgiving-instead-of-suing"],
+     "refs": ["1 Corinthians 6:7", "1 Corinthians 6:11", "Romans 12:21"],
+     "text": [
+       "Father, glory to Your name. You forgave me through Yeshua, and You washed me, set me apart and made me right in His name by Your Spirit. Remind me what I was, and what You have done.",
+       "Where someone has wronged me, take the bitterness out of my heart. Teach me to forgive as You forgave me, and to take the wrong rather than keep fighting. Do not let me be overcome by evil, but help me overcome evil with good.",
+       "Give our church wisdom to settle our matters among the saints, with patience and with love. Keep us kind one to another, tenderhearted, forgiving one another. In Yeshua's name, Amen."
+     ]},
     {"id": "watch-isaiah-53", "category": "watching", "title": "He came once, He will come again",
      "after": "isaiah-53-suffering-servant",
      "refs": ["Isaiah 53:5", "Hebrews 9:28", "Acts 1:11"],
@@ -1187,6 +1209,22 @@
        "Lord Yeshua, praise be to Your name. You are faithful and true. You said: Therefore be ye also ready: for in such an hour as ye think not the Son of man cometh. I do not know the hour, but I can be ready today.",
        "Watch therefore, for ye know neither the day nor the hour. Keep me awake in a sleepy world, not counting days, but living each one as Yours.",
        "Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak. Where my flesh is weak, be my strength, until You come. Your will be done today. I will ask again tomorrow, and every day until You come. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-to-him-that-overcometh", "category": "watching", "title": "Be watchful, and keep my garments", "after": "to-him-that-overcometh",
+     "refs": ["Revelation 3:1-3", "Revelation 16:15", "Revelation 3:11"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "overcome", "hold fast", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord Yeshua, glory to Your name. You said to Sardis: Be watchful, and strengthen the things which remain. Wake me wherever I have a name that I live and am dead.",
+       "Behold, You come as a thief. Blessed is he that watcheth, and keepeth his garments. Keep my garments clean, that I may walk with You in white.",
+       "Behold, You come quickly. Help me hold that fast which I have, that no man take my crown, until You come. In Yeshua's name, Amen."
+     ]},
+    {"id": "watch-enduring-until-he-comes", "category": "watching", "title": "Here is the patience of the saints", "after": "enduring-until-he-comes",
+     "refs": ["Revelation 14:12", "1 Kings 17:16", "Revelation 3:11"],
+     "tags": ["watch", "watching", "wait", "waiting", "ready", "readiness", "endure", "endurance", "patience", "coming", "second coming", "return", "end times", "last days", "prophecy"],
+     "text": [
+       "Lord, glory to Your name. Here is the patience of the saints: here are they that keep the commandments of God, and the faith of Jesus. Give me that patience while I wait for You, and keep me from every deceiver.",
+       "The barrel of meal wasted not, neither did the cruse of oil fail, according to Your word. Feed me one day at a time, and let me not fear the days I cannot see.",
+       "Behold, You come quickly. Help me to hold that fast which I have, that no man take my crown. In Yeshua's name, Amen."
      ]},
     {"id": "morning-first", "category": "morning", "title": "Before the day begins",
      "refs": ["Mark 1:35", "Matthew 6:33", "Psalms 55:17"],

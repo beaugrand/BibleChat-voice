@@ -147,6 +147,42 @@
   }
  },
  {
+  "id": "1-corinthians-6-forgiving-instead-of-suing",
+  "title": "1 Corinthians 6:1-11: forgiving instead of suing",
+  "category": "Foundations",
+  "image": "img/1-corinthians-6-forgiving-instead-of-suing.jpg",
+  "opening_question": "Paul asks how a believer can take a brother to law before the unjust. What did Paul say, what did Yeshua say about the one who sues you, how often are we to forgive, and what does it ask of us? Christians read the limits of this teaching differently, and each reading is shown with its own verses.",
+  "steps": 7,
+  "step_questions": [
+   "What did Paul ask about a believer who goes to law against another believer? Before whom did he say they should not go, and who does he say will judge the world?",
+   "What did Yeshua tell His disciples to do when a brother sins against them? Who comes first, who comes second, and who comes last?",
+   "What does Paul say is better than going to law with a brother? Compare what Yeshua said about someone who would sue you and take your coat.",
+   "How many times did Peter think was enough to forgive, and what did Yeshua answer? Why does Paul say to forgive, and what does Yeshua say about the one who does not forgive?",
+   "What do Paul, Peter and Proverbs say about paying back evil? What are we told to do instead, and who will repay?",
+   "What does Paul say about who will not inherit the kingdom of God, and what does he say about the believers in Corinth? Why does Paul remind them of what they were?",
+   "Christians read this teaching differently: does it forbid every lawsuit, or only a lawsuit between believers before unbelievers? Paul also used Roman law, and Paul wrote that rulers bear the sword. What do the verses say, and what do they not say?"
+  ],
+  "books": [
+   "1 Corinthians",
+   "1 Peter",
+   "Acts",
+   "Colossians",
+   "Daniel",
+   "Ephesians",
+   "Luke",
+   "Matthew",
+   "Proverbs",
+   "Romans",
+   "Titus"
+  ],
+  "show": 8,
+  "verses": 52,
+  "minutes": 40,
+  "anim": {
+   "kind": "light"
+  }
+ },
+ {
   "id": "a-bible-in-their-hand",
   "title": "A Bible in their hand",
   "category": "Foundations",
@@ -857,6 +893,61 @@
   "verses": 67,
   "minutes": 50,
   "group": "Friday night Bible study",
+  "read_along": {
+   "label": "TS2009",
+   "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+  },
+  "anim": {
+   "kind": "light"
+  }
+ },
+ {
+  "id": "enduring-until-he-comes",
+  "title": "Enduring until He comes",
+  "category": "Prophecy",
+  "image": "img/enduring-until-he-comes.jpg",
+  "opening_question": "Yeshua said \"he that shall endure unto the end, the same shall be saved.\" What does Scripture warn us of before He comes (deception, persecution, the mark of the beast, Babylon), and how did God provide for His people in hard times before?",
+  "share": "Enduring until He comes: deception, persecution, the mark, Babylon, and how God fed His people in hard times.",
+  "steps": 10,
+  "step_questions": [
+   "Yeshua said who \"shall be saved\". What comes before the end, what happens to the love of many, and what does He ask of us?",
+   "What were Yeshua's first words when the disciples asked about His coming? How do deceivers come, why do people believe a lie, and how did the Bereans test what they heard?",
+   "What did Yeshua say the world would do to His followers? What did Peter call the trial, and what was promised to the church in Smyrna and to Philadelphia?",
+   "What is the mark of the beast, who receives it, and what can a person not do without it? What does God put on the foreheads of His servants, and who are named over against the beast?",
+   "Who is Babylon the great, what is her sin, and why does a voice from heaven say \"Come out of her, my people\"? Where did the prophets say the same words before?",
+   "When Elijah stood against Ahab and the rain stopped, how did God feed him, first by the brook and then at Zarephath? What did God do when Elijah wanted to die?",
+   "How did God feed Israel in the wilderness, and what was manna meant to teach? What does Yeshua say about daily bread? And where does Scripture tell people to store up?",
+   "What does Psalm 91 promise the one who dwells in the secret place? How did Satan use this psalm, how did Yeshua answer, and what do Daniel's friends and Hebrews 11 add?",
+   "In the plagues on Egypt, where were God's people? What does Isaiah promise the one who walks righteously? And where is the woman of Revelation 12 kept and fed?",
+   "Living it out: what does Yeshua tell us to watch for in our own hearts? What should we hold fast, and what does God promise to those who suffer a while?"
+  ],
+  "books": [
+   "1 John",
+   "1 Kings",
+   "1 Peter",
+   "2 Corinthians",
+   "2 Thessalonians",
+   "2 Timothy",
+   "Acts",
+   "Daniel",
+   "Deuteronomy",
+   "Exodus",
+   "Genesis",
+   "Hebrews",
+   "Isaiah",
+   "Jeremiah",
+   "John",
+   "Luke",
+   "Mark",
+   "Matthew",
+   "Philippians",
+   "Proverbs",
+   "Psalms",
+   "Revelation"
+  ],
+  "show": 10,
+  "verses": 167,
+  "minutes": 80,
   "read_along": {
    "label": "TS2009",
    "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
@@ -3904,6 +3995,47 @@
    "x": 50,
    "y": 22,
    "s": 30
+  }
+ },
+ {
+  "id": "to-him-that-overcometh",
+  "title": "To him that overcometh: the letters to the seven churches",
+  "category": "Prophecy",
+  "image": "img/to-him-that-overcometh.jpg",
+  "opening_question": "Before the seals, the trumpets and the beast, Yeshua sends seven letters to His people. Each one says \"I know thy works\" and ends with a promise \"to him that overcometh\". What does He praise, what does He warn against, and what does He tell His people to do until He comes?",
+  "share": "Yeshua's seven letters in Revelation 2 and 3: what He tells His people to do, and to avoid, until He comes.",
+  "steps": 9,
+  "step_questions": [
+   "Who speaks to the seven churches, how does John see Him, and what are the seven stars and the seven golden candlesticks?",
+   "Ephesus: what did they do well, what had they left, and what three things did He tell them to do?",
+   "Smyrna: what did they lack, what did they have, and what did He tell them to do in the face of prison and tribulation?",
+   "Pergamos: where did they live, what did they hold fast, and what teaching did He say they had among them?",
+   "Thyatira: what was growing there, what did they put up with, and what did He tell the rest to do until He comes?",
+   "Sardis: what name did they have, what did He find, and what happens if they do not watch?",
+   "Philadelphia: what door did He set before them, what had they kept with little strength, and what did He promise them?",
+   "Laodicea: what did they say about themselves, what did Yeshua see, and what did He counsel them to buy?",
+   "Living it out: what does every letter begin and end with, how do His people overcome, and what does He tell them to do and to avoid until He comes?"
+  ],
+  "books": [
+   "1 John",
+   "1 Kings",
+   "1 Thessalonians",
+   "Colossians",
+   "Genesis",
+   "John",
+   "Matthew",
+   "Numbers",
+   "Revelation"
+  ],
+  "show": 8,
+  "verses": 88,
+  "minutes": 55,
+  "read_along": {
+   "label": "TS2009",
+   "url": "https://www.bible.com/bible/316/{book}.{c}.TS2009"
+  },
+  "anim": {
+   "kind": "stars"
   }
  },
  {
