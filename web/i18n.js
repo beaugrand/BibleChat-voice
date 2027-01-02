@@ -7,6 +7,8 @@ const I18N_LANGS = {en: ["🇺🇸", "English"], de: ["🇩🇪", "Deutsch"], es
 const I18N_ORDER = ["de", "es", "fr", "pt", "zh", "ru", "ko"];
 /* lines that so far exist only in German and Spanish: [de, es]. Other languages show the English. */
 const I18N_DE_ES = {
+"glory to Your name": ["Ehre sei Deinem Namen", "gloria a Tu nombre"],
+"Father, glory to Your name.": ["Vater, Ehre sei Deinem Namen.", "Padre, gloria a Tu nombre."],
 "and": ["und", "y"],
 "I bring before You:": ["Ich bringe vor Dich:", "Traigo delante de Ti:"],
 "This is what I ask:": ["Darum bitte ich:", "Esto es lo que pido:"],
