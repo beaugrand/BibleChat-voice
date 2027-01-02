@@ -7,6 +7,18 @@ const I18N_LANGS = {en: ["🇺🇸", "English"], de: ["🇩🇪", "Deutsch"], es
 const I18N_ORDER = ["de", "es", "fr", "pt", "zh", "ru", "ko"];
 /* lines that so far exist only in German and Spanish: [de, es]. Other languages show the English. */
 const I18N_DE_ES = {
+"and": ["und", "y"],
+"I bring before You:": ["Ich bringe vor Dich:", "Traigo delante de Ti:"],
+"This is what I ask:": ["Darum bitte ich:", "Esto es lo que pido:"],
+"Write it myself": ["Selbst schreiben", "Escribirla yo"],
+"Replace the words you typed with this prayer?": ["Deine Worte durch dieses Gebet ersetzen?", "¿Reemplazar tus palabras con esta oración?"],
+"Category": ["Kategorie", "Categoría"],
+"Use one of our prayers as a guide (optional)": ["Eines unserer Gebete als Vorlage (freiwillig)", "Usar una de nuestras oraciones como guía (opcional)"],
+"Who are you praying for?": ["Für wen betest du?", "¿Por quién oras?"],
+"Add": ["Hinzufügen", "Añadir"],
+"Their situation": ["Ihre Lage", "Su situación"],
+"Add this person": ["Diese Person hinzufügen", "Añadir a esta persona"],
+"What are you asking for? (healing, a change of heart, a change in the situation…)": ["Worum bittest du? (Heilung, ein verändertes Herz, eine veränderte Lage…)", "¿Qué pides? (sanidad, un cambio de corazón, un cambio en la situación…)"],
 "Write my own prayer": ["Eigenes Gebet schreiben", "Escribir mi propia oración"],
 "Edit my prayer": ["Mein Gebet bearbeiten", "Editar mi oración"],
 "I prayed this today": ["Heute gebetet", "Hoy oré esto"],

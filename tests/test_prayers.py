@@ -172,6 +172,16 @@ out.next = P.countDay(a, new Date(2027, 0, 3, 0, 5));
         self.assertEqual(o["same"], o["first"])
         self.assertEqual(o["next"], {"n": 2, "first": "2027-01-02", "last": "2027-01-03"})
 
+    def test_my_own_prayer_takes_names_situation_and_request(self):
+        """✍ Each name with its situation opens the prayer, the request comes at the end, before the Amen."""
+        o = self.run_js("""
+out.full = P.compose({names: [{n: "Ann", s: "surgery on Monday."}, {n: "Ben", s: ""}, {n: "Cal", s: "looking for work"}], body: ["Father, help.", "In Yeshua's name, Amen."], ask: "heal them"});
+out.slot = P.compose({names: [{n: "Ann", s: ""}], body: ["Bless [name] today. Amen."]});
+""")
+        self.assertEqual(o["full"], ["I bring before You: Ann – surgery on Monday; Ben; Cal – looking for work.", "Father, help.",
+                                     "This is what I ask: heal them.", "In Yeshua's name, Amen."])
+        self.assertEqual(o["slot"], ["Bless Ann today. Amen."])
+
     def test_copy_the_whole_prayer(self):
         """📋 Copy the whole prayer: a prayer of the Bible copies its verses (it once copied only its title, twice)."""
         o = self.run_js("""
