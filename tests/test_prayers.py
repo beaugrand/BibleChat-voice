@@ -161,6 +161,17 @@ out.mine = P.forPath({{id: "mine-1", title: "Not afraid", steps: [{{refs: ["Isai
         self.assertIsNone(o["noWatch"])                          # other paths have none
         self.assertEqual(o["mine"], "fear-not")                  # a path someone made: the closest library prayer
 
+    def test_prayed_counts_once_a_day(self):
+        """🙏 I prayed this today: one count for each day, however often it is tapped."""
+        o = self.run_js("""
+const a = P.countDay(undefined, new Date(2027, 0, 2, 8)); out.first = a;
+out.same = P.countDay(a, new Date(2027, 0, 2, 23));
+out.next = P.countDay(a, new Date(2027, 0, 3, 0, 5));
+""")
+        self.assertEqual(o["first"], {"n": 1, "first": "2027-01-02", "last": "2027-01-02"})
+        self.assertEqual(o["same"], o["first"])
+        self.assertEqual(o["next"], {"n": 2, "first": "2027-01-02", "last": "2027-01-03"})
+
     def test_copy_the_whole_prayer(self):
         """📋 Copy the whole prayer: a prayer of the Bible copies its verses (it once copied only its title, twice)."""
         o = self.run_js("""
