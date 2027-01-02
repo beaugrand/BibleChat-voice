@@ -3,6 +3,7 @@ closing prayer, every book of the Bible has a prayer for 🙏 Pray in Read, writ
 versions of BibleChat carry the feature, and the AI prayer on the computer is built only on the verses it is given."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -173,14 +174,26 @@ out.next = P.countDay(a, new Date(2027, 0, 3, 0, 5));
         self.assertEqual(o["next"], {"n": 2, "first": "2027-01-02", "last": "2027-01-03"})
 
     def test_my_own_prayer_takes_names_situation_and_request(self):
-        """✍ Each name with its situation opens the prayer, the request comes at the end, before the Amen."""
+        """✍ Praise follows the opening words to God, then each name with its situation, the request comes at the end, before the Amen."""
         o = self.run_js("""
 out.full = P.compose({names: [{n: "Ann", s: "surgery on Monday."}, {n: "Ben", s: ""}, {n: "Cal", s: "looking for work"}], body: ["Father, help.", "In Yeshua's name, Amen."], ask: "heal them"});
 out.slot = P.compose({names: [{n: "Ann", s: ""}], body: ["Bless [name] today. Amen."]});
 """)
-        self.assertEqual(o["full"], ["I bring before You: Ann – surgery on Monday; Ben; Cal – looking for work.", "Father, help.",
+        self.assertEqual(o["full"], ["Father, glory to Your name. Help.", "I bring before You: Ann – surgery on Monday; Ben; Cal – looking for work.",
                                      "This is what I ask: heal them.", "In Yeshua's name, Amen."])
-        self.assertEqual(o["slot"], ["Bless Ann today. Amen."])
+        self.assertEqual(o["slot"], ["Father, glory to Your name.", "Bless Ann today. Amen."])
+
+    def test_every_written_prayer_praises_right_after_speaking_to_god(self):
+        """"Our Father … hallowed be Thy name": praise comes first. The Bible's own recorded prayers stay as written."""
+        praise = {"": r"glory to|praise be|I praise|I worship|hallowed|holy is Your name|blessed be|holy, holy|how excellent is|bless the Lord|joyful noise|give thanks to You|I will praise",
+                  ".es": r"gloria|alabad|alabo|alabar|santo es|santificado|bendito|bendice|bendeciré|santo, santo|cuán grande|cuán glorioso|cantad|canto alegre|alegres|te adoro|bueno es",
+                  ".de": r"Ehre sei|gelobt|lobe|loben|preise|gepriesen|heilig|geheiligt|herrlich|jauchze|danken|danke Dir|bete Dich an"}
+        written = [p["id"] for p in DATA["prayers"] if not p.get("by")]
+        for lang, words in praise.items():
+            d = json.loads(read("web", f"prayers{lang}.json"))["prayers"]
+            texts = {p["id"]: p.get("text") for p in d} if isinstance(d, list) else {k: v.get("text") for k, v in d.items()}
+            for i in written:
+                self.assertRegex(texts[i][0][:260], re.compile(words, re.I), f"{i}{lang}")
 
     def test_copy_the_whole_prayer(self):
         """📋 Copy the whole prayer: a prayer of the Bible copies its verses (it once copied only its title, twice)."""

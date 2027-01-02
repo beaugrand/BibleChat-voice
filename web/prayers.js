@@ -292,8 +292,11 @@ const BCPrayers = (() => {
   /* ✍ Write my own prayer: a category (with our prayers in it as a guide), names, the situation, the prayer in a plain
      box, and what is being asked for. Saved on this device with the prayers added from a file. */
   const MAX_OWN = 100, MAX_NAMES = 20;
-  /* the prayer as it is read: the names and the situation open it, the request comes at the end, before the Amen.
+  /* the prayer as it is read: praise follows the opening words to God, then the names with their situations, the request comes at the end, before the Amen.
      "[name]" anywhere in the words is filled with the names instead. */
+  const PRAISED = /glory to|glory be|praise be|I praise|I worship|hallowed|holy is Your name|blessed be|holy, holy|how excellent is|bless the Lord|gloria a|alabado sea|alabo Tu|santo es Tu nombre|santificado|bendito sea|Ehre sei|gelobt sei|heilig ist Dein|geheiligt|gepriesen|preise/i;
+  /* a prayer that opens by speaking to God: "Lord, …", "Heavenly Father, …" */
+  const ADDRESS = /^((?:(?:Dear|O|My|Our|Heavenly|Holy|Everlasting|Almighty|Padre|Señor|Lieber|Himmlischer)\s+)?(?:Father|Lord(?: Yeshua| Jesus| God)?|God|Yahweh|Yeshua|Jesus|Abba|Padre(?: celestial)?|Señor(?: Yeshua| Jesús)?|Dios|Vater|Herr(?: Yeshua| Jesus)?|Gott)(?: in heaven)?)\s*(?:[,!:]\s*|$)([\s\S]*)$/i;
   function compose(x){
     const people = x.names || [], names = people.map(q => q.n), and = " " + T("and") + " ";
     const list = names.length > 1 ? names.slice(0, -1).join(", ") + and + names[names.length - 1] : names.join("");
@@ -303,13 +306,20 @@ const BCPrayers = (() => {
     const sentence = t => /[.!?…]$/.test(t) ? t : t + ".";
     const each = told ? people.map(q => q.s ? q.n + " – " + q.s.replace(/[.;]+$/, "") : q.n).join("; ") : list;
     const open = list && (!inside || told) ? T("I bring before You:") + " " + sentence(each) : "";
-    const out = (open ? [open] : []).concat(body);
+    /* praise comes right after we speak to God ("Our Father … hallowed be Thy name"), then the names */
+    if(!PRAISED.test((body[0] || "").slice(0, 230))){
+      const m = ADDRESS.exec(body[0] || "");
+      if(m) body[0] = m[1] + ", " + T("glory to Your name") + "." + (m[2] ? " " + m[2].charAt(0).toUpperCase() + m[2].slice(1) : "");
+      else body.unshift(T("Father, glory to Your name."));
+    }
+    const out = body;
     if(x.ask){
       let end = "Amen.";
       const m = /(?:^|\s+)((?:In|Through)\s[^.!?]{0,60},\s*)?Amen[.!]?\s*$/i.exec(out[out.length - 1] || "");
       if(m){ if(m[1]) end = m[1] + "Amen."; const rest = out[out.length - 1].slice(0, m.index).trim(); if(rest) out[out.length - 1] = rest; else out.pop(); }
       out.push(T("This is what I ask:") + " " + sentence(x.ask), end);
     }
+    if(open) out.splice(1, 0, open);
     return out;
   }
   const nameChips = () => { const box = root.querySelector(".pr-names"); if(box) box.innerHTML = S.names.map((q, i) => `<div class="pr-person"><span><b>${esc(q.n)}</b>${q.s ? " – " + esc(q.s) : ""}</span><button type="button" class="pv-chip pr-unname" data-i="${i}" aria-label="${esc(T("Remove") + " " + q.n)}">✕ ${esc(T("Remove"))}</button></div>`).join(""); };
@@ -403,7 +413,7 @@ const BCPrayers = (() => {
     const a = S.about;
     return `Write a short prayer (about 150 words) about: "${a.question}".\n\nBuild it only on these Bible verses${P.bibleName ? " (" + P.bibleName() + ")" : ""}, and name the reference in brackets after each line that uses one:\n`
       + a.passages.map(x => `${x.ref} ${x.text || ""}`.trim()).join("\n")
-      + "\n\nDo not quote any verse that is not in this list, and do not change the words of the ones you quote. Speak to God reverently, in plain words, and end in Yeshua's name.";
+      + "\n\nDo not quote any verse that is not in this list, and do not change the words of the ones you quote. Speak to God reverently, in plain words; right after you first address Him, praise His name (as in \"hallowed be Your name\" — say it plainly, no quotation marks); and end in Yeshua's name.";
   }
   async function aiWrite(btn){
     const box = root.querySelector("#prAi"); if(!box || !P.aiWrite) return;
