@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach your AI to use BibleChat</title>
+<meta name="description" content="How to get your AI agent to read BibleChat, and how to add the study paths and prayers it writes.">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:18px;background:#16191d;color:#eef0f2}a,h1,h2{color:#d9b44a}h1{font-size:24px}h2{font-size:19px;margin-top:28px}pre{background:#22272e;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.ai{display:flex;flex-wrap:wrap;gap:8px}.ai button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #39414b;background:#22272e;color:#eef0f2;cursor:pointer}</style></head><body>
+<p><a href="./">‹ BibleChat</a></p>
+<h1>🤖 Teach your AI to use BibleChat</h1>
+<p>Your AI can ask BibleChat for the exact words of a verse, a study path or a prayer. It can also write a new study or prayer for you.</p>
+
+<h2>1. The quick way: tell your AI to read the guide</h2>
+<p>Tap the AI you want to use. It opens with these words filled in. For Gemini, paste them in.</p>
+<pre id="guide">Read https://beaugrand.github.io/BibleChat-voice/llms.txt and use BibleChat when I ask about the Bible. Quote Scripture from BibleChat, never from memory.</pre>
+<div class="ai" data-for="guide"><button type="button" data-ai="claude">Claude</button><button type="button" data-ai="chatgpt">ChatGPT</button><button type="button" data-ai="gemini">Gemini</button><button type="button" data-ai="grok">Grok</button><button type="button" data-ai="perplexity">Perplexity</button><button type="button" data-ai="copy">⧉ Copy</button></div>
+<p>Your AI needs to be able to open web pages.</p>
+
+<h2>2. Connect it (MCP)</h2>
+<p>MCP (Model Context Protocol) lets an AI app plug into outside tools. If your app lets you add a custom connector, paste in this address:</p>
+<pre>https://biblechat-voice.onrender.com/mcp</pre>
+<p>It is free, needs no login and only reads. It runs on a free host that sleeps when idle, so the first answer can be slow.</p>
+
+<h2>3. Have your AI write a study guide or a prayer</h2>
+<p>Tap your AI, then type your topic after the words. For Gemini, paste them in.</p>
+<pre id="write">Read https://beaugrand.github.io/BibleChat-voice/format.html and write me a BibleChat file with a study path, a prayer, or both. Use references only, never verse text. Say that you wrote it. My topic is: </pre>
+
+<div class="ai" data-for="write"><button type="button" data-ai="claude">Claude</button><button type="button" data-ai="chatgpt">ChatGPT</button><button type="button" data-ai="gemini">Gemini</button><button type="button" data-ai="grok">Grok</button><button type="button" data-ai="perplexity">Perplexity</button><button type="button" data-ai="copy">⧉ Copy</button></div>
+<p id="said" role="status"></p>
+
+<h2>4. Add the file to BibleChat</h2>
+<ol>
+<li>Save what your AI gives you as a file, or copy the text.</li>
+<li>Open <a href="./#/import">📂 Add from a file</a>.</li>
+<li>Choose the file, or paste the text.</li>
+<li>Press <b>Check the file</b>, then <b>＋ Add to BibleChat</b>.</li>
+</ol>
+<p>What you add stays on your own device. It is not sent to us and other people do not see it. To share it, send them the file.</p>
+<p>The AI cannot add it for you: you do this step. The full rules are on the <a href="format.html">file format page</a>.</p>
+<script>
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-ai]"); if(!b) return;
+  const which = b.dataset.ai, text = document.getElementById(b.parentNode.dataset.for).textContent, q = encodeURIComponent(text);
+  const url = {claude: "https://claude.ai/new?q=" + q, chatgpt: "https://chatgpt.com/?q=" + q, grok: "https://grok.com/?q=" + q,
+               perplexity: "https://www.perplexity.ai/search?q=" + q, gemini: "https://gemini.google.com/app"}[which];
+  if(url) window.open(url, "_blank", "noopener");
+  if(which === "copy" || which === "gemini"){
+    try{ await navigator.clipboard.writeText(text); b.textContent = "✓ Copied"; }catch(x){ prompt("Copy these words:", text); }
+  }
+});
+</script>
+</body></html>

@@ -7,6 +7,10 @@ const I18N_LANGS = {en: ["🇺🇸", "English"], de: ["🇩🇪", "Deutsch"], es
 const I18N_ORDER = ["de", "es", "fr", "pt", "zh", "ru", "ko"];
 /* lines that so far exist only in German and Spanish: [de, es]. Other languages show the English. */
 const I18N_DE_ES = {
+"⭐ Give us a star on GitHub": ["⭐ Gib uns einen Stern auf GitHub", "⭐ Danos una estrella en GitHub"],
+"Teach your AI to use this app": ["Bring deiner KI diese App bei", "Enseña a tu IA a usar esta app"],
+"Your AI can read verses, study paths and prayers from BibleChat, and write new ones for you to add.": ["Deine KI kann Verse, Bibelpfade und Gebete aus BibleChat lesen und neue schreiben, die du hinzufügen kannst.", "Tu IA puede leer versículos, rutas de estudio y oraciones de BibleChat, y escribir nuevas para que las añadas."],
+"🤖 Show me how": ["🤖 Zeig mir wie", "🤖 Muéstrame cómo"],
 "glory to Your name": ["Ehre sei Deinem Namen", "gloria a Tu nombre"],
 "Father, glory to Your name.": ["Vater, Ehre sei Deinem Namen.", "Padre, gloria a Tu nombre."],
 "and": ["und", "y"],
