@@ -19,6 +19,7 @@
 
 ## Status
 
+- 1 January 2027 (at the next publish; **not test printed**): **📕 Hans's pen notes on the book's Welcome page:** Aramaic added to the original languages, "Grab a pen" under How to use this book, and "QR code". A short history of the 66 books and the Ethiopian canon is still waiting for his approval of the wording. File: `packaging/build_book.py`.
 - 1 January 2027 (phone once merged; computers with the next release; **not tried on a real phone**): **💍 Husband and wife, step 10, now reads Proverbs 5:15-23** (it stopped at verse 19), so the passage is whole. The printed book download gets it at the next publish. Files: `packaging/paths/husband-and-wife.json`, `web/paths/`, `web/sw.js` (`bc-shell-v97`).
 - 1 January (phone once merged; computers with the next release): **Memory pictures removed** from "It Is Written" at Hans's request. The study path, verses and quiz stay. `web/sw.js` (`bc-shell-v96`).
 - 1 January 2027, later still (phone once merged; **not yet test printed**): **📕 The printed book now flips on the SHORT edge.** Hans said the back pages came out upside down. Back sides are no longer turned in the file, and the Home page tells the print shop to flip on the short edge. **On a phone there is now a save button:** the file is fetched while the app stays open (a note says it takes a little while on a phone connection), then "💾 Save or print this file" opens the phone's share sheet, so the app is no longer covered by the file with no way back. This replaces the long-edge wording below. Phone cache v94.
