@@ -34,7 +34,9 @@
 </ol>
 <p>What you add stays on your own device. It is not sent to us and other people do not see it. To share it, send them the file.</p>
 <p>The AI cannot add it for you: you do this step. The full rules are on the <a href="format.html">file format page</a>.</p>
+<script src="visits.js"></script>
 <script>
+BCVisits.start("/teach.html", "Teach your AI");
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-ai]"); if(!b) return;
   const which = b.dataset.ai, text = document.getElementById(b.parentNode.dataset.for).textContent, q = encodeURIComponent(text);
