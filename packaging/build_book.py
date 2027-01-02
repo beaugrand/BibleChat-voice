@@ -42,6 +42,12 @@ WELCOME = ("I made this book because I wanted to go back to the roots of Scriptu
            "to look at the original languages, down to the letters themselves, like Paleo Hebrew, Aramaic and Ge'ez. This study "
            "holds the 66 books we have all been handed, and it also makes room for the books of the Ethiopian canon, "
            "because both are dear to my heart. Walk with me, and let's go back to the source.")
+HISTORY_TITLE = "The 66 books and the Ethiopian canon"
+HISTORY = ("Christians have not all had the same list. In 367, Bishop Athanasius of Alexandria listed the 27 New Testament "
+           "books we know today, and councils at Hippo (393) and Carthage (397) accepted them. Their Old Testament also held "
+           "some books of the Apocrypha. At the Reformation, Protestants kept 39 Old Testament books, and the Westminster "
+           "Confession (1647) names the 66. The Ethiopian Orthodox Church counts 81 books, including Enoch, Jubilees and "
+           "Meqabyan. Enoch survives complete only in Ge'ez.")
 GIVE = (("Cash App: $HansBeaugrand", "https://cash.app/$HansBeaugrand"),
         ("Venmo: @Hans-Beaugrand", "https://venmo.com/u/Hans-Beaugrand"))
 esc = html.escape
@@ -199,6 +205,7 @@ def sections(T: Text, pages: dict, edition: str) -> list[tuple[str, str]]:
                        'Each step prints its first verse; read the rest of the listed passages in your Bible or by the code. '
                        'Books outside the 66 come from the Ethiopian Canon or the 1840 Book of Jasher and are labelled. '
                        'Study notes and questions quote the King James wording. Scan a QR code to open the study, verse or prayer in BibleChat.</p>')]
+    out.append(("history", f"<h2>{esc(HISTORY_TITLE)}</h2><p>{esc(HISTORY)}</p>"))
     closing = {}
     for pr in prayers:
         if pr.get("category") == "paths":
@@ -350,7 +357,7 @@ def write_pdf(T: Text, out: str, edition: str) -> dict:
                 raise SystemExit(f"build_book: no page found for {sorted(missing)[:5]}")
             pages = {k: v for k, v in found.items() if "--" not in k}
         browser.close()
-    book_pages = {"paths": {k: v for k, v in pages.items() if not k.startswith("pr-") and k not in ("cover", "welcome", "contents")},
+    book_pages = {"paths": {k: v for k, v in pages.items() if not k.startswith("pr-") and k not in ("cover", "welcome", "history", "contents")},
                   "prayers": {k[3:]: v for k, v in pages.items() if k.startswith("pr-")}}
     for pid, prayer_id in closing_ids().items():
         if pid + "--prayer" in found:
