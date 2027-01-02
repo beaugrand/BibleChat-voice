@@ -161,6 +161,27 @@ out.mine = P.forPath({{id: "mine-1", title: "Not afraid", steps: [{{refs: ["Isai
         self.assertIsNone(o["noWatch"])                          # other paths have none
         self.assertEqual(o["mine"], "fear-not")                  # a path someone made: the closest library prayer
 
+    def test_prayed_counts_once_a_day(self):
+        """🙏 I prayed this today: one count for each day, however often it is tapped."""
+        o = self.run_js("""
+const a = P.countDay(undefined, new Date(2027, 0, 2, 8)); out.first = a;
+out.same = P.countDay(a, new Date(2027, 0, 2, 23));
+out.next = P.countDay(a, new Date(2027, 0, 3, 0, 5));
+""")
+        self.assertEqual(o["first"], {"n": 1, "first": "2027-01-02", "last": "2027-01-02"})
+        self.assertEqual(o["same"], o["first"])
+        self.assertEqual(o["next"], {"n": 2, "first": "2027-01-02", "last": "2027-01-03"})
+
+    def test_my_own_prayer_takes_names_situation_and_request(self):
+        """✍ Each name with its situation opens the prayer, the request comes at the end, before the Amen."""
+        o = self.run_js("""
+out.full = P.compose({names: [{n: "Ann", s: "surgery on Monday."}, {n: "Ben", s: ""}, {n: "Cal", s: "looking for work"}], body: ["Father, help.", "In Yeshua's name, Amen."], ask: "heal them"});
+out.slot = P.compose({names: [{n: "Ann", s: ""}], body: ["Bless [name] today. Amen."]});
+""")
+        self.assertEqual(o["full"], ["I bring before You: Ann – surgery on Monday; Ben; Cal – looking for work.", "Father, help.",
+                                     "This is what I ask: heal them.", "In Yeshua's name, Amen."])
+        self.assertEqual(o["slot"], ["Bless Ann today. Amen."])
+
     def test_copy_the_whole_prayer(self):
         """📋 Copy the whole prayer: a prayer of the Bible copies its verses (it once copied only its title, twice)."""
         o = self.run_js("""

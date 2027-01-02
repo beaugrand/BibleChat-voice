@@ -19,6 +19,7 @@
 
 ## Status
 
+- 2 January 2027 (phone once merged; computers with the next release; **not yet tried on a real phone; German and Spanish not checked by a native speaker**): **🙏 "I prayed this today" and ✍ "Write my own prayer".** Under each prayer, also the closing prayer of a study, a button counts the days you prayed it (once a day). On the Prayers page you can write your own: pick a category and one of our prayers as a guide, add and remove names, each with their own situation, write the prayer and what you ask for. Counts and your prayers stay on the device only (clearing the browser's data removes them) and are not in the printed book. Files: `web/prayers.js`, `web/i18n.js`, `web/sw.js` (`bc-shell-v98`), `tests/test_prayers.py`.
 - 1 January 2027 (at the next publish; **not test printed**): **📕 Hans's pen notes on the book's Welcome page:** Aramaic added to the original languages, "Grab a pen" under How to use this book, and "QR code". A short history of the 66 books and the Ethiopian canon, wording approved by Hans, now follows the Welcome page. File: `packaging/build_book.py`.
 - 1 January 2027 (phone once merged; computers with the next release; **not tried on a real phone**): **💍 Husband and wife, step 10, now reads Proverbs 5:15-23** (it stopped at verse 19), so the passage is whole. The printed book download gets it at the next publish. Files: `packaging/paths/husband-and-wife.json`, `web/paths/`, `web/sw.js` (`bc-shell-v97`).
 - 1 January (phone once merged; computers with the next release): **Memory pictures removed** from "It Is Written" at Hans's request. The study path, verses and quiz stay. `web/sw.js` (`bc-shell-v96`).
@@ -377,6 +378,7 @@ You find it on Home (the announcement card), on the Love tab, under Study Paths 
 **Sharing and practical**
 - Share a verse by text or email; the link opens straight to that verse.
 - Love Donations button with Cash App QR code. On the phone the Love tab starts with tabs, **♥ Donate · ℹ About · ⛪ Churches · 💡 Ideas**, that stay at the top while scrolling and jump to each part, so it's clear there is more below the donation.
+- **🙏 I prayed this today** counts the days you prayed a prayer; **✍ Write my own prayer** makes your own, with names, each one's situation and your request. Both stay on the device.
 - **💡 Suggest a feature** (Love tab on the phone, Love Donations on the computer): **📨 Send to Hans** needs no account; FormSubmit.co passes the idea on to Hans's inbox only when Send is pressed (an optional email field lets him answer). Email and GitHub are small extra links.
 - Works offline (phone after first open: the KJV, the Ethiopian Canon, the Study Paths and all study data are fetched in the background; computer except downloads and the daily update check). On a weak phone connection a Bible download is tried 3 times; if it still fails, the app says so and offers Try again, the King James Version or another Bible. Windows icon, Linux menu entry, Linux build for older processors.
 

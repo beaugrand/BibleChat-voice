@@ -19,7 +19,8 @@ const BCPrayers = (() => {
   const WRITTEN_NOTE = "A prayer written for BibleChat from these verses. The prayer is the words of a man, not Scripture; the verses are Scripture.";
   const BIBLE_NOTE = "A prayer the Bible itself records. These are the verses, in the Bible you are reading.";
   const MINE_NOTE = "Added from a file on this device. The prayer is the words of whoever made the file, not Scripture, and BibleChat has not checked them; the verses are Scripture.";
-  const noteFor = p => p.mine ? MINE_NOTE : written(p) ? WRITTEN_NOTE : BIBLE_NOTE;
+  const OWN_NOTE = "You wrote this prayer. It stays on this device. Your words are not Scripture; any verses shown with it are.";
+  const noteFor = p => p.own ? OWN_NOTE : p.mine ? MINE_NOTE : written(p) ? WRITTEN_NOTE : BIBLE_NOTE;
   const MINE_CAT = {id: "mine", icon: "✍", name: "Your prayers"};
   /* ✍ the reader's own prayers (added from a BibleChat file, web/paths.js) stand first in the library on this device */
   function withMine(d){
@@ -28,6 +29,29 @@ const BCPrayers = (() => {
     d.categories = (M.length ? [MINE_CAT] : []).concat(d._base.categories); d.prayers = M.concat(d._base.prayers);
     d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); }
     return d;
+  }
+  /* 🙏 I prayed this today: how many days this prayer has been prayed, kept on this device only. A second tap the same
+     day changes nothing. */
+  const PRAYED = "prayers.prayed";
+  const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  function countDay(record, date){
+    const day = dayKey(date || new Date());
+    if(!record) return {n: 1, first: day, last: day};
+    return record.last === day ? record : {n: record.n + 1, first: record.first, last: day};
+  }
+  const store = () => A || BCPaths.adapter();
+  const prayedAll = () => store().get(PRAYED, {}) || {};
+  function niceDay(key){
+    const [y, m, d] = String(key).split("-").map(Number), date = new Date(y, m - 1, d);
+    return date.toLocaleDateString(uiLang(), Object.assign({month: "long", day: "numeric"}, y === new Date().getFullYear() ? {} : {year: "numeric"}));
+  }
+  function prayedHtml(p){
+    const r = prayedAll()[p.id], done = !!r && r.last === dayKey(new Date());
+    return `<div class="pr-prayed-box"><button class="pv-btn pv-primary pr-prayed"${done ? " disabled" : ""}>${done ? "✓ " + esc(T("Prayed today")) : "🙏 " + esc(T("I prayed this today"))}</button>${r ? `<p class="pv-small">${esc(T("Days you prayed this:"))} <b>${r.n}</b> · ${esc(T("since"))} ${esc(niceDay(r.first))}</p>` : ""}</div>`;
+  }
+  function markPrayed(p, box){
+    const all = prayedAll(); all[p.id] = countDay(all[p.id]); store().set(PRAYED, all);
+    box.outerHTML = prayedHtml(p);
   }
   const AI_NOTE = "Written by an AI from the verses below. It is not Scripture: read it against them.";
 
@@ -227,7 +251,7 @@ const BCPrayers = (() => {
     const groups = d.categories.filter(c => S.cat === "all" || c.id === S.cat).map(c => { const ps = list.filter(p => p.category === c.id); return ps.length ? `<details class="pr-tsec${S.q ? " sw-q" : ""}" data-name="${esc(c.id)}"${(S.q || S.cat !== "all" || openSecs().includes(c.id)) ? " open" : ""}><summary><span>${c.icon} ${esc(T(c.name))}</span><small>${ps.length}</small></summary><div class="pr-grid">${ps.map(cardHtml).join("")}</div></details>` : ""; }).join("");
     const arrived = S.arrived; S.arrived = false;
     frame("🙏 " + T("Prayers"), `${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared the BibleChat Prayers with you."))}</b> ${esc(T("Tap a prayer to pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}<p class="pv-lead">${esc(T("Prayers drawn from the Bible, and the prayers the Bible itself records. Tap one to pray it, listen to it or share it."))}</p>
-      <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button> <button class="pv-btn pr-fromfile">📂 ${esc(T("Add from a file"))}</button></div>
+      <div class="pv-allshare"><button class="pv-btn pr-shareall">↗ ${esc(T("Share the Prayers · link or QR code"))}</button> <button class="pv-btn pr-fromfile">📂 ${esc(T("Add from a file"))}</button> <button class="pv-btn pr-write">✍ ${esc(T("Write my own prayer"))}</button></div>
       ${!S.q && S.cat === "all" ? `<div class="pr-today"><div class="pr-lab">☀ ${esc(T("Today's prayer"))}</div>${cardHtml(t)}</div>` : ""}
       <div class="pr-findbar"><input type="search" class="pr-find" placeholder="${esc(T("Find a prayer: fear, sleep, children, Psalm 91…"))}" value="${esc(S.q)}" aria-label="${esc(T("Find a prayer"))}"></div>
       <div class="pv-chips">${chips}</div>
@@ -251,9 +275,10 @@ const BCPrayers = (() => {
       ${arrived ? `<div class="pv-welcome">👋 <b>${esc(T("Someone shared this prayer with you."))}</b> ${esc(T("Pray it, listen to it, or read the verses it comes from. Free, no sign-up."))}</div>` : ""}
       ${opts && opts.intro ? `<p class="pv-lead">${esc(opts.intro)}</p>` : ""}
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-      <div class="pr-acts"><button class="pv-btn pr-listen">🔊 ${esc(T("Listen"))}</button>${p.mine ? "" : `<button class="pv-btn pr-share">↗ ${esc(T("Share"))}</button>`}<button class="pv-btn pr-copy">⧉ ${esc(T("Copy"))}</button>${p.mine ? `<button class="pv-btn pr-del">🗑 ${esc(T("Delete"))}</button>` : ""}</div>
-      <h3 class="pr-h">${esc(T(written(p) ? "Drawn from these verses" : "The prayer"))}</h3>
-      <div class="pr-verses${written(p) ? "" : " pr-big"}" id="prVerses"><p class="pv-small">${esc(T("Loading the verses…"))}</p></div>
+      ${prayedHtml(p)}
+      <div class="pr-acts"><button class="pv-btn pr-listen">🔊 ${esc(T("Listen"))}</button>${p.mine ? "" : `<button class="pv-btn pr-share">↗ ${esc(T("Share"))}</button>`}<button class="pv-btn pr-copy">⧉ ${esc(T("Copy"))}</button>${p.own ? `<button class="pv-btn pr-edit">✏ ${esc(T("Edit"))}</button>` : ""}${p.mine ? `<button class="pv-btn pr-del">🗑 ${esc(T("Delete"))}</button>` : ""}</div>
+      ${p.refs.length ? `<h3 class="pr-h">${esc(T(p.own ? "Your verses" : written(p) ? "Drawn from these verses" : "The prayer"))}</h3>
+      <div class="pr-verses${written(p) ? "" : " pr-big"}" id="prVerses"><p class="pv-small">${esc(T("Loading the verses…"))}</p></div>` : ""}
       <p class="pr-note">${esc(T(noteFor(p)))}</p>
       ${opts && opts.list && opts.list.length ? `<h3 class="pr-h">${esc(opts.listTitle || T("More prayers"))}</h3><div class="pr-grid">${opts.list.map(cardHtml).join("")}</div>` : ""}
       ${more.length ? `<h3 class="pr-h">${esc(T("More prayers:"))} ${c.icon} ${esc(T(c.name))}</h3><div class="pr-grid">${more.map(cardHtml).join("")}</div>` : ""}
@@ -264,6 +289,92 @@ const BCPrayers = (() => {
   }
   /* the verses already loaded for this prayer (the prayer page or the share screen loads them), or null */
   const versesCached = p => S.versesId === p.id ? S.verses : null;
+  /* ✍ Write my own prayer: a category (with our prayers in it as a guide), names, the situation, the prayer in a plain
+     box, and what is being asked for. Saved on this device with the prayers added from a file. */
+  const MAX_OWN = 100, MAX_NAMES = 20;
+  /* the prayer as it is read: the names and the situation open it, the request comes at the end, before the Amen.
+     "[name]" anywhere in the words is filled with the names instead. */
+  function compose(x){
+    const people = x.names || [], names = people.map(q => q.n), and = " " + T("and") + " ";
+    const list = names.length > 1 ? names.slice(0, -1).join(", ") + and + names[names.length - 1] : names.join("");
+    let body = (x.body || []).slice();
+    const inside = body.some(t => /\[name\]/i.test(t)), told = people.some(q => q.s);
+    if(list) body = body.map(t => t.replace(/\[name\]/gi, () => list));
+    const sentence = t => /[.!?…]$/.test(t) ? t : t + ".";
+    const each = told ? people.map(q => q.s ? q.n + " – " + q.s.replace(/[.;]+$/, "") : q.n).join("; ") : list;
+    const open = list && (!inside || told) ? T("I bring before You:") + " " + sentence(each) : "";
+    const out = (open ? [open] : []).concat(body);
+    if(x.ask){
+      let end = "Amen.";
+      const m = /(?:^|\s+)((?:In|Through)\s[^.!?]{0,60},\s*)?Amen[.!]?\s*$/i.exec(out[out.length - 1] || "");
+      if(m){ if(m[1]) end = m[1] + "Amen."; const rest = out[out.length - 1].slice(0, m.index).trim(); if(rest) out[out.length - 1] = rest; else out.pop(); }
+      out.push(T("This is what I ask:") + " " + sentence(x.ask), end);
+    }
+    return out;
+  }
+  const nameChips = () => { const box = root.querySelector(".pr-names"); if(box) box.innerHTML = S.names.map((q, i) => `<div class="pr-person"><span><b>${esc(q.n)}</b>${q.s ? " – " + esc(q.s) : ""}</span><button type="button" class="pv-chip pr-unname" data-i="${i}" aria-label="${esc(T("Remove") + " " + q.n)}">✕ ${esc(T("Remove"))}</button></div>`).join(""); };
+  function addName(){
+    const inp = root.querySelector(".pr-wname"), sit = root.querySelector(".pr-wsit"); if(!inp) return;
+    const n = inp.value.trim(), q = {n, s: sit.value.trim()}; if(!n) return;
+    const i = S.names.findIndex(x => x.n === n);
+    if(i >= 0) S.names[i] = q; else if(S.names.length < MAX_NAMES) S.names.push(q); else return;
+    inp.value = sit.value = ""; nameChips();
+  }
+  const guides = theme => data.prayers.filter(p => !p.mine && written(p) && (!theme || p.category === theme));
+  const guideOptions = theme => `<option value="">${esc(T("Write it myself"))}</option>` + guides(theme).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("");
+  function useGuide(id){
+    const g = data.byId[id], box = root.querySelector(".pr-wtext"); if(!g || !box) return;
+    if(box.value.trim() && box.value !== S.guideText && !confirm(T("Replace the words you typed with this prayer?"))) return;
+    box.value = S.guideText = g.text.join("\n\n");
+    const t = root.querySelector(".pr-wtitle"), r = root.querySelector(".pr-wrefs");
+    if(!t.value.trim()) t.value = g.title;
+    r.value = g.refs.join("; ");
+  }
+  function showWrite(p){
+    stopListen(); S.view = "write"; S.editing = p ? p.id : null; S.id = null; S.names = p ? (p.names || []).map(q => ({n: q.n, s: q.s})) : []; S.guideText = "";
+    S.back = p ? () => showPrayer(p.id, {back: null}) : () => showList();
+    const themes = data.categories.filter(c => c.id !== "mine" && guides(c.id).length), theme = p ? p.theme || "" : "";
+    const field = (label, html) => `<label class="pr-lab2">${esc(T(label))}${html}</label>`;
+    frame("✍ " + T(p ? "Edit my prayer" : "Write my own prayer"), `<p class="pv-lead">${esc(T("Your prayer stays on this device. Nobody else sees it."))}</p>
+      ${field("Category", `<select class="pr-field pr-wtheme"><option value="">${esc(T("All prayers"))}</option>${themes.map(c => `<option value="${esc(c.id)}"${c.id === theme ? " selected" : ""}>${c.icon} ${esc(T(c.name))}</option>`).join("")}</select>`)}
+      ${field("Use one of our prayers as a guide (optional)", `<select class="pr-field pr-wguide">${guideOptions(theme)}</select>`)}
+      ${field("Name of the prayer", `<input class="pr-field pr-wtitle" maxlength="90" value="${esc(p ? p.title : "")}">`)}
+      ${field("Who are you praying for?", `<input class="pr-field pr-wname" maxlength="60" enterkeyhint="next">`)}
+      ${field("Their situation", `<input class="pr-field pr-wsit" maxlength="300" enterkeyhint="done">`)}
+      <button type="button" class="pv-btn pr-addname">＋ ${esc(T("Add this person"))}</button>
+      <div class="pr-names"></div>
+      ${field("Your prayer", `<textarea class="pr-field pr-wtext" rows="8" maxlength="6000">${esc(p ? (p.body || p.text).join("\n\n") : "")}</textarea>`)}
+      ${field("What are you asking for? (healing, a change of heart, a change in the situation…)", `<textarea class="pr-field pr-wask" rows="3" maxlength="1000">${esc(p ? p.ask || "" : "")}</textarea>`)}
+      ${field("Verses (optional)", `<input class="pr-field pr-wrefs" maxlength="300" placeholder="Psalm 91:1-2; John 14:27" value="${esc(p ? p.refs.join("; ") : "")}">`)}
+      <p class="pv-err pr-werr" hidden></p>
+      <div class="pr-acts"><button class="pv-btn pv-primary pr-wsave">${esc(T("Save my prayer"))}</button></div>`, true);
+    nameChips();
+  }
+  async function saveWrite(btn){
+    addName();   // a name typed but not yet added
+    const val = c => root.querySelector(c).value.trim(), err = m => { const el = root.querySelector(".pr-werr"); el.textContent = m; el.hidden = false; btn.disabled = false; };
+    const title = val(".pr-wtitle"), body = val(".pr-wtext").split(/\n+/).map(x => x.trim()).filter(Boolean), ask = val(".pr-wask"), editing = S.editing;
+    const theme = val(".pr-wtheme"), names = S.names.slice();
+    if(!title) return err(T("Give your prayer a name."));
+    if(!body.length && !ask) return err(T("Write your prayer."));
+    btn.disabled = true;
+    const refs = [];
+    for(const part of val(".pr-wrefs").split(/[;,]\s*(?=[1-4]?\s*[A-Za-z])/).map(x => x.trim()).filter(Boolean)){
+      // the book list may not load (offline): a reference already written out in full still reads
+      const r = await BCPaths.normRef(part).catch(() => null) || part, got = await BCPaths.readVerses(r).catch(() => ({vs: []}));
+      if(!got.vs.length) return err(T("Not a verse BibleChat knows:") + " " + part);
+      if(!refs.includes(r)) refs.push(r);
+    }
+    const mine = store().get("prayers.mine", []).slice(), i = mine.findIndex(x => x.id === editing);
+    if(i < 0 && mine.length >= MAX_OWN) return err(T("There is no room for more prayers on this device. Delete one first."));
+    const p = {id: i >= 0 ? editing : "own-" + Date.now().toString(36), category: "mine", title, body, names, ask, theme, refs, tags: names.flatMap(q => q.s ? [q.n, q.s] : [q.n]), mine: true, own: true};
+    p.text = compose(p);
+    if(i >= 0) mine[i] = p; else mine.unshift(p);
+    store().set("prayers.mine", mine);
+    if(!store().get("prayers.mine", []).some(x => x.id === p.id)) return err(T("This device couldn't save the prayer. Copy your words before you leave."));
+    await load(); refresh(); S.versesId = null; S.cat = "all"; S.q = "";
+    await showPrayer(p.id, {back: null});
+  }
   /* 🙏 in Read: the prayer for this chapter, with the others drawn from it */
   async function openChapter(book, ch){
     await load(); P.ensure && P.ensure();
@@ -307,7 +418,7 @@ const BCPrayers = (() => {
   /* the prayer as plain text: a written prayer, or for a prayer of the Bible its verses from the reader's Bible */
   function shareText(p, vs){
     const refs = `(${p.refs.map(refName).join("; ")})`;
-    if(written(p)) return `${p.title}\n\n${p.text.join("\n\n")}\n\n${refs}`;
+    if(written(p)) return `${p.title}\n\n${p.text.join("\n\n")}` + (p.refs.length ? `\n\n${refs}` : "");
     const got = (vs || versesCached(p) || []).filter(x => x.vs && x.vs.length);
     if(!got.length) return `${p.title}\n\n${refs}`;
     return `${p.title}\n\n` + got.map(x => x.vs.map(v => v[3]).join(" ") + `\n(${label(x.ref)})`).join("\n\n");
@@ -468,10 +579,17 @@ const BCPrayers = (() => {
     const go = t.closest(".pr-go"); if(go){ e.preventDefault(); stopListen(); close(); (P.openVerse || A.openVerse)(go.dataset.b, +go.dataset.c, go.dataset.v ? +go.dataset.v : null); return; }
     const pa = t.closest(".pr-path"); if(pa){ e.preventDefault(); stopListen(); close(); BCPaths.open(pa.dataset.path); return; }
     const p = S.id && data.byId[S.id];
+    if(t.closest(".pr-prayed") && p){ markPrayed(p, t.closest(".pr-prayed-box")); return; }
+    if(t.closest(".pr-write")){ showWrite(null); return; }
+    if(t.closest(".pr-edit") && p && p.own){ showWrite(p); return; }
+    if(t.closest(".pr-addname")){ e.preventDefault(); addName(); return; }
+    const un = t.closest(".pr-unname"); if(un){ S.names.splice(+un.dataset.i, 1); nameChips(); return; }
+    if(t.closest(".pr-wsave")){ saveWrite(t.closest(".pr-wsave")); return; }
     if(t.closest(".pr-listen") && p){ const b = t.closest(".pr-listen"); partsOf(p, versesCached(p)).then(parts => listen(parts, b)); return; }
     if(t.closest(".pr-share") && p){ const id = p.id, prev = S.back; share(p, () => showPrayer(id, {back: prev})); return; }
     if(t.closest(".pr-fromfile")){ stopListen(); close(); BCPaths.openImport(); return; }
-    if(t.closest(".pr-del") && p && p.mine){ if(confirm(T("Delete this prayer from this device?"))){ stopListen(); A.set("prayers.mine", A.get("prayers.mine", []).filter(x => x.id !== p.id)); refresh(); S.back = null; S.cat = "all"; showList(); } return; }
+    if(t.closest(".pr-del") && p && p.mine){ if(confirm(T("Delete this prayer from this device?"))){ stopListen(); A.set("prayers.mine", A.get("prayers.mine", []).filter(x => x.id !== p.id));
+      const all = prayedAll(); delete all[p.id]; A.set(PRAYED, all); refresh(); S.back = null; S.cat = "all"; showList(); } return; }
     if(t.closest(".pr-shareall")){ share(null, () => showList()); return; }
     if(t.closest(".pr-sys")){ sysShare(); return; }
     const xb = t.closest(".pv-so-x"); if(xb && BCPaths.xPhone && BCPaths.xPhone(e, xb, root, toast)) return;   // X on a phone: copy, then open X and paste
@@ -526,9 +644,11 @@ const BCPrayers = (() => {
       ${written(p) ? `<div class="pr-text pvx">${p.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>` : `<p class="pv-small pvx">${esc(p.by || "")}</p>`}
       <p class="pv-small">${p.refs.map(r => { const q = parse(r); return `<a href="#" class="pv-go" data-b="${esc(q.book)}" data-c="${q.c1}" data-v="${q.v1 || ""}">${esc(A.bookName(q.book) + " " + label(r.slice(q.book.length + 1)))}</a>`; }).join(" · ")}</p>
       <p class="pr-note">${esc(T(noteFor(p)))}</p>
+      ${prayedHtml(p)}
       ${watch ? `<p class="pr-watch">${esc(T("🪔 Keep watching:"))} <a href="#" class="pr-cl-watch pvx">${esc(watch.title)}</a></p>` : ""}
       <p class="pr-note pr-love">♥ ${esc(T("BibleChat is free. If this study blessed you, you can help keep it free:"))} <a href="https://cash.app/$HansBeaugrand" target="_blank" rel="noopener">Cash App</a> · <a href="https://venmo.com/u/Hans-Beaugrand" target="_blank" rel="noopener">Venmo</a></p>
       <div class="pr-acts"><button class="pv-btn pr-cl-listen">🔊 ${esc(T("Listen to the prayer"))}</button><button class="pv-btn pr-cl-open">🙏 ${esc(T("Open in Prayers"))}</button><button class="pv-btn pr-cl-share">↗ ${esc(T("Share the prayer"))}</button></div></div>`;
+    el.querySelector(".pr-close-box").addEventListener("click", ev => { const b = ev.target.closest(".pr-prayed"); if(b){ ev.stopPropagation(); markPrayed(p, b.closest(".pr-prayed-box")); } });
     el.querySelector(".pr-cl-listen").onclick = ev => { ev.stopPropagation(); partsOf(p).then(parts => listen(parts, ev.target.closest("button"))); };
     el.querySelector(".pr-cl-open").onclick = ev => { ev.stopPropagation(); stopListen(); open(p.id, {back: null}); };
     if(watch) el.querySelector(".pr-cl-watch").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); stopListen(); open(watch.id, {back: null}); };
@@ -560,6 +680,10 @@ const BCPrayers = (() => {
     P = opts; A = BCPaths.adapter(); root = opts.container;
     root.classList.add("pv", "pv-dark", "pr"); root.hidden = true;
     root.addEventListener("click", onClick); root.addEventListener("input", onInput);
+    root.addEventListener("change", e => { if(e.target.classList.contains("pr-wtheme")) root.querySelector(".pr-wguide").innerHTML = guideOptions(e.target.value);
+      else if(e.target.classList.contains("pr-wguide")) useGuide(e.target.value); });
+    root.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.matches(".pr-wname,.pr-wsit")){ e.preventDefault();
+      if(e.target.matches(".pr-wname")) root.querySelector(".pr-wsit").focus(); else addName(); } });
     addEventListener("keydown", e => { if(e.key === "Escape" && !root.hidden) close(); });
     if(!document.getElementById("prStyle")){ const st = document.createElement("style"); st.id = "prStyle"; st.textContent = CSS; document.head.appendChild(st); }
     load().catch(() => {});
@@ -570,7 +694,7 @@ const BCPrayers = (() => {
 .pr-more{display:inline-block;margin-top:4px;font:600 13.5px system-ui,sans-serif;color:var(--accent)}
 .pr-picbox{margin:0 0 6px}.pr-picprev{display:block;width:min(260px,70%);margin:0 auto 6px;border-radius:12px;border:1px solid var(--line);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .pr-today{margin:0 0 12px}.pr-lab{font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
-.pr-find{display:block;width:100%;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:inherit;font:inherit}
+.pr-find,.pr-field{display:block;width:100%;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:inherit;font:inherit}
 .pr-findbar{position:sticky;top:0;z-index:1;background:linear-gradient(var(--bg) 72%,transparent);padding:8px 0 16px;margin-bottom:-8px}
 .pr-findbar .pr-find{margin:0;font-size:16px}
 .pr-tsec{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -605,9 +729,12 @@ const BCPrayers = (() => {
 .pr-big .pr-vt{font-size:18.5px;line-height:1.65}.pr-vt sup{color:var(--muted);font-size:.65em;margin-right:2px}
 .pr-note{color:var(--muted);font-size:12.5px;font-style:italic;margin:6px 0 10px}
 .pr-ai{border:1px dashed var(--line);border-radius:14px;padding:8px 12px;margin:6px 0 10px}
+.pr-prayed-box{margin:10px 0}.pr-prayed-box .pv-btn[disabled]{opacity:.65}.pr-prayed-box p{margin:6px 0 0}
+.pr-lab2{display:block;font:600 14px system-ui,sans-serif;margin:0 0 4px}.pr-lab2 .pr-field{margin-top:5px;font-size:16px;font-weight:400}textarea.pr-wtext,textarea.pr-wask{resize:vertical;line-height:1.5}select.pr-field{font-size:16px}
+.pr-names{margin:8px 0 12px}.pr-person{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)}.pr-person span{min-width:0;overflow-wrap:anywhere}
 .pr-close-box{margin:22px 0 8px;border-top:1px solid var(--line);padding-top:12px}.pr-close-box h3{margin:0 0 4px;color:var(--accent)}.pr-close-box>b{display:block;margin:0 0 8px}.pr-watch{margin:10px 0 4px}`;
   return {mount, refresh, openMine, open, close, openChapter, prayAbout, todayCard, closing, openHash, share: shareFrom, isOpen: () => !!root && !root.hidden,
-    load, forChapter: (b, c) => data ? forChapter(b, c) : [], forAnswer: (q, r, n) => data ? forAnswer(q, r, n) : [], today: (v, d) => data ? today(v, d) : null,
+    load, countDay, compose, forChapter: (b, c) => data ? forChapter(b, c) : [], forAnswer: (q, r, n) => data ? forAnswer(q, r, n) : [], today: (v, d) => data ? today(v, d) : null,
     forPath: p => forPath(p), watchFor: p => watchFor(p), _shareText: (p, vs) => shareText(p, vs), _data: () => data, _setData: d => { data = d; d.byId = {}; for(const p of d.prayers){ d.byId[p.id] = p; p._refs = p.refs.map(r => parse(r)).filter(Boolean); } }};
 })();
 if(typeof module !== "undefined") module.exports = BCPrayers;
